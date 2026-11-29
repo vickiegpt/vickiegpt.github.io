@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Slug Architecture: Hardware JIT and CXL Fabric Replay - Yiwei Yang</title>
+    <meta name="theme-color" content="rgb(138, 43, 226)">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=2.0, user-scalable=yes" />
+    <link rel="stylesheet" type="text/css" media="screen and (max-device-width: 500px)" href="/about/style_tiny.css">
+    <link rel="stylesheet" type="text/css" media="screen and (min-device-width: 500px)" href="/about/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Merriweather:300,400,700|Source+Sans+Pro:400,400i"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="/about/victoryang00.png">
+    <style>
+        .post-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            font-size: 17px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .post-content h2 {
+            float: none;
+            color: #8B2BE2;
+            margin-top: 40px;
+            margin-bottom: 12px;
+            font-size: 24px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 6px;
+        }
+
+        .post-content h3 {
+            float: none;
+            color: #6A0DAD;
+            margin-top: 28px;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .post-content p {
+            margin: 12px 0;
+            text-align: justify;
+        }
+
+        .post-content ul,
+        .post-content ol {
+            margin: 12px 0 12px 24px;
+            padding: 0;
+        }
+
+        .post-content li {
+            margin: 8px 0;
+        }
+
+        .post-content code {
+            background: #f7f2ff;
+            border-radius: 3px;
+            padding: 1px 4px;
+            font-size: 90%;
+        }
+
+        .post-header {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px 10px;
+        }
+
+        .post-header h1 {
+            float: none;
+            font-size: 30px;
+            color: #222;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .post-subtitle {
+            font-size: 18px;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .post-meta {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .post-tags span {
+            display: inline-block;
+            background: #f0e6ff;
+            color: #6A0DAD;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .post-footer {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 14px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #8B2BE2;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="section row" style="border-bottom: none;">
+            <div style="padding: 15px 20px;">
+                <a href="/blog/" class="back-link"><i class="fa fa-arrow-left"></i> Back to Blog</a>
+            </div>
+        </div>
+
+        <div class="post-header">
+            <h1>Slug Architecture: Breaking the Von Neumann Memory Wall with Hardware JIT and CXL Fabric Replay</h1>
+            <div class="post-subtitle">A replay-first architecture for heterogeneous CXL-era machines</div>
+            <div class="post-meta">2026-04-18</div>
+            <div class="post-tags">
+                <span>CXL</span>
+                <span>Hardware JIT</span>
+                <span>Record Replay</span>
+                <span>Memory Systems</span>
+                <span>Heterogeneous Computing</span>
+                <span>Security</span>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="post-content">
+            <h2>Executive Summary</h2>
+            <p>Slug Architecture is a proposal for making future heterogeneous machines replayable at the memory fabric boundary. The core idea is simple: every CPU, GPU, accelerator, memory expander, switch, and chiplet can remain its own local Von Neumann machine, but each component must expose a programmable external memory controller that records and replays the events crossing its boundary. Instead of forcing CUDA, UVM, drivers, profilers, and distributed runtimes to reconstruct the whole system after the fact, the fabric itself becomes the source of truth.</p>
+
+            <p>The two mechanisms are Hardware JIT and CXL Fabric Replay. Hardware JIT compiles workload-specific tracing, filtering, compression, and security policies into small programs that run near each endpoint's memory controller. CXL Fabric Replay records the ordered CXL.cache, CXL.mem, and CXL.io events that explain how data and control moved through the system. Together, they create a path toward low-overhead virtualization, deterministic debugging, observability, and security audit for disaggregated computing.</p>
+
+            <h2>The Problem: A Second Memory Wall</h2>
+            <p>The traditional memory wall is about latency and bandwidth. Processors became faster than memory could feed them, so architecture responded with caches, prefetchers, memory-level parallelism, NUMA, HBM, and increasingly elaborate packaging. That wall still matters, but heterogeneous systems expose a second wall: the coordination cost of moving, observing, virtualizing, and replaying computation across devices.</p>
+
+            <p>A modern machine is not just a CPU connected to passive DRAM. It is a federation of CPUs, GPUs, DPUs, AI accelerators, compression engines, DMA engines, CXL switches, memory expanders, and device-private memories. Each endpoint can be internally coherent and logically understandable. The global machine is not. Control flow moves through driver queues, command processors, interrupts, firmware, page-fault handlers, and kernel launches. Data flow moves through UVM migration, DMA, PCIe, CXL.cache snoops, CXL.mem transactions, and switch buffers.</p>
+
+            <p>This is why a CPU trace alone is no longer enough. Intel PT or Arm CoreSight can explain what a CPU did, and a GPU profiler can explain pieces of a kernel timeline, but neither one naturally explains the full causal chain across a CPU, GPU, CXL memory pool, and switch fabric. Software can compensate with snapshots and runtime-level bookkeeping, but those mechanisms are often too coarse for fine-grained debugging, too heavy for continuous operation, and too device-specific for a clean architectural contract.</p>
+
+            <h2>The Slug Architecture Definition</h2>
+            <p>Slug Architecture treats a heterogeneous system as a collection of Von Neumann islands connected by a replayable memory fabric. Each island may be a CPU complex, GPU, DPU, CXL Type-3 memory device, switch, NAND controller, DRAM controller, or UCIe chiplet. Internally, the island can use any ISA, scheduler, firmware, cache hierarchy, or microarchitecture. Externally, it exposes a programmable external memory controller, or EMC.</p>
+
+            <p>The EMC is the important boundary. It observes not only load and store traffic, but also offload descriptors, DMA operations, coherence ownership transitions, memory translations, page migrations, doorbells, completions, interrupts, and security labels. The endpoint can remain proprietary or complex inside; the architecture only standardizes the fabric-visible behavior needed to replay, validate, or audit the execution.</p>
+
+            <h2>Hardware JIT</h2>
+            <p>A fixed hardware tracer records too much or exposes too little. A software tracer sees events too late. Hardware JIT sits between those extremes. It compiles a high-level replay or security policy into small endpoint-local programs that run inside or beside the EMC.</p>
+
+            <p>The Hardware JIT receives the current system context: topology, page tables, CXL switch paths, memory pool mappings, queue identifiers, workload hints, and the desired overhead budget. It then emits small programs that classify transactions, attach epoch identifiers, compress repeated traffic, filter uninteresting accesses, and emit replay records. The best analogy is an eBPF-like target for the memory fabric rather than the operating-system kernel.</p>
+
+            <p>This matters because different workloads need different observability. A normal LLM inference path might record only hashes and dependency edges for tensor regions. A suspicious memory corruption window might temporarily switch to full payload recording for a few pages. A migration workflow might focus on queue state, dirty ranges, and CXL.mem ordering. The policy becomes dynamic instead of hard-wired into a vendor profiler.</p>
+
+            <h2>CXL Fabric Replay</h2>
+            <p>CXL Fabric Replay records the events that matter at the CXL boundary. That includes CXL.cache coherence messages, CXL.mem reads and writes, CXL.io control events, device doorbells, completion queues, page migration boundaries, and switch ordering decisions. The goal is not cycle-perfect replay. The goal is to preserve the happens-before relationships that determine memory-visible behavior.</p>
+
+            <p>Replay works in epochs. At the beginning of an epoch, the system captures CPU state, selected endpoint state, memory mappings, and installed EMC programs. During execution, EMCs emit compact records for relevant fabric events. At the end of the epoch, the system seals commitments over memory regions, outstanding coherence ownership, and queue state. During replay, endpoints can run normally until they reach a boundary where fabric causality matters. Then the EMC stalls or validates traffic until the recorded dependencies are satisfied.</p>
+
+            <p>This is the architectural trick: the replay system does not need to decode every private GPU instruction or every internal firmware decision. It only needs to force equivalence at the fabric boundary. If a GPU write, CPU read, CXL switch ordering event, and memory-pool response are recorded with the necessary dependency edges, a future machine can reconstruct the same program-visible state even if the physical endpoint is different.</p>
+
+            <h2>Why This Is Different From CUDA, UVM, and Ray-Style Snapshots</h2>
+            <p>CUDA and UVM express offload and memory migration through software runtimes. They are powerful, but they put a lot of responsibility on the CPU, driver, and runtime to reconstruct what happened. Distributed systems and AI runtimes can checkpoint at batch or epoch boundaries, but the resulting snapshots are coarse and expensive. They often capture too much state because they missed the precise causal events earlier.</p>
+
+            <p>Slug Architecture targets the residual flow that escapes CPU-centric tracing: device scheduling, DMA, CXL.cache ownership changes, CXL.mem responses, memory migration, completion queues, and accelerator-side writes. It does not replace CUDA or UVM. It gives those runtimes a lower-level replay substrate. The runtime can provide semantic hints, while the fabric records the actual memory-visible facts.</p>
+
+            <h2>Security and Debuggability</h2>
+            <p>A replayable fabric is also an auditable fabric. Traditional security models often distinguish CPU memory accesses from device DMA. CXL complicates that model because devices can participate in coherent memory semantics. If a device can legitimately issue memory-like transactions, then security has to reason about provenance and authorization at the fabric boundary.</p>
+
+            <p>With programmable EMCs, a system can enforce policies such as: this accelerator queue may write only these pages; this DSA engine may read only descriptors from this protection domain; this CXL memory device must not serve stale data after ownership transfer; this GPU kernel may not touch memory outside its assigned tensor arena. In normal mode, the system can record compact commitments. In incident response mode, Hardware JIT can recompile the policy to record full payloads for suspicious pages or endpoints.</p>
+
+            <h2>A Compatibility Path</h2>
+            <p>Slug Architecture does not require throwing away the current software stack. It can begin as an opt-in capability exposed by CXL devices and runtimes. CPUs can use existing facilities such as Intel PT and Arm CoreSight for local control-flow reconstruction. GPU runtimes can expose kernel launch, queue, and allocation boundaries as hints. CXL switches and Type-3 devices can record ordered memory transactions for selected address ranges. Operating systems can manage EMC programs similarly to how they manage IOMMUs, performance counters, and device firmware.</p>
+
+            <p>Over time, the replay contract should move into standard capability structures. A future CXL ecosystem should not only ask whether a memory device is fast, coherent, pooled, or persistent. It should ask whether the device can participate in fabric replay.</p>
+
+            <h2>Research Questions</h2>
+            <ul>
+                <li>What is the minimum fabric metadata needed to replay heterogeneous workloads without full device snapshots?</li>
+                <li>Which events require full payload logging, and which can be represented by hashes, deltas, or dependency edges?</li>
+                <li>How should Hardware JIT programs be verified before they are installed into memory controllers?</li>
+                <li>Can replay epochs be inserted automatically by compilers, runtimes, or ISA extensions?</li>
+                <li>How much overhead is acceptable for always-on observability in AI, HPC, and cloud workloads?</li>
+            </ul>
+
+            <h2>Conclusion</h2>
+            <p>The future memory wall is not only about moving bytes faster. It is about knowing where the bytes came from, why they moved, whether they were authorized, and how to replay the computation that produced them. Slug Architecture proposes that CXL-era machines should treat replay as a fabric feature, not as a heroic software reconstruction.</p>
+
+            <p>If CPUs, GPUs, accelerators, switches, and memory pools all expose programmable replay-aware memory controllers, the global system can recover a clean abstraction: many local Von Neumann machines, one replayable fabric. That is the path toward heterogeneous systems that are faster, easier to debug, easier to virtualize, and much harder to hide from.</p>
+        </div>
+
+        <div class="post-footer">
+            Reference: <a href="https://www.servethehome.com/sk-hynix-ai-memory-at-hot-chips-2023/">SK hynix AI Memory at Hot Chips 2023</a>.
+        </div>
+
+        <footer class="site-footer"></footer>
+    </div>
+</body>
+
+</html>
+

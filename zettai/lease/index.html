@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zett.ai Lease Program - CPU + XPU Agentic Workload Infrastructure</title>
+    <meta name="description" content="zett.ai leasing and pilot deployment program for CPU + XPU agentic workloads, CXL/LPU memory expansion, GPU/NPU/RPU acceleration, sandbox pools, 2U modules, tower systems, and cluster-scale infrastructure.">
+    <meta property="og:title" content="zett.ai Lease Program | CPU + XPU Agentic Workload Infrastructure">
+    <meta property="og:description" content="Lease CPU + XPU tower kits, 2U1P/2U4P modules, CXL/LPU expansion, GPU systems, and agent sandbox pilots for workload evaluation.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
+    <script src="../assets/vendor/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/experience.css">
+    <link rel="stylesheet" href="../assets/design-system.css">
+</head>
+<body class="site-refresh page-lease text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+<a class="skip-link" href="#main-content">Skip to content / 跳转到内容</a>
+    <nav class="site-nav" aria-label="Main navigation / 主导航">
+      <div class="site-nav-inner">
+        <a href="../" class="site-brand" aria-label="zett.ai home"><svg class="site-brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><path d="M10 11H25L11 25H26M11 18H25" stroke="#f8f9f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>zett<span class="brand-dot">.</span>ai</span></a>
+        <div class="site-nav-menu" id="site-menu"><a data-copy-en="Leasing" data-copy-zh="租赁" href="../lease/" aria-current="page">Leasing</a>
+<a data-copy-en="Forum" data-copy-zh="论坛" href="../forum/">Forum</a>
+<a data-copy-en="Agent API" data-copy-zh="智能体 API" href="../agent-api/">Agent API</a>
+<a data-copy-en="Investor Portal" data-copy-zh="投资人门户" href="../portal/">Investor Portal</a>
+<a data-copy-en="Pricing" data-copy-zh="定价" href="https://workspace.zettai.us/pricing/">Pricing</a>
+<a data-copy-en="Shop" data-copy-zh="商店" href="https://shop.zettai.us/">Shop</a></div>
+        <div class="site-nav-actions"><button type="button" class="lang-toggle site-language" aria-label="切换到中文">中文</button><button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu / 打开菜单"><span></span><span></span></button></div>
+      </div>
+    </nav>
+
+    <header class="pt-32 pb-16 lg:pt-40 lg:pb-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+                <div>
+                    <div class="glass-chip mb-5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-mono font-semibold uppercase tracking-wide text-slate-600">
+                        <span class="text-brand-700" data-i18n="hero.eyebrow">Lease Program</span>
+                        <span class="text-slate-300">|</span>
+                        <span>PoC / Pilot / Scale-out</span>
+                    </div>
+                    <h1 data-copy-en="Your workload.
+Your next step." data-copy-zh="从一次试点，
+走向规模部署。" class="page-headline">Your workload.
+Your next step.</h1>
+                    <p class="mb-4 text-xl leading-8 text-slate-600" data-i18n="hero.subtitle">
+                        A leasing program for customer PoC, lab validation, and early cluster pilots, from CPU + XPU tower kits and 2U1P/2U4P high-density modules to agent sandbox pools and 1000-server deployment planning.
+                    </p>
+                    <p class="mb-8 text-base leading-7 text-slate-500" data-i18n="hero.desc">
+                        The goal is to validate CPU orchestration, XPU acceleration, CXL/LPU memory expansion, GPU/NPU/RPU runtime, sandbox isolation, and agentic workload value before committing to purchase, integration, or scale-out deployment.
+                    </p>
+                    <div class="flex flex-col gap-3 sm:flex-row">
+                        <a href="mailto:vickie@zettai.us?subject=Zettai%20Lease%20Program%20Inquiry" class="inline-flex items-center justify-center gap-2 rounded-md bg-slate-950/90 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-slate-950/20 transition-colors hover:bg-slate-800">
+                            <i data-lucide="mail" class="h-4 w-4"></i>
+                            <span data-i18n="hero.quoteCta">Request leasing quote</span>
+                        </a>
+                        <a href="#packages" class="glass-button inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:text-brand-700">
+                            <i data-lucide="list-checks" class="h-4 w-4"></i>
+                            <span data-i18n="hero.packagesCta">View packages</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lease-schematic"><div class="diagram-label"><span>ZETTAI / PILOT PROGRAM</span><span data-copy-en="DEPLOYMENT CONCEPT" data-copy-zh="部署概念" >DEPLOYMENT CONCEPT</span></div><div class="lease-machine"><i data-lucide="server" aria-hidden="true"></i><div><strong>CPU + XPU</strong><p data-copy-en="Start with a tower kit or 2U module." data-copy-zh="从塔式套件或 2U 模块开始。" >Start with a tower kit or 2U module.</p></div><span class="schematic-tag">01 / HARDWARE</span></div><div class="lease-connector"></div><div class="lease-runtime"><span class="schematic-tag">02 / WORKLOAD</span><strong>Agent sandbox</strong><p data-copy-en="Orchestration · acceleration · memory" data-copy-zh="编排 · 加速 · 内存" >Orchestration · acceleration · memory</p><div class="runtime-modules"><span>RISC-V</span><span>XPU</span><span>CXL / LPU</span></div></div><div class="lease-connector"></div><div class="lease-result"><i data-lucide="scan-line" aria-hidden="true"></i><span data-copy-en="Evaluate. Measure. Plan your next move." data-copy-zh="评估、测量，规划下一步。" >Evaluate. Measure. Plan your next move.</span></div><p class="diagram-note"><span data-copy-en="PoC → Pilot → Scale-out" data-copy-zh="概念验证 → 试点 → 规模部署" >PoC → Pilot → Scale-out</span></p></div>
+            </div>
+        </div>
+    </header><div class="page-jumpbar"><span data-copy-en="EXPLORE THE PROGRAM" data-copy-zh="了解租赁方案" >EXPLORE THE PROGRAM</span><a data-copy-en="Packages" data-copy-zh="租赁方案" href="#packages">Packages</a><a data-copy-en="Billing" data-copy-zh="计费方式" href="#usage-billing">Billing</a><a data-copy-en="Qualification" data-copy-zh="评估流程" href="#qualification">Qualification</a></div>
+
+    <main id="main-content" class="pb-24">
+        <section class="glass-band border-y border-white/60 py-10">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 gap-4 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
+                <div class="glass-card rounded-lg p-5">
+                    <p class="font-mono text-xs font-bold uppercase text-brand-700">Entry</p>
+                    <p class="mt-2 text-2xl font-bold text-slate-950">Tower Kit</p>
+                    <p class="mt-1 text-sm text-slate-500" data-i18n="stats.entryDesc">Developer and customer demo</p>
+                </div>
+                <div class="glass-card rounded-lg p-5">
+                    <p class="font-mono text-xs font-bold uppercase text-brand-700">Module</p>
+                    <p class="mt-2 text-2xl font-bold text-slate-950">2U1P / 2U4P</p>
+                    <p class="mt-1 text-sm text-slate-500" data-i18n="stats.moduleDesc">High-density server nodes</p>
+                </div>
+                <div class="glass-card rounded-lg p-5">
+                    <p class="font-mono text-xs font-bold uppercase text-brand-700">Pilot</p>
+                    <p class="mt-2 text-2xl font-bold text-slate-950">Sandbox Pool</p>
+                    <p class="mt-1 text-sm text-slate-500" data-i18n="stats.pilotDesc">Agent pilot and metrics report</p>
+                </div>
+                <div class="glass-card rounded-lg p-5">
+                    <p class="font-mono text-xs font-bold uppercase text-brand-700">Plan</p>
+                    <p class="mt-2 text-2xl font-bold text-slate-950">1000 Servers</p>
+                    <p class="mt-1 text-sm text-slate-500" data-i18n="stats.planDesc">Scale-out deployment design</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="max-w-6xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+            <div class="mb-8 max-w-3xl">
+                <p class="mb-2 font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="packages.eyebrow">Lease Packages</p>
+                <h2 class="font-serif text-3xl font-bold text-slate-950" data-i18n="packages.title">Lease Packages for Agentic Workloads</h2>
+                <p class="mt-3 leading-7 text-slate-600" data-i18n="packages.desc">
+                    The program is staged by validation depth. Customers can start with a lower-risk tower or single-node PoC, confirm agentic workload fit, CPU/XPU topology, and software stack, then move into sandbox pilots and rack-level design.
+                </p>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-2">
+                <article class="glass-card rounded-lg p-6">
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100">
+                            <i data-lucide="pc-case" class="h-5 w-5 text-brand-700"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-serif font-bold text-slate-950" data-i18n="packages.towerTitle">Tower Kit Lease</h3>
+                            <p class="text-sm text-slate-500" data-i18n="packages.towerKicker">Developer / lab / customer demo kit</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm leading-6 text-slate-600">
+                        <li data-i18n="packages.towerLi1">• CPU + XPU development setup with one GPU/NPU-class accelerator and one CXL RPU/LPU.</li>
+                        <li data-i18n="packages.towerLi2">• 128GB-512GB CXL memory expansion for agent context, KV cache, repo indexes, or memory-tiering demos.</li>
+                        <li data-i18n="packages.towerLi3">• Best for 30-90 day agent PoCs, SDK adaptation, driver bring-up, and customer demos.</li>
+                    </ul>
+                </article>
+
+                <article class="glass-card rounded-lg p-6">
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-sky-100">
+                            <i data-lucide="server" class="h-5 w-5 text-sky-700"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-serif font-bold text-slate-950" data-i18n="packages.nodeTitle">2U1P Base Node Lease</h3>
+                            <p class="text-sm text-slate-500" data-i18n="packages.nodeKicker">Single-socket high-density development node</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm leading-6 text-slate-600">
+                        <li data-i18n="packages.nodeLi1">• One CPU socket, one to two XPU accelerators, one CXL RPU/LPU, and optional GPU-class accelerator.</li>
+                        <li data-i18n="packages.nodeLi2">• Designed for early access, customer PoCs, edge data rooms, private agent serving, and system software development.</li>
+                        <li data-i18n="packages.nodeLi3">• Includes baseline benchmarks, CXL bring-up, XPU runtime checks, and RPU data-path validation.</li>
+                    </ul>
+                </article>
+
+                <article class="glass-card rounded-lg p-6">
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100">
+                            <i data-lucide="boxes" class="h-5 w-5 text-rose-700"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-serif font-bold text-slate-950" data-i18n="packages.moduleTitle">2U4P High-Density Module Lease</h3>
+                            <p class="text-sm text-slate-500" data-i18n="packages.moduleKicker">Multi-processor / multi-accelerator module</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm leading-6 text-slate-600">
+                        <li data-i18n="packages.moduleLi1">• Four-socket CPU or four-node module with multiple XPUs, RPUs, and four to eight GPU-class accelerators.</li>
+                        <li data-i18n="packages.moduleLi2">• 512GB-2TB CXL memory pool for long-context agents, retrieval indexes, artifact stores, and memory-resident services.</li>
+                        <li data-i18n="packages.moduleLi3">• Best for 6-12 month agent workload pilots, data-center evaluation, and rack-level product definition.</li>
+                    </ul>
+                </article>
+
+                <article class="glass-card rounded-lg p-6">
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100">
+                            <i data-lucide="network" class="h-5 w-5 text-emerald-700"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-serif font-bold text-slate-950" data-i18n="packages.pilotTitle">Sandbox Pool Pilot Lease</h3>
+                            <p class="text-sm text-slate-500" data-i18n="packages.pilotKicker">Agent cluster pilot with reportable metrics</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm leading-6 text-slate-600">
+                        <li data-i18n="packages.pilotLi1">• Can be organized as GPU-heavy, mixed XPU, or high-node-count sandbox layouts.</li>
+                        <li data-i18n="packages.pilotLi2">• Validates end-to-end value across CPU scheduling, GPU/NPU/RPU-class XPUs, CXL memory, and agent orchestration software.</li>
+                        <li data-i18n="packages.pilotLi3">• Produces reports on agent task throughput, tokens/s, first-token latency, CXL bandwidth, RPU DMA, XPU offload, and TCO.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="usage-billing" class="max-w-6xl mx-auto px-4 pb-16 sm:px-6 lg:px-8">
+            <div class="mb-8 max-w-3xl">
+                <p class="mb-2 font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="billing.eyebrow">Usage Billing Add-ons</p>
+                <h2 class="font-serif text-3xl font-bold text-slate-950" data-i18n="billing.title">Agentic Workload Billing and Sandbox Billing</h2>
+                <p class="mt-3 leading-7 text-slate-600" data-i18n="billing.desc">
+                    Usage-based billing can sit below the hardware lease, so customers can validate generic agentic workloads that need CPU isolation, XPU runtime, CXL memory, storage, network, and API usage before moving to a larger on-prem or cluster deployment.
+                </p>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-2">
+                <article class="glass-card rounded-lg p-6">
+                    <div class="mb-5 flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-violet-100">
+                                <i data-lucide="brain-circuit" class="h-5 w-5 text-violet-700"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-slate-950" data-i18n="billing.aiTitle">Agentic Workload Billing</h3>
+                                <p class="text-sm text-slate-500" data-i18n="billing.aiKicker">CPU + XPU runtime usage</p>
+                            </div>
+                        </div>
+                        <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono font-bold text-brand-700" data-i18n="billing.metered">Metered</span>
+                    </div>
+                    <ul class="space-y-2 text-sm leading-6 text-slate-600">
+                        <li data-i18n="billing.aiLi1">• Bill by CPU runtime, XPU runtime, token volume, model profile, CXL memory allocation, storage, network, API usage, and managed service level.</li>
+                        <li data-i18n="billing.aiLi2">• Suitable for coding agents, research agents, browser automation, private model serving, long-context evaluation, RAG, and PoC-to-production transition.</li>
+                        <li data-i18n="billing.aiLi3">• Optional monthly minimum, committed capacity, or burst usage model can be quoted with the lease.</li>
+                    </ul>
+                    <a href="mailto:vickie@zettai.us?subject=Zettai%20Agentic%20Workload%20Billing%20Inquiry" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900">
+                        <i data-lucide="calculator" class="h-4 w-4"></i>
+                        <span data-i18n="billing.aiCta">Request workload billing model</span>
+                    </a>
+                </article>
+
+                <article class="glass-card rounded-lg p-6">
+                    <div class="mb-5 flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100">
+                                <i data-lucide="bot" class="h-5 w-5 text-amber-700"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-slate-950" data-i18n="billing.agentTitle">Generic Agent Sandbox Billing</h3>
+                                <p class="text-sm text-slate-500" data-i18n="billing.agentKicker">Isolated environments for CPU + XPU workloads</p>
+                            </div>
+                        </div>
+                        <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono font-bold text-brand-700" data-i18n="billing.isolated">Isolated</span>
+                    </div>
+                    <ul class="space-y-2 text-sm leading-6 text-slate-600">
+                        <li data-i18n="billing.agentLi1">• Bill by sandbox instance, CPU/XPU allocation, accelerator type, wall-clock runtime, persistent storage, network, and API usage.</li>
+                        <li data-i18n="billing.agentLi2">• Built for coding agents, research agents, browser automation, tool-use evaluation, and reproducible experiment runs.</li>
+                        <li data-i18n="billing.agentLi3">• Supports per-seat, per-project, or committed sandbox pools for teams that need predictable capacity.</li>
+                    </ul>
+                    <a href="mailto:vickie@zettai.us?subject=Zettai%20Agent%20Sandbox%20Billing%20Inquiry" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900">
+                        <i data-lucide="calculator" class="h-4 w-4"></i>
+                        <span data-i18n="billing.agentCta">Request sandbox billing model</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="glass-dark-section py-16 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+                    <div>
+                        <p class="mb-2 font-mono text-sm font-bold uppercase tracking-wide text-brand-200" data-i18n="commercial.eyebrow">Commercial Structure</p>
+                        <h2 class="font-serif text-3xl font-bold" data-i18n="commercial.title">Suggested Commercial Structure</h2>
+                        <p class="mt-4 leading-7 text-slate-300" data-i18n="commercial.desc">
+                            Public fixed pricing is not recommended. CPU nodes, GPU/NPU/RPU-class XPUs, CXL memory, sandbox pools, and 2U high-density configurations depend on supply, location, support level, and delivery model, so quotes should be project-based.
+                        </p>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div class="glass-dark-card rounded-lg p-5">
+                            <h3 class="font-bold" data-i18n="commercial.pocTitle">PoC lease</h3>
+                            <p class="mt-2 text-sm leading-6 text-slate-300" data-i18n="commercial.pocDesc">30/60/90 day validation for tower kits and 2U1P, including remote support, bring-up checklist, and baseline benchmarks.</p>
+                        </div>
+                        <div class="glass-dark-card rounded-lg p-5">
+                            <h3 class="font-bold" data-i18n="commercial.pilotTitle">Pilot lease</h3>
+                            <p class="mt-2 text-sm leading-6 text-slate-300" data-i18n="commercial.pilotDesc">6-12 month pilot for 2U4P nodes and sandbox pools, including tuning, operations scripts, and milestone reports.</p>
+                        </div>
+                        <div class="glass-dark-card rounded-lg p-5">
+                            <h3 class="font-bold" data-i18n="commercial.managedTitle">Managed access</h3>
+                            <p class="mt-2 text-sm leading-6 text-slate-300" data-i18n="commercial.managedDesc">Equipment is hosted by zett.ai or a partner facility and accessed through VPN, SSH, or API, reducing customer site power and cooling requirements.</p>
+                        </div>
+                        <div class="glass-dark-card rounded-lg p-5">
+                            <h3 class="font-bold" data-i18n="commercial.onpremTitle">On-prem lease</h3>
+                            <p class="mt-2 text-sm leading-6 text-slate-300" data-i18n="commercial.onpremDesc">Equipment is deployed on customer premises after confirming rack, power, cooling, network, security, and service windows.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+            <div class="mb-8 max-w-3xl">
+                <p class="mb-2 font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="delivery.eyebrow">What is included</p>
+                <h2 class="font-serif text-3xl font-bold text-slate-950" data-i18n="delivery.title">Delivery Scope</h2>
+            </div>
+            <div class="glass-table overflow-hidden rounded-lg">
+                <table class="w-full border-collapse text-left text-sm">
+                    <thead class="bg-white/40 text-slate-900">
+                        <tr>
+                            <th class="border-b border-slate-200 px-5 py-4 font-bold" data-i18n="delivery.category">Category</th>
+                            <th class="border-b border-slate-200 px-5 py-4 font-bold" data-i18n="delivery.items">Lease Deliverables</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr>
+                            <td class="px-5 py-4 font-semibold text-slate-900" data-i18n="delivery.hardware">Hardware</td>
+                            <td class="px-5 py-4 text-slate-600" data-i18n="delivery.hardwareDesc">Server or tower chassis, CPU nodes, GPU/NPU/RPU-class XPUs, CXL RPU/LPU, CXL memory, NIC, and NVMe.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-semibold text-slate-900" data-i18n="delivery.software">System Software</td>
+                            <td class="px-5 py-4 text-slate-600" data-i18n="delivery.softwareDesc">Linux, CXL tools, XPU driver/runtime, GPU/NPU/RPU runtimes, agent sandbox images, and baseline container environment.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-semibold text-slate-900" data-i18n="delivery.validation">Validation Tools</td>
+                            <td class="px-5 py-4 text-slate-600" data-i18n="delivery.validationDesc">CXL bring-up scripts, STREAM/pointer-chase, fio, XPU smoke tests, LLM inference benchmarks, and agent task harnesses.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-semibold text-slate-900" data-i18n="delivery.support">Support</td>
+                            <td class="px-5 py-4 text-slate-600" data-i18n="delivery.supportDesc">Remote support, firmware/driver updates, performance tuning, issue reproduction, milestone reports, and next-stage deployment recommendations.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="qualification" class="glass-band border-y border-white/60 py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+                    <div>
+                        <p class="mb-2 font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="qualification.eyebrow">Qualification</p>
+                        <h2 class="font-serif text-3xl font-bold text-slate-950" data-i18n="qualification.title">Qualification Before Quote</h2>
+                        <p class="mt-4 leading-7 text-slate-600" data-i18n="qualification.desc">
+                            To avoid hardware mismatch and site deployment failure, each leasing project starts with a short technical qualification.
+                        </p>
+                    </div>
+                    <ol class="grid gap-3 text-sm leading-6 text-slate-700 md:grid-cols-2">
+                        <li class="glass-card rounded-lg p-4" data-i18n-html="qualification.item1"><strong>1. Agentic workload</strong><br>Coding agents, research agents, browser automation, RAG, tool use, or sandbox pools.</li>
+                        <li class="glass-card rounded-lg p-4" data-i18n-html="qualification.item2"><strong>2. Deployment mode</strong><br>Managed remote access or on-prem customer deployment.</li>
+                        <li class="glass-card rounded-lg p-4" data-i18n-html="qualification.item3"><strong>3. CPU + XPU mix</strong><br>CPU cores, GPU/NPU/RPU-class accelerators, CXL memory, storage, and network priority.</li>
+                        <li class="glass-card rounded-lg p-4" data-i18n-html="qualification.item4"><strong>4. Site readiness</strong><br>Rack, power, cooling, network, VPN, and security policy readiness.</li>
+                        <li class="glass-card rounded-lg p-4" data-i18n-html="qualification.item5"><strong>5. Success metrics</strong><br>Agent task throughput, tokens/s, latency, CXL bandwidth, sandbox utilization, and TCO.</li>
+                        <li class="glass-card rounded-lg p-4" data-i18n-html="qualification.item6"><strong>6. Timeline</strong><br>30/60/90 day PoC or 6/12/24 month pilot.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-4 py-16 text-center sm:px-6 lg:px-8">
+            <p class="mb-2 font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="next.eyebrow">Next step</p>
+            <h2 class="mx-auto max-w-3xl font-serif text-3xl font-bold text-slate-950" data-i18n="next.title">
+                Start with an agentic workload and topology review.
+            </h2>
+            <p class="mx-auto mt-4 max-w-2xl leading-7 text-slate-600" data-i18n="next.desc">
+                Send the target agentic workload, lease duration, deployment location, CPU/XPU requirements, sandbox count, CXL memory, storage, and network needs. We will return a recommended configuration, delivery model, validation plan, and project quote.
+            </p>
+            <div class="mt-8">
+                <a href="mailto:vickie@zettai.us?subject=Zettai%20Lease%20Program%20Inquiry" class="inline-flex items-center justify-center gap-2 rounded-md bg-brand-600/90 px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-brand-900/20 transition-colors hover:bg-brand-700">
+                    <i data-lucide="send" class="h-4 w-4"></i>
+                    <span data-i18n="next.cta">Contact zett.ai for lease planning</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-band border-t border-white/60 py-10">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm text-slate-500 sm:px-6 lg:px-8">
+            <p class="font-serif text-lg font-bold text-slate-900" data-i18n="footer.title">zett.ai Lease Program</p>
+            <p class="mt-2" data-i18n="footer.desc">CPU + XPU + CXL infrastructure for agentic workload evaluation, pilot, and scale-out planning.</p>
+            <p class="mt-4 font-mono text-xs text-slate-400">&copy; 2026 zett.ai Absolute Technology</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script>
+        (function() {
+            var translations = {
+                en: {
+                    nav: {
+                        products: 'Products',
+                        architecture: 'Architecture',
+                        resources: 'Resources',
+                        lease: 'Leasing',
+                        forum: 'Forum',
+                        agentApi: 'Agent API',
+                        portal: 'Investor Portal',
+                        shop: 'Shop',
+                        quote: 'Request Quote'
+                    },
+                    hero: {
+                        eyebrow: 'Lease Program',
+                        title: 'CPU + XPU Agentic Workload Infrastructure Leasing',
+                        subtitle: 'A leasing program for customer PoC, lab validation, and early cluster pilots, from CPU + XPU tower kits and 2U1P/2U4P high-density modules to agent sandbox pools and 1000-server deployment planning.',
+                        desc: 'The goal is to validate CPU orchestration, XPU acceleration, CXL/LPU memory expansion, GPU/NPU/RPU runtime, sandbox isolation, and agentic workload value before committing to purchase, integration, or scale-out deployment.',
+                        quoteCta: 'Request leasing quote',
+                        packagesCta: 'View packages'
+                    },
+                    stats: {
+                        entryDesc: 'Developer and customer demo',
+                        moduleDesc: 'High-density server nodes',
+                        pilotDesc: 'Agent pilot and metrics report',
+                        planDesc: 'Scale-out deployment design'
+                    },
+                    packages: {
+                        eyebrow: 'Lease Packages',
+                        title: 'Lease Packages for Agentic Workloads',
+                        desc: 'The program is staged by validation depth. Customers can start with a lower-risk tower or single-node PoC, confirm agentic workload fit, CPU/XPU topology, and software stack, then move into sandbox pilots and rack-level design.',
+                        towerTitle: 'Tower Kit Lease',
+                        towerKicker: 'Developer / lab / customer demo kit',
+                        towerLi1: '• CPU + XPU development setup with one GPU/NPU-class accelerator and one CXL RPU/LPU.',
+                        towerLi2: '• 128GB-512GB CXL memory expansion for agent context, KV cache, repo indexes, or memory-tiering demos.',
+                        towerLi3: '• Best for 30-90 day agent PoCs, SDK adaptation, driver bring-up, and customer demos.',
+                        nodeTitle: '2U1P Base Node Lease',
+                        nodeKicker: 'Single-socket high-density development node',
+                        nodeLi1: '• One CPU socket, one to two XPU accelerators, one CXL RPU/LPU, and optional GPU-class accelerator.',
+                        nodeLi2: '• Designed for early access, customer PoCs, edge data rooms, private agent serving, and system software development.',
+                        nodeLi3: '• Includes baseline benchmarks, CXL bring-up, XPU runtime checks, and RPU data-path validation.',
+                        moduleTitle: '2U4P High-Density Module Lease',
+                        moduleKicker: 'Multi-processor / multi-accelerator module',
+                        moduleLi1: '• Four-socket CPU or four-node module with multiple XPUs, RPUs, and four to eight GPU-class accelerators.',
+                        moduleLi2: '• 512GB-2TB CXL memory pool for long-context agents, retrieval indexes, artifact stores, and memory-resident services.',
+                        moduleLi3: '• Best for 6-12 month agent workload pilots, data-center evaluation, and rack-level product definition.',
+                        pilotTitle: 'Sandbox Pool Pilot Lease',
+                        pilotKicker: 'Agent cluster pilot with reportable metrics',
+                        pilotLi1: '• Can be organized as GPU-heavy, mixed XPU, or high-node-count sandbox layouts.',
+                        pilotLi2: '• Validates end-to-end value across CPU scheduling, GPU/NPU/RPU-class XPUs, CXL memory, and agent orchestration software.',
+                        pilotLi3: '• Produces reports on agent task throughput, tokens/s, first-token latency, CXL bandwidth, RPU DMA, XPU offload, and TCO.'
+                    },
+                    billing: {
+                        eyebrow: 'Usage Billing Add-ons',
+                        title: 'Agentic Workload Billing and Sandbox Billing',
+                        desc: 'Usage-based billing can sit below the hardware lease, so customers can validate generic agentic workloads that need CPU isolation, XPU runtime, CXL memory, storage, network, and API usage before moving to a larger on-prem or cluster deployment.',
+                        aiTitle: 'Agentic Workload Billing',
+                        aiKicker: 'CPU + XPU runtime usage',
+                        metered: 'Metered',
+                        aiLi1: '• Bill by CPU runtime, XPU runtime, token volume, model profile, CXL memory allocation, storage, network, API usage, and managed service level.',
+                        aiLi2: '• Suitable for coding agents, research agents, browser automation, private model serving, long-context evaluation, RAG, and PoC-to-production transition.',
+                        aiLi3: '• Optional monthly minimum, committed capacity, or burst usage model can be quoted with the lease.',
+                        aiCta: 'Request workload billing model',
+                        agentTitle: 'Generic Agent Sandbox Billing',
+                        agentKicker: 'Isolated environments for CPU + XPU workloads',
+                        isolated: 'Isolated',
+                        agentLi1: '• Bill by sandbox instance, CPU/XPU allocation, accelerator type, wall-clock runtime, persistent storage, network, and API usage.',
+                        agentLi2: '• Built for coding agents, research agents, browser automation, tool-use evaluation, and reproducible experiment runs.',
+                        agentLi3: '• Supports per-seat, per-project, or committed sandbox pools for teams that need predictable capacity.',
+                        agentCta: 'Request sandbox billing model'
+                    },
+                    commercial: {
+                        eyebrow: 'Commercial Structure',
+                        title: 'Suggested Commercial Structure',
+                        desc: 'Public fixed pricing is not recommended. CPU nodes, GPU/NPU/RPU-class XPUs, CXL memory, sandbox pools, and 2U high-density configurations depend on supply, location, support level, and delivery model, so quotes should be project-based.',
+                        pocTitle: 'PoC lease',
+                        pocDesc: '30/60/90 day validation for tower kits and 2U1P, including remote support, bring-up checklist, and baseline benchmarks.',
+                        pilotTitle: 'Pilot lease',
+                        pilotDesc: '6-12 month pilot for 2U4P nodes and sandbox pools, including tuning, operations scripts, and milestone reports.',
+                        managedTitle: 'Managed access',
+                        managedDesc: 'Equipment is hosted by zett.ai or a partner facility and accessed through VPN, SSH, or API, reducing customer site power and cooling requirements.',
+                        onpremTitle: 'On-prem lease',
+                        onpremDesc: 'Equipment is deployed on customer premises after confirming rack, power, cooling, network, security, and service windows.'
+                    },
+                    delivery: {
+                        eyebrow: 'What is included',
+                        title: 'Delivery Scope',
+                        category: 'Category',
+                        items: 'Lease Deliverables',
+                        hardware: 'Hardware',
+                        hardwareDesc: 'Server or tower chassis, CPU nodes, GPU/NPU/RPU-class XPUs, CXL RPU/LPU, CXL memory, NIC, and NVMe.',
+                        software: 'System Software',
+                        softwareDesc: 'Linux, CXL tools, XPU driver/runtime, GPU/NPU/RPU runtimes, agent sandbox images, and baseline container environment.',
+                        validation: 'Validation Tools',
+                        validationDesc: 'CXL bring-up scripts, STREAM/pointer-chase, fio, XPU smoke tests, LLM inference benchmarks, and agent task harnesses.',
+                        support: 'Support',
+                        supportDesc: 'Remote support, firmware/driver updates, performance tuning, issue reproduction, milestone reports, and next-stage deployment recommendations.'
+                    },
+                    qualification: {
+                        eyebrow: 'Qualification',
+                        title: 'Qualification Before Quote',
+                        desc: 'To avoid hardware mismatch and site deployment failure, each leasing project starts with a short technical qualification.',
+                        item1: '<strong>1. Agentic workload</strong><br>Coding agents, research agents, browser automation, RAG, tool use, or sandbox pools.',
+                        item2: '<strong>2. Deployment mode</strong><br>Managed remote access or on-prem customer deployment.',
+                        item3: '<strong>3. CPU + XPU mix</strong><br>CPU cores, GPU/NPU/RPU-class accelerators, CXL memory, storage, and network priority.',
+                        item4: '<strong>4. Site readiness</strong><br>Rack, power, cooling, network, VPN, and security policy readiness.',
+                        item5: '<strong>5. Success metrics</strong><br>Agent task throughput, tokens/s, latency, CXL bandwidth, sandbox utilization, and TCO.',
+                        item6: '<strong>6. Timeline</strong><br>30/60/90 day PoC or 6/12/24 month pilot.'
+                    },
+                    next: {
+                        eyebrow: 'Next step',
+                        title: 'Start with an agentic workload and topology review.',
+                        desc: 'Send the target agentic workload, lease duration, deployment location, CPU/XPU requirements, sandbox count, CXL memory, storage, and network needs. We will return a recommended configuration, delivery model, validation plan, and project quote.',
+                        cta: 'Contact zett.ai for lease planning'
+                    },
+                    footer: {
+                        title: 'zett.ai Lease Program',
+                        desc: 'CPU + XPU + CXL infrastructure for agentic workload evaluation, pilot, and scale-out planning.'
+                    }
+                },
+                zh: {
+                    nav: {
+                        products: '产品',
+                        architecture: '架构',
+                        resources: '资源',
+                        lease: '租赁',
+                        forum: '论坛',
+                        agentApi: '智能体 API',
+                        portal: '投资人门户',
+                        shop: '商店',
+                        quote: '获取报价'
+                    },
+                    hero: {
+                        eyebrow: '租赁方案',
+                        title: 'CPU + XPU Agentic Workload 基础设施租赁',
+                        subtitle: '面向客户 PoC、实验室验证和早期集群试点的租赁方案：从 CPU + XPU 塔式套件、2U1P/2U4P 高密度模块，到 Agent sandbox 资源池和 1000 台服务器规划。',
+                        desc: '目标是让团队先验证 CPU 编排、XPU 加速、CXL/LPU 内存扩展、GPU/NPU/RPU runtime、沙箱隔离和 Agentic workload 价值，再决定采购、集成或规模部署。',
+                        quoteCta: '获取租赁报价',
+                        packagesCta: '查看租赁包'
+                    },
+                    stats: {
+                        entryDesc: '开发者和客户演示',
+                        moduleDesc: '高密度服务器节点',
+                        pilotDesc: 'Agent 试点与性能报告',
+                        planDesc: '规模部署设计'
+                    },
+                    packages: {
+                        eyebrow: '租赁包',
+                        title: '面向 Agentic Workloads 的租赁包',
+                        desc: '租赁方案按验证深度分层。客户可以从低风险的塔式/单机 PoC 开始，确认 Agentic workload、CPU/XPU 拓扑和软件栈后，再进入 sandbox 试点和机架级设计。',
+                        towerTitle: '家用塔式机箱租赁',
+                        towerKicker: '开发者 / 实验室 / 客户演示套件',
+                        towerLi1: '• CPU + XPU 开发环境，单张 GPU/NPU-class 加速器，单张 CXL RPU/LPU。',
+                        towerLi2: '• 128GB-512GB CXL memory 扩展，用于 Agent context、KV cache、repo index 或 memory-tiering demo。',
+                        towerLi3: '• 适合 30-90 天 Agent PoC、SDK 适配、driver bring-up、客户现场演示。',
+                        nodeTitle: '2U1P 基础节点租赁',
+                        nodeKicker: '单路高密度开发节点',
+                        nodeLi1: '• 1P CPU、1-2 个 XPU 加速器、1 张 CXL RPU/LPU、可选 GPU-class 加速器。',
+                        nodeLi2: '• 面向 early access、客户 PoC、边缘机房、私有 Agent serving 和系统软件开发。',
+                        nodeLi3: '• 交付基础 benchmark、CXL bring-up、XPU runtime 和 RPU 数据通路验证。',
+                        moduleTitle: '2U4P 高密度模块租赁',
+                        moduleKicker: '多处理器 / 多加速器模块',
+                        moduleLi1: '• 4P CPU 或 4 节点模块，绑定多 XPU、多 RPU 和 4-8 张 GPU-class 加速器。',
+                        moduleLi2: '• 512GB-2TB CXL memory pool，用于长上下文 Agent、检索索引、artifact store 和内存驻留服务。',
+                        moduleLi3: '• 适合 6-12 个月 Agent workload 试点、数据中心评估、rack-level 产品定义。',
+                        pilotTitle: 'Sandbox Pool 试点租赁',
+                        pilotKicker: '带可报告指标的 Agent 集群试点',
+                        pilotLi1: '• 可按 GPU-heavy、mixed XPU 或 high-node-count sandbox layout 组织。',
+                        pilotLi2: '• 验证 CPU 调度、GPU/NPU/RPU-class XPU、CXL memory 和 Agent 编排软件的端到端价值。',
+                        pilotLi3: '• 输出 Agent task throughput、tokens/s、first-token latency、CXL bandwidth、RPU DMA、XPU offload 和 TCO 报告。'
+                    },
+                    billing: {
+                        eyebrow: '用量计费附加项',
+                        title: 'Agentic Workload 计费与 Sandbox 计费',
+                        desc: '用量计费可以放在硬件租赁之下，让客户在扩大到现场部署或集群部署前，先验证需要 CPU 隔离、XPU runtime、CXL memory、存储、网络和 API 用量的通用 Agentic workload。',
+                        aiTitle: 'Agentic Workload 计费',
+                        aiKicker: 'CPU + XPU runtime 用量',
+                        metered: '按量',
+                        aiLi1: '• 按 CPU runtime、XPU runtime、token 用量、模型规格、CXL memory 分配、存储、网络、API 用量和托管服务级别计费。',
+                        aiLi2: '• 适用于 Coding Agent、研究 Agent、浏览器自动化、私有模型服务、长上下文评估、RAG，以及从 PoC 到生产的过渡。',
+                        aiLi3: '• 可随租赁一起报价月度最低消费、承诺容量或弹性突发用量模型。',
+                        aiCta: '获取负载计费模型',
+                        agentTitle: '通用 Agent Sandbox 计费',
+                        agentKicker: '面向 CPU + XPU 负载的隔离环境',
+                        isolated: '隔离',
+                        agentLi1: '• 按 sandbox 实例、CPU/XPU 配额、加速器类型、运行时长、持久化存储、网络和 API 用量计费。',
+                        agentLi2: '• 面向 Coding Agent、研究 Agent、浏览器自动化、工具调用评估和可复现实验运行。',
+                        agentLi3: '• 支持按席位、按项目，或面向团队的承诺 sandbox 资源池。',
+                        agentCta: '获取沙箱计费模型'
+                    },
+                    commercial: {
+                        eyebrow: '商业结构',
+                        title: '租赁条款建议',
+                        desc: '价格不建议在公开页面固定承诺。CPU 节点、GPU/NPU/RPU-class XPU、CXL memory、sandbox 资源池和 2U 高密度配置受供应、地点、支持级别和交付方式影响，应采用按项目报价。',
+                        pocTitle: 'PoC 租赁',
+                        pocDesc: '30/60/90 天验证，适合塔式机箱和 2U1P。包含远程支持、bring-up checklist 和基础 benchmark。',
+                        pilotTitle: '试点租赁',
+                        pilotDesc: '6-12 个月试点，适合 2U4P 节点和 sandbox 资源池。包含性能调优、运维脚本和阶段报告。',
+                        managedTitle: '托管访问',
+                        managedDesc: '设备托管在 zett.ai 或合作机房，客户通过 VPN/SSH/API 访问，降低现场电力与散热门槛。',
+                        onpremTitle: '现场租赁',
+                        onpremDesc: '设备部署到客户现场，需确认机柜、电力、制冷、网络、安全和进场服务窗口。'
+                    },
+                    delivery: {
+                        eyebrow: '交付内容',
+                        title: '交付范围',
+                        category: '类别',
+                        items: '租赁交付项',
+                        hardware: '硬件',
+                        hardwareDesc: '服务器或塔式机箱、CPU 节点、GPU/NPU/RPU-class XPU、CXL RPU/LPU、CXL memory、NIC、NVMe。',
+                        software: '系统软件',
+                        softwareDesc: 'Linux、CXL 工具链、XPU driver/runtime、GPU/NPU/RPU runtime、Agent sandbox image、基础容器环境。',
+                        validation: '验证工具',
+                        validationDesc: 'CXL bring-up script、STREAM/pointer-chase、fio、XPU smoke test、LLM inference benchmark 和 Agent task harness。',
+                        support: '技术支持',
+                        supportDesc: '远程支持、固件/driver 更新、性能调优、问题复现、阶段性报告和下一阶段部署建议。'
+                    },
+                    qualification: {
+                        eyebrow: '资格确认',
+                        title: '报价前需要确认',
+                        desc: '为避免硬件不匹配和现场部署失败，每个租赁项目需要先完成简短技术确认。',
+                        item1: '<strong>1. Agentic workload / 负载</strong><br>Coding Agent、研究 Agent、浏览器自动化、RAG、工具调用或 sandbox pool。',
+                        item2: '<strong>2. 部署方式</strong><br>远程托管访问，还是客户现场部署。',
+                        item3: '<strong>3. CPU + XPU 组合</strong><br>CPU cores、GPU/NPU/RPU-class 加速器、CXL memory、存储和网络优先级。',
+                        item4: '<strong>4. 场地条件</strong><br>机柜、电力、制冷、网络、VPN、安全策略。',
+                        item5: '<strong>5. 成功指标</strong><br>Agent task throughput、tokens/s、latency、CXL bandwidth、sandbox utilization、TCO。',
+                        item6: '<strong>6. 时间线</strong><br>30/60/90 天 PoC，或 6/12/24 个月试点。'
+                    },
+                    next: {
+                        eyebrow: '下一步',
+                        title: '从 Agentic workload 与拓扑评审开始。',
+                        desc: '发送目标 Agentic workload、期望租期、部署地点、CPU/XPU 需求、sandbox 数量、CXL memory、存储和网络需求。我们会返回建议配置、交付方式、验证计划和项目报价。',
+                        cta: '联系租赁方案规划'
+                    },
+                    footer: {
+                        title: 'zett.ai 租赁方案',
+                        desc: '面向 Agentic workload 评估、试点和规模部署规划的 CPU + XPU + CXL 基础设施。'
+                    }
+                }
+            };
+
+            function getValue(obj, path) {
+                return path.split('.').reduce(function(value, key) {
+                    return value && value[key];
+                }, obj);
+            }
+
+            function applyLanguage(lang) {
+                var dictionary = translations[lang] || translations.en;
+                document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+                document.title = lang === 'zh'
+                    ? 'zett.ai 租赁方案 - CPU + XPU Agentic Workload 基础设施'
+                    : 'zett.ai Lease Program - CPU + XPU Agentic Workload Infrastructure';
+
+                document.querySelectorAll('[data-i18n]').forEach(function(element) {
+                    var value = getValue(dictionary, element.getAttribute('data-i18n'));
+                    if (value) element.textContent = value;
+                });
+
+                document.querySelectorAll('[data-i18n-html]').forEach(function(element) {
+                    var value = getValue(dictionary, element.getAttribute('data-i18n-html'));
+                    if (value) element.innerHTML = value;
+                });
+
+                document.querySelectorAll('.lang-toggle').forEach(function(button) {
+                    button.textContent = lang === 'zh' ? 'EN' : '中文';
+                    button.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+                });
+
+                try { localStorage.setItem('zettai-language', lang); } catch (_) {}
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
+                var initial = stored || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+                applyLanguage(initial);
+
+                document.querySelectorAll('.lang-toggle').forEach(function(button) {
+                    button.addEventListener('click', function() {
+                        var next = document.documentElement.lang === 'zh-CN' ? 'en' : 'zh';
+                        applyLanguage(next);
+                    });
+                });
+            });
+        })();
+    </script>
+    <script src="../assets/experience.js"></script>
+</body>
+</html>

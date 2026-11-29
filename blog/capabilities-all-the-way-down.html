@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Capabilities All The Way Down - Yiwei Yang</title>
+    <meta name="theme-color" content="rgb(138, 43, 226)">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=2.0, user-scalable=yes" />
+    <link rel="stylesheet" type="text/css" media="screen and (max-device-width: 500px)" href="/about/style_tiny.css">
+    <link rel="stylesheet" type="text/css" media="screen and (min-device-width: 500px)" href="/about/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Merriweather:300,400,700|Source+Sans+Pro:400,400i"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="/about/victoryang00.png">
+    <style>
+        .post-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            font-size: 17px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .post-content h2 {
+            float: none;
+            color: #8B2BE2;
+            margin-top: 40px;
+            margin-bottom: 12px;
+            font-size: 24px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 6px;
+        }
+
+        .post-content h3 {
+            float: none;
+            color: #6A0DAD;
+            margin-top: 28px;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .post-content p {
+            margin: 12px 0;
+            text-align: justify;
+        }
+
+        .post-header {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px 10px;
+        }
+
+        .post-header h1 {
+            float: none;
+            font-size: 30px;
+            color: #222;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .post-subtitle {
+            font-size: 18px;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .post-meta {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .post-tags span {
+            display: inline-block;
+            background: #f0e6ff;
+            color: #6A0DAD;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+
+        .post-footer {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 14px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #8B2BE2;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="section row" style="border-bottom: none;">
+            <div style="padding: 15px 20px;">
+                <a href="/blog/" class="back-link"><i class="fa fa-arrow-left"></i> Back to Blog</a>
+            </div>
+        </div>
+
+        <div class="post-header">
+            <h1>Capabilities All The Way Down: A Feasibility Analysis for WebAssembly Operating Systems on CXL Devices</h1>
+            <div class="post-subtitle">Exploring the intersection of capability-based Wasm runtimes and memory-semantic fabrics</div>
+            <div class="post-meta">2026-04-01</div>
+            <div class="post-tags">
+                <span>WebAssembly</span>
+                <span>CXL</span>
+                <span>CHERI</span>
+                <span>Capability Security</span>
+                <span>Near-Memory Computing</span>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="post-content">
+            <h2>Introduction</h2>
+            <p>The computing landscape is converging on two transformative technologies that, while developed in isolation, share a profound architectural kinship. WebAssembly (Wasm) has emerged as a portable, sandboxed execution format that promises language-neutral computation with strong isolation guarantees. Simultaneously, Compute Express Link (CXL) is reshaping memory architectures by enabling cache-coherent, byte-addressable access to pooled memory resources across device boundaries. The question this post explores is whether these two paradigms can be married: specifically, whether a capability-based WebAssembly operating system is feasible and beneficial as the computational substrate for CXL-attached devices.</p>
+
+            <p>This analysis draws from recent work on CHERI-enhanced WebAssembly runtimes, particularly cWAMR's integration of hardware-enforced capability security, and the Gapfruit OS project's demonstration that capability-based security can extend from application runtimes down through the operating system kernel to hardware. We argue that CXL devices represent an ideal deployment target for such systems, where the unique memory semantics of CXL.mem and CXL.cache protocols align naturally with capability-based memory protection models.</p>
+
+            <h2>Background: The Three Pillars</h2>
+
+            <h3>WebAssembly and Capability Security</h3>
+            <p>WebAssembly's original design centered on a linear memory model where programs access a contiguous byte-addressable array through integer offsets. While this provides software-level sandboxing, the security guarantees remain fundamentally enforced through dynamic bounds checks and virtual memory protections. Studies have demonstrated that these software mechanisms can impose performance overheads ranging from 20% to over 650% on compute-intensive workloads, and they remain vulnerable to speculative execution attacks that transiently bypass bounds validation.</p>
+
+            <p>The cWAMR project represents a fundamental departure from this approach by porting the WebAssembly Micro Runtime to execute on CHERI architecture. CHERI replaces untyped pointers with capabilities: 128-bit enriched references that embed bounds, permissions, and provenance metadata directly into the pointer representation. The processor enforces these constraints on every memory access, eliminating the need for software bounds checks while providing hardware-guaranteed spatial and temporal memory safety. Each capability contains a 64-bit virtual address, compressed bounds specifying valid memory limits, permission bits controlling allowed operations, and a hidden validity tag tracked atomically in hardware to ensure authenticity.</p>
+
+            <p>The cWAMR architecture introduces several key innovations relevant to our discussion. The capability-aware WASI layer (cWASI) mediates all system calls through CHERI-sealed references, ensuring per-compartment access control without the overhead of enclave transitions. Secure externref handling enables memory-safe interaction between WebAssembly modules and host-native functions. The system supports fine-grained compartmentalization where each Wasm module executes within its own capability-constrained compartment, with hardware-enforced boundaries that cannot be bypassed in software.</p>
+
+            <h3>Gapfruit OS: Capabilities to the Metal</h3>
+            <p>The Gapfruit OS project, presented at WASM I/O 2024, demonstrates that capability-based security need not stop at the application boundary. Built atop microkernel architectures like Genode and seL4, Gapfruit extends capability-based isolation through the entire software stack. Even Linux device drivers execute within isolated compartments, dramatically reducing the blast radius of driver vulnerabilities. An exploited NIC driver bug, which would traditionally compromise the entire system, becomes contained within its capability domain.</p>
+
+            <p>The key insight from Gapfruit is that WASI's security guarantees depend entirely on the integrity of the underlying operating system. If the runtime host is compromised, the Wasm sandbox provides no meaningful protection. By pushing capability-based security down to the hardware interface, Gapfruit eliminates this dependency, creating what they term "capabilities all the way down." The combination with TPM-backed device identities enables zero-trust provisioning where devices can attest their integrity and receive workload deployments securely.</p>
+
+            <h3>CXL Memory Architecture</h3>
+            <p>Compute Express Link represents a fundamental shift in how we conceptualize memory in distributed systems. Built atop PCIe physical layer, CXL defines three protocols: CXL.io for standard PCIe semantics, CXL.cache enabling devices to cache host memory with full coherence, and CXL.mem allowing hosts to access device-attached memory as if it were local DRAM. Type 3 CXL devices function as memory expanders, presenting device-attached memory that the host can map into its address space and access with cache-coherent load/store semantics.</p>
+
+            <p>What makes CXL particularly interesting for our purposes is the memory pooling and sharing capabilities enabled by CXL 2.0 and beyond. Multiple hosts can share access to pooled memory resources, with the CXL switch fabric managing coherence and routing. This creates architectural scenarios where memory regions must be protected not just from errant software on a single host, but from potentially untrusted hosts across the fabric. Furthermore, CXL devices increasingly incorporate computational elements, from simple programmable memory controllers to full processors capable of executing near-memory computation.</p>
+
+            <h2>The Case for Wasm OS on CXL Devices</h2>
+
+            <h3>Architectural Alignment</h3>
+            <p>The marriage of capability-based Wasm runtimes with CXL devices is architecturally compelling because both systems fundamentally concern themselves with controlled, fine-grained access to memory regions. CXL's memory semantics require careful management of which hosts can access which memory regions, with what permissions, and under what coherence protocols. Capability-based systems provide exactly this abstraction at the software level, encoding bounds and permissions directly into memory references.</p>
+
+            <p>Consider a CXL memory pooling scenario where multiple hosts share access to a common memory region. Traditional protection mechanisms rely on page tables and IOMMU configurations that are coarse-grained and managed by privileged software. A capability-based Wasm OS running on the CXL device's computational element could mediate access at much finer granularity. Each host's connection to the shared memory would be represented as a capability with explicit bounds and permissions. The Wasm runtime's hardware-enforced capability checks would prevent any access outside the granted region, even in the presence of speculative execution or compromised host software.</p>
+
+            <h3>Near-Memory Computation with Isolation</h3>
+            <p>CXL Type 3 devices with computational capabilities, often termed Computational Storage Devices (CSDs) when built on storage semantics, enable near-memory processing that reduces data movement. Executing computation near the memory pool rather than pulling data across the CXL fabric can dramatically improve performance for memory-bound workloads. However, this raises profound questions about isolation and trust: if computation executes on shared infrastructure, how do we prevent one tenant's workload from accessing another's data?</p>
+
+            <p>The cWAMR approach provides an elegant solution. Each computational workload would execute as a WebAssembly module within its own capability compartment. The module's view of memory would be bounded by its granted capabilities, with hardware enforcement preventing any access to memory belonging to other tenants. Unlike TEE-based approaches that incur substantial overhead from enclave transitions and encrypted memory, capability-based isolation operates at native speeds with per-instruction enforcement.</p>
+
+            <p>The cWASI interface model is particularly relevant here. Rather than relying on ambient authority where any code can invoke any system call, cWASI binds resources to module compartments using sealed capability tokens. A file descriptor or memory region handle would be represented as a sealed capability that can only be dereferenced by the owning module. Cross-module communication requires explicit capability delegation, maintaining strict least-privilege boundaries.</p>
+
+            <h3>Workload Portability and Migration</h3>
+            <p>WebAssembly's language-neutral bytecode format provides inherent portability that maps well to heterogeneous CXL topologies. A Wasm module compiled from C++, Rust, or any supported language can execute unchanged on any compliant runtime. In a CXL fabric with diverse device types, computational elements with different ISAs, or devices from multiple vendors, this portability becomes essential.</p>
+
+            <p>More intriguingly, capability-based Wasm opens the possibility of workload migration within the CXL fabric. A computation initially executing on one CXL device could be migrated to another device, perhaps due to load balancing or resource availability, with its capability state serialized and reconstructed at the destination. The strong encapsulation properties of capabilities mean that migration cannot inadvertently grant additional permissions. This stands in contrast to TEE-based approaches where migration requires complex re-attestation and secret provisioning protocols.</p>
+
+            <h2>Technical Feasibility Analysis</h2>
+
+            <h3>Hardware Requirements</h3>
+            <p>The most significant barrier to capability-based Wasm on CXL devices is the current scarcity of CHERI-enabled processors. The ARM Morello platform, developed under the UK Digital Security by Design program, is presently the primary implementation, and it targets application processors rather than embedded controllers suitable for CXL devices. However, several factors suggest this barrier is surmountable.</p>
+
+            <p>First, CXL device computational elements span a wide range of capabilities. High-end devices may incorporate full application processors where Morello or future CHERI implementations could be directly deployed. Second, CHERI's fundamental principles, specifically bounds and permission metadata attached to pointers, can be approximated in software on non-CHERI hardware with varying degrees of performance impact. The cWAMR project already supports hybrid mode where CHERI enforcement is selectively applied to high-risk operations, suggesting a migration path from software-emulated to hardware-enforced capabilities as CHERI-enabled embedded processors become available.</p>
+
+            <p>Third, the RISC-V ecosystem provides a pathway to custom CHERI implementations. CHERI-RISC-V ports exist, and RISC-V's presence in CXL device controllers is growing. A purpose-built CHERI-RISC-V controller for CXL devices is technically feasible, though would require significant engineering investment.</p>
+
+            <h3>Memory Model Reconciliation</h3>
+            <p>WebAssembly's linear memory model and CXL's cache-coherent memory semantics require careful reconciliation. Standard Wasm assumes a single contiguous memory that grows dynamically but is not shared with external entities. CXL memory, by contrast, may be accessed concurrently by multiple hosts with full cache coherence.</p>
+
+            <p>The capability model actually simplifies this reconciliation. Rather than exposing CXL memory as a traditional Wasm linear memory, the runtime could present memory regions as capability-bounded objects. A Wasm module requesting access to shared CXL memory would receive a capability encoding the granted region's bounds and permissions. Memory accesses through this capability would be hardware-checked regardless of concurrent access patterns.</p>
+
+            <p>For shared memory scenarios, the Wasm threads proposal's shared memory primitives would need extension to interact with CXL coherence. Atomic operations in Wasm would map to CXL-coherent atomics, with the capability system ensuring that only authorized modules can participate in shared-memory communication. This is an area requiring further specification work, but the fundamental mechanisms are compatible.</p>
+
+            <h3>Runtime Performance Considerations</h3>
+            <p>Performance is a primary concern for CXL devices, where latency additions from the PCIe interconnect already impose overhead compared to local DRAM access. Adding a Wasm interpretation or JIT compilation layer could be problematic if it significantly increases access latency.</p>
+
+            <p>Several factors mitigate this concern. First, Wasm runtimes support ahead-of-time (AoT) compilation where modules are compiled to native code before deployment. cWAMR's AoT path compiles Wasm to C via wasm2c, then to CHERI-enforced native code via CHERI-LLVM. The resulting binary executes at near-native speed with hardware-enforced capability checks imposing minimal overhead. Second, the workloads most suitable for CXL near-memory computation are typically compute-intensive operations over large datasets, aggregation, filtering, or simple analytics, where the reduction in data movement dominates the modest per-operation overhead of capability checks.</p>
+
+            <p>Benchmarking on Morello hardware has demonstrated that CHERI capability enforcement imposes single-digit percentage overheads for memory-intensive workloads, substantially less than the 20-650% overhead of software bounds checking documented in traditional Wasm runtimes. For CXL applications where the alternative is moving data across the fabric, even moderate computational overhead at the device is likely favorable.</p>
+
+            <h3>Operating System Foundation</h3>
+            <p>A capability-based Wasm OS for CXL devices would require careful selection of the underlying kernel and runtime environment. The Gapfruit approach, using Genode or seL4 as a microkernel foundation, provides a proven path to capability-based system organization. seL4's formal verification guarantees are particularly attractive for high-assurance deployments.</p>
+
+            <p>For CXL devices, the OS would need to manage several unique concerns. CXL device initialization and enumeration requires interaction with host systems through defined protocols. Memory region management must coordinate with CXL fabric topology to understand which memory regions are accessible and with what latency characteristics. Coherence management may require software involvement for complex topologies beyond what hardware automatically handles.</p>
+
+            <p>These requirements suggest a minimal runtime design where the Wasm OS focuses narrowly on secure workload execution, delegating management and orchestration to host-side software. The device-side OS would expose a capability-mediated interface for workload deployment, memory region assignment, and result retrieval, without attempting to replicate full operating system functionality on the constrained device.</p>
+
+            <h2>Research and Development Roadmap</h2>
+
+            <h3>Phase 1: Software-Emulated Prototype</h3>
+            <p>The immediate path forward involves developing a software prototype that demonstrates capability-based Wasm execution in CXL-like memory configurations. Using QEMU's CXL emulation capabilities combined with a Wasm runtime modified for capability semantics, researchers could validate the architectural concepts without requiring specialized hardware. The prototype would focus on demonstrating multi-tenant isolation, capability-mediated memory access, and workload portability across emulated devices.</p>
+
+            <h3>Phase 2: Morello Integration</h3>
+            <p>With a validated software prototype, the next phase would port the system to ARM Morello hardware. While Morello is not directly suitable as a CXL device controller, it enables validation of hardware-enforced capability semantics for Wasm execution. Performance characterization on Morello would establish baseline expectations for capability overhead and inform optimization efforts.</p>
+
+            <h3>Phase 3: Custom Hardware Exploration</h3>
+            <p>The most ambitious phase involves exploring purpose-built hardware that combines CXL device controller functionality with CHERI capability enforcement. This could take several forms: an FPGA-based prototype implementing CHERI-RISC-V with CXL protocol support, collaboration with CXL device vendors to incorporate capability extensions into their controller designs, or longer-term advocacy for CHERI-like features in CXL specification evolution.</p>
+
+            <h3>Specification Extensions</h3>
+            <p>Several specification extensions would facilitate this vision. The CXL specification could benefit from defined mechanisms for capability metadata propagation across the fabric, enabling host-side capability systems to extend trust to device-side computation. The WASI specification could be extended with primitives for CXL-specific operations like memory region discovery, coherence domain management, and fabric topology queries. These extensions should preserve the fundamental capability-based security model while exposing CXL-specific functionality.</p>
+
+            <h2>Challenges and Open Questions</h2>
+
+            <h3>Hardware Availability</h3>
+            <p>The most significant practical challenge remains hardware availability. CHERI-enabled processors suitable for CXL device controllers do not currently exist as commercial products. While the technical path through CHERI-RISC-V is clear, the engineering investment required is substantial. Industry adoption would benefit from demonstration of compelling use cases that justify this investment.</p>
+
+            <h3>Ecosystem Maturity</h3>
+            <p>Both CHERI and CXL are relatively early in their ecosystem development. CHERI toolchains, while functional, lack the maturity and breadth of mainstream development environments. CXL devices are beginning to appear commercially, but computational CXL devices remain largely research prototypes. Building a Wasm OS that depends on both technologies compounds these ecosystem challenges.</p>
+
+            <h3>Management Complexity</h3>
+            <p>Introducing a new operating system layer on CXL devices adds management complexity. Existing CXL devices present relatively simple interfaces to host software. A Wasm OS would require orchestration systems for workload deployment, monitoring infrastructure for observability, and security infrastructure for capability management. These systems must integrate with existing datacenter management practices to be viable.</p>
+
+            <h3>Performance Characterization</h3>
+            <p>While theoretical analysis suggests acceptable performance, empirical characterization across diverse workloads is needed. The interaction between Wasm execution overhead, capability checking costs, and CXL latency characteristics must be understood to identify suitable application domains.</p>
+
+            <h2>Conclusion</h2>
+            <p>The feasibility of a capability-based WebAssembly operating system for CXL devices rests on solid architectural foundations. The alignment between capability-based memory protection and CXL's need for fine-grained memory access control is compelling. The demonstrated success of cWAMR in bringing hardware-enforced capabilities to Wasm execution, combined with Gapfruit's proof that capabilities can extend through the entire system stack, establishes that the software architecture is achievable. The portability and isolation properties of Wasm map naturally to the multi-tenant, heterogeneous nature of CXL memory fabrics.</p>
+
+            <p>The primary barriers are practical rather than fundamental. Hardware enabling CHERI capability enforcement in CXL device controllers does not yet exist commercially, though technical paths through CHERI-RISC-V are clear. Ecosystem maturity for both CHERI and computational CXL devices requires continued investment. Management infrastructure for Wasm OS deployment would need development.</p>
+
+            <p>For researchers and practitioners working at the intersection of memory systems and secure computation, this represents a fertile area for exploration. Near-term opportunities include software prototypes demonstrating the architectural concepts, Morello-based validation of capability-enforced Wasm execution, and specification work extending WASI for CXL-specific operations. Longer-term, the vision of capability-based secure computation within the memory fabric offers a compelling alternative to traditional trust models that assume hosts are trusted and devices are passive.</p>
+
+            <p>The convergence of capability security, WebAssembly portability, and CXL memory semantics may ultimately enable computing architectures where security guarantees are maintained not through perimeter defense or cryptographic attestation, but through architectural enforcement from application code through runtime through operating system through hardware, capabilities all the way down to the memory fabric itself.</p>
+        </div>
+
+        <div class="post-footer">
+            This analysis synthesizes insights from the cWAMR project's CHERI-WebAssembly integration and Gapfruit OS's capability-based microkernel architecture, applying them to the emerging domain of CXL computational memory devices.
+        </div>
+
+        <footer class="site-footer"></footer>
+    </div>
+</body>
+
+</html>

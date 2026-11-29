@@ -8,11 +8,11 @@
 
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/vendor/lucide.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script>
@@ -31,38 +31,6 @@
         };
     </script>
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                        },
-                        ink: {
-                            950: '#111827',
-                            900: '#172033',
-                            800: '#243044',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         .forum-scrollbar::-webkit-scrollbar {
             width: 10px;
@@ -229,58 +197,39 @@
             top: 0 !important;
         }
     </style>
+    <link rel="stylesheet" href="../assets/experience.css">
+    <link rel="stylesheet" href="../assets/design-system.css">
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
-    <nav class="fixed w-full bg-white/90 backdrop-blur-sm border-b border-slate-200 z-50 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="../" class="flex-shrink-0 flex items-center gap-2" aria-label="Back to zett.ai home">
-                    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
-                            </linearGradient>
-                        </defs>
-                        <circle cx="50" cy="50" r="35" fill="url(#logoGrad)"/>
-                        <circle cx="38" cy="45" r="3" fill="white"/>
-                        <circle cx="62" cy="45" r="3" fill="white"/>
-                        <path d="M 35 55 Q 50 65 65 55" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    </svg>
-                    <span class="font-mono font-bold text-xl text-slate-900">zett.ai</span>
-                </a>
-
-                <div class="hidden md:flex items-center gap-7 text-sm font-medium">
-                    <a href="../#products" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.products">Products</a>
-                    <a href="../lease/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.lease">Leasing</a>
-                    <a href="./" class="text-brand-700 hover:text-brand-900 transition-colors" data-i18n="nav.forum">Forum</a>
-                    <a href="../portal/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.portal">Investor Portal</a>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <button type="button" class="lang-toggle inline-flex items-center justify-center rounded-md border border-slate-200 bg-white px-2.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-brand-200 hover:text-brand-700 sm:px-3" aria-label="Switch language">中文</button>
-                    <button id="token-button" type="button" class="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-brand-200 hover:text-brand-700" title="GitHub token" data-i18n-title="actions.githubToken">
-                        <i data-lucide="key-round" class="w-4 h-4"></i>
-                        <span id="token-button-label" class="hidden sm:inline">Login</span>
-                    </button>
-                    <button id="new-thread-button" type="button" class="inline-flex items-center gap-2 rounded-md bg-slate-900 px-3 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-slate-800">
-                        <i data-lucide="square-pen" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline" data-i18n="actions.newThread">New Thread</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+<body class="site-refresh page-forum bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+<a class="skip-link" href="#main-content">Skip to content / 跳转到内容</a>
+    <nav class="site-nav" aria-label="Main navigation / 主导航">
+      <div class="site-nav-inner">
+        <a href="../" class="site-brand" aria-label="zett.ai home"><svg class="site-brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><path d="M10 11H25L11 25H26M11 18H25" stroke="#f8f9f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>zett<span class="brand-dot">.</span>ai</span></a>
+        <div class="site-nav-menu" id="site-menu"><a data-copy-en="Leasing" data-copy-zh="租赁" href="../lease/">Leasing</a>
+<a data-copy-en="Forum" data-copy-zh="论坛" href="../forum/" aria-current="page">Forum</a>
+<a data-copy-en="Agent API" data-copy-zh="智能体 API" href="../agent-api/">Agent API</a>
+<a data-copy-en="Investor Portal" data-copy-zh="投资人门户" href="../portal/">Investor Portal</a>
+<a data-copy-en="Pricing" data-copy-zh="定价" href="https://workspace.zettai.us/pricing/">Pricing</a>
+<a data-copy-en="Shop" data-copy-zh="商店" href="https://shop.zettai.us/">Shop</a></div>
+        <div class="site-nav-actions"><button type="button" class="lang-toggle site-language" aria-label="切换到中文">中文</button><button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu / 打开菜单"><span></span><span></span></button></div>
+      </div>
     </nav>
 
-    <main class="pt-24 pb-12">
+    <main id="main-content" class="forum-main pb-12">
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div class="forum-heading mb-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
                 <div>
                     <p class="text-sm font-mono font-bold uppercase text-brand-700" data-i18n="hero.eyebrow">Zettai Forum</p>
                     <h1 class="mt-2 text-3xl font-serif font-bold text-slate-950" data-i18n="hero.title">Zettai Discussion Board</h1>
                     <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600" data-i18n="hero.subtitle">
                         Public engineering questions, product feedback, partner notes, and roadmap discussions.
-                    </p>
+                    </p><div class="forum-actions"><button class="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-brand-200 hover:text-brand-700" data-i18n-title="actions.githubToken" id="token-button" title="GitHub token" type="button">
+<i class="w-4 h-4" data-lucide="key-round"></i>
+<span class="" id="token-button-label">Login</span>
+</button><button class="inline-flex items-center gap-2 rounded-md bg-slate-900 px-3 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-slate-800" id="new-thread-button" type="button">
+<i class="w-4 h-4" data-lucide="square-pen"></i>
+<span class="" data-i18n="actions.newThread">New Thread</span>
+</button></div>
                 </div>
                 <div class="grid grid-cols-3 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
                     <div class="border-r border-slate-200 px-4 py-3">
@@ -347,14 +296,14 @@
                 </section>
             </div>
         </section>
-    </main>
+    </main><footer class="forum-footer"><span data-copy-en="Built in the open. Discuss what comes next." data-copy-zh="开放构建，一起讨论下一步。" >Built in the open. Discuss what comes next.</span><a href="https://github.com/Zettai-US/Zettai-US.github.io/issues"><span data-copy-en="Continue on GitHub ↗" data-copy-zh="前往 GitHub 讨论 ↗" >Continue on GitHub ↗</span></a></footer>
 
     <div id="new-thread-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/50 px-4 py-6 backdrop-blur-sm">
         <div class="w-full max-w-2xl rounded-lg bg-white shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-950" data-i18n="modal.newTitle">New Forum Thread</h2>
-                    <p class="text-xs text-slate-500" data-i18n="modal.newDesc">Creates a public discussion in CXLMemUring/Zettai.github.io.</p>
+                    <p class="text-xs text-slate-500" data-i18n="modal.newDesc">Creates a public discussion in Zettai-US/Zettai-US.github.io.</p>
                 </div>
                 <button type="button" class="modal-close inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900" title="Close" data-i18n-title="actions.close">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -440,8 +389,8 @@
 
     <script>
         var REPO = {
-            owner: 'CXLMemUring',
-            name: 'Zettai.github.io'
+            owner: 'Zettai-US',
+            name: 'Zettai-US.github.io'
         };
 
         var FORUM_LABEL = 'forum';
@@ -457,7 +406,9 @@
                     products: 'Products',
                     lease: 'Leasing',
                     forum: 'Forum',
-                    portal: 'Investor Portal'
+                    agentApi: 'Agent API',
+                    portal: 'Investor Portal',
+                    shop: 'Shop'
                 },
                 hero: {
                     eyebrow: 'Zettai Forum',
@@ -511,7 +462,7 @@
                 },
                 modal: {
                     newTitle: 'New Forum Thread',
-                    newDesc: 'Creates a public discussion in CXLMemUring/Zettai.github.io.',
+                    newDesc: 'Creates a public discussion in Zettai-US/Zettai-US.github.io.',
                     titleLabel: 'Title',
                     titlePlaceholder: 'What should this discussion be called?',
                     categoryLabel: 'Category',
@@ -570,7 +521,9 @@
                     products: '产品',
                     lease: '租赁',
                     forum: '论坛',
-                    portal: '投资人门户'
+                    agentApi: '智能体 API',
+                    portal: '投资人门户',
+                    shop: '商店'
                 },
                 hero: {
                     eyebrow: 'Zettai 论坛',
@@ -624,7 +577,7 @@
                 },
                 modal: {
                     newTitle: '新建论坛主题',
-                    newDesc: '将在 CXLMemUring/Zettai.github.io 创建公开讨论。',
+                    newDesc: '将在 Zettai-US/Zettai-US.github.io 创建公开讨论。',
                     titleLabel: '标题',
                     titlePlaceholder: '这次讨论叫什么？',
                     categoryLabel: '分类',
@@ -678,7 +631,7 @@
         };
 
         function getInitialForumLanguage() {
-            var stored = localStorage.getItem('zettai-language');
+            var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
             if (stored === 'zh' || stored === 'en') return stored;
             return (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
         }
@@ -1757,5 +1710,6 @@
         }
     </script>
     <script async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="../assets/experience.js"></script>
 </body>
 </html>

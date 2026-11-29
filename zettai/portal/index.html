@@ -6,7 +6,7 @@
     <title>Investor Portal - zett.ai</title>
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/site.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,212 +14,58 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                        },
-                        accent: {
-                            blue: '#667eea',
-                            purple: '#764ba2',
-                            pink: '#ff6b9d',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background:
-                linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.92) 42%, rgba(2, 6, 23, 0.98)),
-                linear-gradient(45deg, rgba(20, 184, 166, 0.16), rgba(124, 58, 237, 0.14));
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-                linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 38%, rgba(20, 184, 166, 0.08) 70%, transparent);
-            background-size: 42px 42px, 42px 42px, 100% 100%;
-            mask-image: linear-gradient(to bottom, black, rgba(0, 0, 0, 0.72) 68%, transparent);
-        }
-
-        body > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .glass-nav-dark {
-            background: rgba(15, 23, 42, 0.64);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 24px 70px -44px rgba(0, 0, 0, 0.88);
-            backdrop-filter: blur(28px) saturate(1.35);
-            -webkit-backdrop-filter: blur(28px) saturate(1.35);
-        }
-
-        .glass-dark,
-        .glass-frame {
-            position: relative;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.055));
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow:
-                0 32px 86px -54px rgba(0, 0, 0, 0.95),
-                inset 0 1px 0 rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(26px) saturate(1.3);
-            -webkit-backdrop-filter: blur(26px) saturate(1.3);
-        }
-
-        .glass-dark::before,
-        .glass-frame::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 34%);
-            opacity: 0.72;
-        }
-
-        .glass-dark > *,
-        .glass-frame > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .glass-chip-dark,
-        .glass-button-dark {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 22px 58px -44px rgba(0, 0, 0, 0.82);
-            backdrop-filter: blur(20px) saturate(1.25);
-            -webkit-backdrop-filter: blur(20px) saturate(1.25);
-        }
-
-        .glass-primary {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(20, 184, 166, 0.72));
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 22px 60px -38px rgba(20, 184, 166, 0.72);
-        }
-
-        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-            .glass-nav-dark,
-            .glass-dark,
-            .glass-frame,
-            .glass-chip-dark,
-            .glass-button-dark {
-                backdrop-filter: none;
-                -webkit-backdrop-filter: none;
-            }
-        }
-    </style>
+    <script src="../assets/vendor/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/experience.css">
+    <link rel="stylesheet" href="../assets/design-system.css">
 </head>
-<body class="text-white font-sans antialiased min-h-screen selection:bg-brand-100 selection:text-brand-900">
-
-    <!-- Header -->
-    <nav class="glass-nav-dark fixed w-full z-50 transition-all duration-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center gap-6">
-                <a href="../" class="flex-shrink-0 flex items-center gap-3" aria-label="zett.ai home">
-                    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
-                            </linearGradient>
-                        </defs>
-                        <circle cx="50" cy="50" r="35" fill="url(#logoGrad)"/>
-                        <circle cx="38" cy="45" r="3" fill="white"/>
-                        <circle cx="62" cy="45" r="3" fill="white"/>
-                        <path d="M 35 55 Q 50 65 65 55" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    </svg>
-                    <span class="font-mono font-bold text-xl tracking-tight text-brand-400">zett.ai</span>
-                </a>
-                <div class="hidden items-center gap-7 text-sm font-medium md:flex">
-                    <a href="../#products" class="text-slate-300 transition-colors hover:text-brand-200" data-i18n="nav.products">Products</a>
-                    <a href="../lease/" class="text-slate-300 transition-colors hover:text-brand-200" data-i18n="nav.lease">Leasing</a>
-                    <a href="../forum/" class="text-slate-300 transition-colors hover:text-brand-200" data-i18n="nav.forum">Forum</a>
-                    <a href="./" class="text-brand-200 transition-colors hover:text-white" data-i18n="nav.portal">Investor Portal</a>
-                </div>
-                <div class="flex items-center">
-                    <button type="button" class="lang-toggle glass-button-dark rounded-md px-3 py-1.5 text-sm font-medium text-brand-200 transition-colors hover:text-white" aria-label="Switch language">中文</button>
-                </div>
-            </div>
-        </div>
+<body class="site-refresh page-portal text-slate-900 font-sans antialiased min-h-screen selection:bg-brand-100 selection:text-brand-900">
+<!-- Header -->
+    <a class="skip-link" href="#main-content">Skip to content / 跳转到内容</a>
+    <nav class="site-nav" aria-label="Main navigation / 主导航">
+      <div class="site-nav-inner">
+        <a href="../" class="site-brand" aria-label="zett.ai home"><svg class="site-brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><path d="M10 11H25L11 25H26M11 18H25" stroke="#f8f9f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>zett<span class="brand-dot">.</span>ai</span></a>
+        <div class="site-nav-menu" id="site-menu"><a data-copy-en="Leasing" data-copy-zh="租赁" href="../lease/">Leasing</a>
+<a data-copy-en="Forum" data-copy-zh="论坛" href="../forum/">Forum</a>
+<a data-copy-en="Agent API" data-copy-zh="智能体 API" href="../agent-api/">Agent API</a>
+<a data-copy-en="Investor Portal" data-copy-zh="投资人门户" href="../portal/" aria-current="page">Investor Portal</a>
+<a data-copy-en="Pricing" data-copy-zh="定价" href="https://workspace.zettai.us/pricing/">Pricing</a>
+<a data-copy-en="Shop" data-copy-zh="商店" href="https://shop.zettai.us/">Shop</a></div>
+        <div class="site-nav-actions"><button type="button" class="lang-toggle site-language" aria-label="切换到中文">中文</button><button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu / 打开菜单"><span></span><span></span></button></div>
+      </div>
     </nav>
 
     <!-- Hero -->
-    <header class="relative pt-32 pb-12 lg:pt-40 lg:pb-16 overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="glass-chip-dark inline-flex items-center gap-2 px-3 py-1 rounded-full text-brand-200 text-xs font-mono font-medium mb-6" data-i18n="hero.badge">
-                Insider Access
-            </div>
-            <h1 class="text-3xl md:text-5xl font-serif font-bold text-white tracking-tight mb-4" data-i18n="hero.title">
-                Investor Portal
-            </h1>
-            <p class="text-lg text-slate-400 font-light max-w-2xl mx-auto" data-i18n="hero.subtitle">
-                Confidential documents and resources for investors and partners
-            </p>
-        </div>
-    </header>
+    <header class="portal-hero"><div><p class="hero-kicker"><span data-copy-en="INVESTOR &amp; PARTNER RESOURCES" data-copy-zh="投资人及合作伙伴资源" >INVESTOR &amp; PARTNER RESOURCES</span></p><h1 data-copy-en="Explore the thinking.
+See what comes next." data-copy-zh="读懂技术，
+看见下一步。" class="page-headline">Explore the thinking.
+See what comes next.</h1><p data-copy-en="Technical foundations, product direction, and the materials to start a conversation with Zettai." data-copy-zh="从技术原理到产品方向，了解 Zettai，并与我们开启下一次对话。" class="page-intro">Technical foundations, product direction, and the materials to start a conversation with Zettai.</p><div class="hero-actions"><a href="#documents" class="site-button primary"><span data-copy-en="Explore the documents" data-copy-zh="浏览资料" >Explore the documents</span><span aria-hidden="true">↓</span></a><a href="mailto:vickie@zettai.us" class="site-text-link"><span data-copy-en="Contact the team ↗" data-copy-zh="联系团队 ↗" >Contact the team ↗</span></a></div><p data-copy-en="Public materials · available without sign-in" data-copy-zh="公开资料 · 无需登录" class="hero-footnote">Public materials · available without sign-in</p></div><div class="document-visual" aria-hidden="true"><div class="document-sheet document-sheet-back"><span>ZETTENGINE</span><div class="document-rack"><i></i><i></i><i></i></div><strong>Product &amp; vision</strong></div><div class="document-sheet"><span>ZETTAI / ENGINEERING</span><i data-lucide="file-text"></i><strong>Ideas,
+by design.</strong><div class="document-lines"><i></i><i></i><i></i></div><small>TECHNICAL WHITE PAPER ↗</small></div><span class="document-caption">OPEN THE DOCUMENTATION. START A CONVERSATION.</span></div></header>
 
     <!-- Main Content -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
 
         <!-- Document Cards -->
-        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <section id="documents" class="document-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             <!-- White Paper Card -->
             <div class="glass-dark rounded-lg p-6 transition-all hover:border-brand-400/40">
                 <div class="flex items-start gap-4 mb-5">
                     <div class="flex-shrink-0">
-                        <svg width="50" height="50" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="5" width="40" height="50" rx="4" fill="#667eea"/>
-                            <rect x="16" y="12" width="28" height="3" rx="1.5" fill="white" opacity="0.9"/>
-                            <rect x="16" y="18" width="28" height="2" rx="1" fill="white" opacity="0.6"/>
-                            <rect x="16" y="23" width="22" height="2" rx="1" fill="white" opacity="0.6"/>
-                            <rect x="16" y="28" width="28" height="2" rx="1" fill="white" opacity="0.6"/>
-                            <rect x="16" y="33" width="18" height="2" rx="1" fill="white" opacity="0.6"/>
-                            <rect x="16" y="38" width="25" height="2" rx="1" fill="white" opacity="0.6"/>
-                            <rect x="16" y="43" width="20" height="2" rx="1" fill="white" opacity="0.6"/>
-                        </svg>
+                        <div class="document-icon"><i data-lucide="file-text" aria-hidden="true"></i></div>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-1" data-i18n="docs.whitepaperTitle">Zettai White Paper</h3>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1" data-i18n="docs.whitepaperTitle">Zettai White Paper</h3>
                         <span class="text-xs text-slate-500 font-mono" data-i18n="docs.whitepaperKicker">Technical Documentation</span>
                     </div>
                 </div>
-                <p class="text-sm text-slate-400 leading-relaxed mb-6" data-i18n="docs.whitepaperDesc">
+                <p class="text-sm text-slate-600 leading-relaxed mb-6" data-i18n="docs.whitepaperDesc">
                     Comprehensive technical deep-dive into Zettai's CPU + XPU architecture for agentic workloads. Covers CXL memory fabric design, disaggregated compute, programmable acceleration, sandbox isolation, and workload orchestration.
                 </p>
                 <div class="flex flex-wrap gap-3">
-                    <a href="../Zettai_White_Paper.pdf" class="glass-primary inline-flex items-center gap-2 px-4 py-2 text-white font-medium rounded-md text-sm transition-colors hover:brightness-110" target="_blank">
+                    <a href="../Zettai_White_Paper.pdf" class="glass-primary inline-flex items-center gap-2 px-4 py-2 text-slate-900 font-medium rounded-md text-sm transition-colors hover:brightness-110" target="_blank">
                         <i data-lucide="download" class="w-4 h-4"></i>
                         <span data-i18n="common.download">Download PDF</span>
                     </a>
-                    <button class="tab-trigger glass-button-dark inline-flex items-center gap-2 px-4 py-2 text-white font-medium rounded-md text-sm transition-colors hover:bg-white/10" onclick="showViewer('whitepaper')">
+                    <button class="tab-trigger glass-button-dark inline-flex items-center gap-2 px-4 py-2 text-slate-900 font-medium rounded-md text-sm transition-colors hover:bg-white/10" onclick="showViewer('whitepaper')">
                         <i data-lucide="eye" class="w-4 h-4"></i>
                         <span data-i18n="common.viewOnline">View Online</span>
                     </button>
@@ -230,29 +76,22 @@
             <div class="glass-dark rounded-lg p-6 transition-all hover:border-brand-400/40">
                 <div class="flex items-start gap-4 mb-5">
                     <div class="flex-shrink-0">
-                        <svg width="50" height="50" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="5" y="10" width="50" height="35" rx="4" fill="#ff6b9d"/>
-                            <rect x="10" y="15" width="40" height="25" rx="2" fill="white"/>
-                            <rect x="14" y="19" width="15" height="8" rx="2" fill="#667eea"/>
-                            <rect x="14" y="30" width="32" height="2" rx="1" fill="#ddd"/>
-                            <rect x="14" y="35" width="25" height="2" rx="1" fill="#ddd"/>
-                            <polygon points="30,52 25,45 35,45" fill="#ff6b9d"/>
-                        </svg>
+                        <div class="document-icon"><i data-lucide="presentation" aria-hidden="true"></i></div>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-1" data-i18n="docs.pitchTitle">ZettEngine Pitch Deck</h3>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1" data-i18n="docs.pitchTitle">ZettEngine Pitch Deck</h3>
                         <span class="text-xs text-slate-500 font-mono" data-i18n="docs.pitchKicker">Investor Presentation</span>
                     </div>
                 </div>
-                <p class="text-sm text-slate-400 leading-relaxed mb-6" data-i18n="docs.pitchDesc">
+                <p class="text-sm text-slate-600 leading-relaxed mb-6" data-i18n="docs.pitchDesc">
                     Executive overview of ZettEngine's market positioning, competitive advantages, and business opportunity. Includes performance benchmarks, cost analysis, and roadmap for CPU + XPU agentic workload infrastructure.
                 </p>
                 <div class="flex flex-wrap gap-3">
-                    <a href="../ZettEngine_CXL_PitchDeck_v1.pdf" class="glass-primary inline-flex items-center gap-2 px-4 py-2 text-white font-medium rounded-md text-sm transition-colors hover:brightness-110" target="_blank">
+                    <a href="../ZettEngine_CXL_PitchDeck_v1.pdf" class="glass-primary inline-flex items-center gap-2 px-4 py-2 text-slate-900 font-medium rounded-md text-sm transition-colors hover:brightness-110" target="_blank">
                         <i data-lucide="download" class="w-4 h-4"></i>
                         <span data-i18n="common.download">Download PDF</span>
                     </a>
-                    <button class="tab-trigger glass-button-dark inline-flex items-center gap-2 px-4 py-2 text-white font-medium rounded-md text-sm transition-colors hover:bg-white/10" onclick="showViewer('pitchdeck')">
+                    <button class="tab-trigger glass-button-dark inline-flex items-center gap-2 px-4 py-2 text-slate-900 font-medium rounded-md text-sm transition-colors hover:bg-white/10" onclick="showViewer('pitchdeck')">
                         <i data-lucide="eye" class="w-4 h-4"></i>
                         <span data-i18n="common.viewOnline">View Online</span>
                     </button>
@@ -263,24 +102,24 @@
             <div class="glass-dark rounded-lg p-6 transition-all hover:border-brand-400/40">
                 <div class="flex items-start gap-4 mb-5">
                     <div class="flex-shrink-0">
-                        <div class="w-[50px] h-[50px] rounded-lg bg-emerald-500/90 flex items-center justify-center">
-                            <i data-lucide="hand-coins" class="w-7 h-7 text-white"></i>
+                        <div class="document-icon">
+                            <i data-lucide="hand-coins" class="w-7 h-7"></i>
                         </div>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-1" data-i18n="docs.leaseTitle">Lease Program Materials</h3>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1" data-i18n="docs.leaseTitle">Lease Program Materials</h3>
                         <span class="text-xs text-slate-500 font-mono" data-i18n="docs.leaseKicker">Lease diligence materials</span>
                     </div>
                 </div>
-                <p class="text-sm text-slate-400 leading-relaxed mb-6" data-i18n="docs.leaseDesc">
+                <p class="text-sm text-slate-600 leading-relaxed mb-6" data-i18n="docs.leaseDesc">
                     Investor-facing summary of CPU + XPU tower kits, 2U1P/2U4P modules, sandbox-pool pilots, 1000-server planning, and project-based leasing structure.
                 </p>
                 <div class="flex flex-wrap gap-3">
-                    <a href="../lease/" class="glass-primary inline-flex items-center gap-2 px-4 py-2 text-white font-medium rounded-md text-sm transition-colors hover:brightness-110">
+                    <a href="../lease/" class="glass-primary inline-flex items-center gap-2 px-4 py-2 text-slate-900 font-medium rounded-md text-sm transition-colors hover:brightness-110">
                         <i data-lucide="external-link" class="w-4 h-4"></i>
                         <span data-i18n="docs.openLease">Open Lease Page</span>
                     </a>
-                    <a href="mailto:vickie@zettai.us?subject=Investor%20Lease%20Diligence%20Request" class="glass-button-dark inline-flex items-center gap-2 px-4 py-2 text-white font-medium rounded-md text-sm transition-colors hover:bg-white/10">
+                    <a href="mailto:vickie@zettai.us?subject=Investor%20Lease%20Diligence%20Request" class="glass-button-dark inline-flex items-center gap-2 px-4 py-2 text-slate-900 font-medium rounded-md text-sm transition-colors hover:bg-white/10">
                         <i data-lucide="mail" class="w-4 h-4"></i>
                         <span data-i18n="docs.requestDiligence">Request Diligence</span>
                     </a>
@@ -289,41 +128,41 @@
         </section>
 
         <!-- Investor Response Desk -->
-        <section class="border-t border-white/10 pt-12 mb-16">
+        <section class="border-t border-slate-200 pt-12 mb-16">
             <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
                 <div>
                     <p class="text-sm font-mono font-bold uppercase tracking-wide text-brand-300 mb-2" data-i18n="response.eyebrow">Investor Response Desk</p>
-                    <h2 class="text-2xl font-serif font-bold text-white mb-3" data-i18n="response.title">Investor Replies and Material Requests</h2>
-                    <p class="text-sm leading-6 text-slate-400" data-i18n="response.desc">
+                    <h2 class="text-2xl font-serif font-bold text-slate-900 mb-3" data-i18n="response.title">Investor Replies and Material Requests</h2>
+                    <p class="text-sm leading-6 text-slate-600" data-i18n="response.desc">
                         Use this section to route follow-up questions after reading the deck or lease page. We can respond with a data-room package, technical diligence notes, or a leasing model tailored to the investor's focus.
                     </p>
                 </div>
                 <div class="grid gap-4 md:grid-cols-3">
                     <a href="mailto:vickie@zettai.us?subject=Investor%20Data%20Room%20Request" class="glass-dark rounded-lg p-5 transition-colors hover:border-brand-400/40">
                         <i data-lucide="lock" class="w-5 h-5 text-brand-300 mb-3"></i>
-                        <h3 class="font-bold text-white" data-i18n="response.dataRoomTitle">Data Room</h3>
-                        <p class="mt-2 text-sm text-slate-400" data-i18n="response.dataRoomDesc">Request confidential docs</p>
+                        <h3 class="font-bold text-slate-900" data-i18n="response.dataRoomTitle">Data Room</h3>
+                        <p class="mt-2 text-sm text-slate-600" data-i18n="response.dataRoomDesc">Request confidential docs</p>
                     </a>
                     <a href="mailto:vickie@zettai.us?subject=Technical%20Diligence%20Questions" class="glass-dark rounded-lg p-5 transition-colors hover:border-brand-400/40">
                         <i data-lucide="cpu" class="w-5 h-5 text-brand-300 mb-3"></i>
-                        <h3 class="font-bold text-white" data-i18n="response.qaTitle">Technical Q&A</h3>
-                        <p class="mt-2 text-sm text-slate-400" data-i18n="response.qaDesc">CPU, XPU, CXL, sandbox diligence</p>
+                        <h3 class="font-bold text-slate-900" data-i18n="response.qaTitle">Technical Q&A</h3>
+                        <p class="mt-2 text-sm text-slate-600" data-i18n="response.qaDesc">CPU, XPU, CXL, sandbox diligence</p>
                     </a>
                     <a href="mailto:vickie@zettai.us?subject=Lease%20Business%20Model%20Request" class="glass-dark rounded-lg p-5 transition-colors hover:border-brand-400/40">
                         <i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-300 mb-3"></i>
-                        <h3 class="font-bold text-white" data-i18n="response.modelTitle">Lease Model</h3>
-                        <p class="mt-2 text-sm text-slate-400" data-i18n="response.modelDesc">Pilot economics and scale plan</p>
+                        <h3 class="font-bold text-slate-900" data-i18n="response.modelTitle">Lease Model</h3>
+                        <p class="mt-2 text-sm text-slate-600" data-i18n="response.modelDesc">Pilot economics and scale plan</p>
                     </a>
                 </div>
             </div>
         </section>
 
         <!-- PDF Viewer -->
-        <section id="viewer-section" class="border-t border-white/10 pt-12">
-            <h2 class="text-xl font-serif font-bold text-white text-center mb-6" data-i18n="viewer.title">Document Viewer</h2>
+        <section id="viewer-section" class="border-t border-slate-200 pt-12">
+            <h2 class="text-xl font-serif font-bold text-slate-900 text-center mb-6" data-i18n="viewer.title">Document Viewer</h2>
             <div class="flex justify-center gap-3 mb-6">
-                <button class="tab-btn active px-5 py-2 rounded-md text-sm font-medium transition-all glass-primary text-white" onclick="showViewer('whitepaper')" data-i18n="viewer.whitepaper">White Paper</button>
-                <button class="tab-btn px-5 py-2 rounded-md text-sm font-medium transition-all glass-button-dark text-white hover:bg-white/10" onclick="showViewer('pitchdeck')" data-i18n="viewer.pitchdeck">Pitch Deck</button>
+                <button class="tab-btn active px-5 py-2 rounded-md text-sm font-medium transition-all glass-primary text-slate-900" onclick="showViewer('whitepaper')" data-i18n="viewer.whitepaper">White Paper</button>
+                <button class="tab-btn px-5 py-2 rounded-md text-sm font-medium transition-all glass-button-dark text-slate-900 hover:bg-white/10" onclick="showViewer('pitchdeck')" data-i18n="viewer.pitchdeck">Pitch Deck</button>
             </div>
             <div class="glass-frame rounded-lg overflow-hidden h-[700px] max-sm:h-[450px]">
                 <iframe id="whitepaper-frame" class="pdf-frame w-full h-full border-none" src="../Zettai_White_Paper.pdf" title="Zettai White Paper"></iframe>
@@ -333,9 +172,9 @@
     </main>
 
     <!-- Footer -->
-    <footer class="glass-nav-dark border-t border-white/10 py-8 mt-16">
+    <footer class="glass-nav-dark border-t border-slate-200 py-8 mt-16">
         <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
-            <p class="text-sm text-slate-500" data-i18n="footer.confidential">Confidential - For authorized investors and partners only</p>
+            <p class="text-sm text-slate-500" data-i18n="footer.confidential">Public resources for investors and partners</p>
             <p class="text-xs text-slate-600 font-mono">&copy; 2026 zett.ai Absolute Technology</p>
         </div>
     </footer>
@@ -354,12 +193,14 @@
                         products: 'Products',
                         lease: 'Leasing',
                         forum: 'Forum',
-                        portal: 'Investor Portal'
+                        agentApi: 'Agent API',
+                        portal: 'Investor Portal',
+                        shop: 'Shop'
                     },
                     hero: {
-                        badge: 'Insider Access',
+                        badge: 'Public resources',
                         title: 'Investor Portal',
-                        subtitle: 'Confidential documents and resources for investors and partners'
+                        subtitle: 'Public documents and resources for investors and partners'
                     },
                     docs: {
                         whitepaperTitle: 'Zettai White Paper',
@@ -395,7 +236,7 @@
                         viewOnline: 'View Online'
                     },
                     footer: {
-                        confidential: 'Confidential - For authorized investors and partners only'
+                        confidential: 'Public resources for investors and partners'
                     }
                 },
                 zh: {
@@ -403,12 +244,14 @@
                         products: '产品',
                         lease: '租赁',
                         forum: '论坛',
-                        portal: '投资人门户'
+                        agentApi: '智能体 API',
+                        portal: '投资人门户',
+                        shop: '商店'
                     },
                     hero: {
-                        badge: '授权访问',
+                        badge: '公开资料',
                         title: '投资人门户',
-                        subtitle: '面向投资人和合作伙伴的保密资料、项目进展和后续请求入口'
+                        subtitle: '面向投资人和合作伙伴的公开资料与后续请求入口'
                     },
                     docs: {
                         whitepaperTitle: 'Zettai 白皮书',
@@ -444,7 +287,7 @@
                         viewOnline: '在线查看'
                     },
                     footer: {
-                        confidential: '保密资料，仅限授权投资人与合作伙伴'
+                        confidential: '面向投资人及合作伙伴的公开资料'
                     }
                 }
             };
@@ -472,11 +315,11 @@
                     button.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
                 });
 
-                localStorage.setItem('zettai-language', lang);
+                try { localStorage.setItem('zettai-language', lang); } catch (_) {}
             }
 
             document.addEventListener('DOMContentLoaded', function() {
-                var stored = localStorage.getItem('zettai-language');
+                var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
                 var initial = stored || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
                 applyLanguage(initial);
 
@@ -518,5 +361,6 @@
             document.getElementById('viewer-section').scrollIntoView({ behavior: 'smooth' });
         }
     </script>
+    <script src="../assets/experience.js"></script>
 </body>
 </html>

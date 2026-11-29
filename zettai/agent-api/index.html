@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zettai Agent API - Sandlock RISC-V Runtime</title>
+    <meta name="description" content="Zettai Agent API sells metered tokens for RISC-V Sandlock agent sandboxes, tool execution, and secure network-bound credential proxying.">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,700;0,900&display=swap" rel="stylesheet">
+    <script src="../assets/vendor/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/experience.css">
+    <link rel="stylesheet" href="../assets/design-system.css">
+</head>
+<body class="site-refresh page-api bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+<a class="skip-link" href="#main-content">Skip to content / 跳转到内容</a>
+    <nav class="site-nav" aria-label="Main navigation / 主导航">
+      <div class="site-nav-inner">
+        <a href="../" class="site-brand" aria-label="zett.ai home"><svg class="site-brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><path d="M10 11H25L11 25H26M11 18H25" stroke="#f8f9f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>zett<span class="brand-dot">.</span>ai</span></a>
+        <div class="site-nav-menu" id="site-menu"><a data-copy-en="Leasing" data-copy-zh="租赁" href="../lease/">Leasing</a>
+<a data-copy-en="Forum" data-copy-zh="论坛" href="../forum/">Forum</a>
+<a data-copy-en="Agent API" data-copy-zh="智能体 API" href="../agent-api/" aria-current="page">Agent API</a>
+<a data-copy-en="Investor Portal" data-copy-zh="投资人门户" href="../portal/">Investor Portal</a>
+<a data-copy-en="Pricing" data-copy-zh="定价" href="https://workspace.zettai.us/pricing/">Pricing</a>
+<a data-copy-en="Shop" data-copy-zh="商店" href="https://shop.zettai.us/">Shop</a></div>
+        <div class="site-nav-actions"><button type="button" class="lang-toggle site-language" aria-label="切换到中文">中文</button><button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu / 打开菜单"><span></span><span></span></button></div>
+      </div>
+    </nav>
+
+    <header class="pt-32 pb-16 lg:pt-40">
+        <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8">
+            <section>
+                <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-3 py-1 text-xs font-mono font-bold uppercase tracking-wide text-brand-700">
+                    <span data-i18n="hero.preview">Public preview</span>
+                    <span class="text-white/30">|</span>
+                    <span data-i18n="hero.runtime">Sandlock on RISC-V</span>
+                </div>
+                <h1 data-copy-en="Give your agents
+room to run." data-copy-zh="给智能体，
+自由运行的空间。" class="page-headline">Give your agents
+room to run.</h1>
+                <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600" data-i18n="hero.description">
+                    Start isolated Linux sessions for coding agents, browser tasks, repo automation, and tool execution. Meter every run, sell prepaid token packs, and keep customer credentials outside the sandbox.
+                </p>
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="#docs" class="inline-flex items-center justify-center gap-2 rounded-md bg-brand-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800">
+                        <i data-lucide="rocket" class="h-4 w-4"></i>
+                        <span data-i18n="hero.launch">Explore the API</span>
+                    </a>
+                    <a href="https://github.com/Zettai-US/Zettai-US.github.io/blob/main/docs/agent-api-mvp.md" class="inline-flex items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-white/10">
+                        <i data-lucide="book-open" class="h-4 w-4"></i>
+                        <span data-i18n="hero.quickstart">API quickstart</span>
+                    </a>
+                </div>
+                <div class="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3">
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                        <p class="font-mono text-2xl font-bold text-brand-700">RISC-V</p>
+                        <p class="mt-1 text-sm text-slate-600" data-i18n="hero.statRiscv">native isolation and control plane</p>
+                    </div>
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                        <p class="font-mono text-2xl font-bold text-brand-700" data-i18n="hero.tokens">tokens</p>
+                        <p class="mt-1 text-sm text-slate-600" data-i18n="hero.statTokens">Stripe packs and API metering</p>
+                    </div>
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                        <p class="font-mono text-2xl font-bold text-brand-700" data-i18n="hero.agents">agents</p>
+                        <p class="mt-1 text-sm text-slate-600" data-i18n="hero.statAgents">run commands, expose ports, resume</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="code-terminal">
+                <div class="mb-4 flex items-center justify-between">
+                    <div>
+                        <p class="font-mono text-xs font-bold uppercase tracking-wide text-brand-700">TypeScript</p>
+                        <h2 class="text-xl font-bold text-slate-900" data-i18n="example.title">Create an agent session</h2>
+                    </div>
+                    <span class="rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-600">v1</span>
+                </div>
+                <div class="code-toolbar"><span>agent-session.ts</span><button type="button" class="copy-code" data-copy-target="agent-example"><span data-copy-en="Copy code" data-copy-zh="复制代码" >Copy code</span></button></div><pre id="agent-example" class="overflow-x-auto rounded-md bg-slate-50 p-4 text-sm leading-6 text-slate-700"><code>const run = await fetch("https://api.zett.ai/v1/agent/run", {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${ZETTAI_API_TOKEN}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    command: "python3 - <<'PY'\nprint(2**32)\nPY",
+    network: "none",
+    timeout: 30
+  })
+});
+
+console.log(await run.json());</code></pre>
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div class="rounded-md border border-slate-200 bg-white p-3">
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="example.proxyTitle">Credential proxy</p>
+                        <p class="mt-1 text-xs leading-5 text-slate-600" data-i18n="example.proxyDescription">Provider keys are injected at the network boundary, not inside the guest process.</p>
+                    </div>
+                    <div class="rounded-md border border-slate-200 bg-white p-3">
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="example.meterTitle">Metered by token</p>
+                        <p class="mt-1 text-xs leading-5 text-slate-600" data-i18n="example.meterDescription">Every run records CPU seconds, egress policy, and token usage for Stripe-backed billing.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="border-y border-slate-200 bg-brand-50 py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="mb-8 max-w-3xl">
+                    <p class="font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="runtime.eyebrow">Runtime primitives</p>
+                    <h2 class="mt-2 text-3xl font-serif font-bold text-slate-900" data-i18n="runtime.title">Everything an agent API needs.</h2>
+                </div>
+                <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="shield" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.isolation.title">Sandlock isolation</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.isolation.description">Run untrusted agent work in locked Linux sessions with host-side policy and audit trails.</p>
+                    </article>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="network" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.egress.title">Egress profiles</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.egress.description">Choose locked-down, OpenAI, coding-agent, data-science, or custom allow-list network profiles.</p>
+                    </article>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="container" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.image.title">Any OCI image</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.image.description">Launch from pinned Docker images and cache hot bases for low-latency agent startup.</p>
+                    </article>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="key" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.apiTokens.title">Customer API tokens</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.apiTokens.description">Issue revocable tokens per user, project, or customer, with metering tied to each request.</p>
+                    </article>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="credit-card" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.packs.title">Stripe token packs</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.packs.description">Sell starter, team, and enterprise packs while keeping usage accounting in Zettai.</p>
+                    </article>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="bot" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.opencode.title">OpenCode bridge</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.opencode.description">Proxy metered prompts into a local opencode server while Zettai keeps token issuance and billing.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+<section id="docs" class="border-t border-slate-200 py-16">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <p class="font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="docs.title">Quickstart</p>
+                <div class="mt-5 grid gap-5 lg:grid-cols-3">
+                    <div class="rounded-lg border border-slate-200 bg-white p-5">
+                        <p class="font-mono text-sm text-brand-700" data-i18n="docs.buy.step">1. Buy tokens</p>
+                        <h3 class="mt-2 font-bold text-slate-900" data-i18n="docs.buy.title">Stripe checkout</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="docs.buy.description">Start with prepaid credits. Metering stays in Zettai so plans can evolve quickly.</p>
+                    </div>
+                    <div class="rounded-lg border border-slate-200 bg-white p-5">
+                        <p class="font-mono text-sm text-brand-700" data-i18n="docs.key.step">2. Create key</p>
+                        <h3 class="mt-2 font-bold text-slate-900" data-i18n="docs.key.title">Project API token</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="docs.key.description">Generate a scoped token for agent runs. Store only the hash server-side.</p>
+                    </div>
+                    <div class="rounded-lg border border-slate-200 bg-white p-5">
+                        <p class="font-mono text-sm text-brand-700" data-i18n="docs.run.step">3. Run agents</p>
+                        <h3 class="mt-2 font-bold text-slate-900">POST /v1/agent/run</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="docs.run.description">Submit image, command, network profile, and timeout. Sandlock executor can be swapped in behind this endpoint.</p>
+                    </div>
+                    <div class="rounded-lg border border-slate-200 bg-white p-5">
+                        <p class="font-mono text-sm text-brand-700" data-i18n="docs.opencode.step">4. Prompt opencode</p>
+                        <h3 class="mt-2 font-bold text-slate-900">POST /v1/opencode/prompt</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="docs.opencode.description">Send a metered prompt to the local opencode API on localhost:4096 and route model calls through its configured provider.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 py-8">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <p data-i18n="footer.copyright">© 2026 Zettai. Agent runtime infrastructure.</p>
+            <p class="font-mono" data-i18n="footer.tagline">API preview · RISC-V Sandlock · Stripe metering</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            var translations = {
+                en: {
+                    nav: {
+                        platform: 'Platform',
+                        agentApi: 'Agent API',
+                        lease: 'Leasing',
+                        portal: 'Portal',
+                        shop: 'Shop',
+                    },
+                    hero: {
+                        preview: 'Public preview',
+                        runtime: 'Sandlock on RISC-V',
+                        title: 'Agent API tokens for secure RISC-V sandboxes.',
+                        description: 'Start isolated Linux sessions for coding agents, browser tasks, repo automation, and tool execution. Meter every run, sell prepaid token packs, and keep customer credentials outside the sandbox.',
+                        launch: 'Explore the API',
+                        quickstart: 'API quickstart',
+                        statRiscv: 'native isolation and control plane',
+                        tokens: 'tokens',
+                        statTokens: 'Stripe packs and API metering',
+                        agents: 'agents',
+                        statAgents: 'run commands, expose ports, resume'
+                    },
+                    example: {
+                        title: 'Create an agent session',
+                        proxyTitle: 'Credential proxy',
+                        proxyDescription: 'Provider keys are injected at the network boundary, not inside the guest process.',
+                        meterTitle: 'Metered by token',
+                        meterDescription: 'Every run records CPU seconds, egress policy, and token usage for Stripe-backed billing.'
+                    },
+                    runtime: {
+                        eyebrow: 'Runtime primitives',
+                        title: 'Everything an agent API needs.',
+                        isolation: {
+                            title: 'Sandlock isolation',
+                            description: 'Run untrusted agent work in locked Linux sessions with host-side policy and audit trails.'
+                        },
+                        egress: {
+                            title: 'Egress profiles',
+                            description: 'Choose locked-down, OpenAI, coding-agent, data-science, or custom allow-list network profiles.'
+                        },
+                        image: {
+                            title: 'Any OCI image',
+                            description: 'Launch from pinned Docker images and cache hot bases for low-latency agent startup.'
+                        },
+                        apiTokens: {
+                            title: 'Customer API tokens',
+                            description: 'Issue revocable tokens per user, project, or customer, with metering tied to each request.'
+                        },
+                        packs: {
+                            title: 'Stripe token packs',
+                            description: 'Sell starter, team, and enterprise packs while keeping usage accounting in Zettai.'
+                        },
+                        opencode: {
+                            title: 'OpenCode bridge',
+                            description: 'Proxy metered prompts into a local opencode server while Zettai keeps token issuance and billing.'
+                        }
+                    },
+                    docs: {
+                        title: 'Quickstart',
+                        buy: {
+                            step: '1. Buy tokens',
+                            title: 'Stripe checkout',
+                            description: 'Start with prepaid credits. Metering stays in Zettai so plans can evolve quickly.'
+                        },
+                        key: {
+                            step: '2. Create key',
+                            title: 'Project API token',
+                            description: 'Generate a scoped token for agent runs. Store only the hash server-side.'
+                        },
+                        run: {
+                            step: '3. Run agents',
+                            description: 'Submit image, command, network profile, and timeout. Sandlock executor can be swapped in behind this endpoint.'
+                        },
+                        opencode: {
+                            step: '4. Prompt opencode',
+                            description: 'Send a metered prompt to the local opencode API on localhost:4096 and route model calls through its configured provider.'
+                        }
+                    },
+                    footer: {
+                        copyright: '© 2026 Zettai. Agent runtime infrastructure.',
+                        tagline: 'API preview · RISC-V Sandlock · Stripe metering'
+                    }
+                },
+                zh: {
+                    nav: {
+                        platform: '平台',
+                        agentApi: '智能体 API',
+                        lease: '租赁',
+                        portal: '投资人门户',
+                        shop: '商店',
+                    },
+                    hero: {
+                        preview: '公开预览',
+                        runtime: '运行于 RISC-V 的 Sandlock',
+                        title: '面向安全 RISC-V 沙箱的智能体 API Token。',
+                        description: '为编程智能体、浏览器任务、仓库自动化和工具执行启动隔离的 Linux 会话。按次计量运行，销售预付 Token 包，并将客户凭据保留在沙箱之外。',
+                        launch: '查看 API 文档',
+                        quickstart: 'API 快速入门',
+                        statRiscv: '原生隔离与控制平面',
+                        tokens: 'Token',
+                        statTokens: 'Stripe 套餐与 API 计量',
+                        agents: '智能体',
+                        statAgents: '运行命令、开放端口、恢复会话'
+                    },
+                    example: {
+                        title: '创建智能体会话',
+                        proxyTitle: '凭据代理',
+                        proxyDescription: '服务商密钥在网络边界注入，而不会进入客户进程。',
+                        meterTitle: '按 Token 计量',
+                        meterDescription: '每次运行都会记录 CPU 时间、出站策略和 Token 用量，用于 Stripe 支持的计费。'
+                    },
+                    runtime: {
+                        eyebrow: '运行时原语',
+                        title: '智能体 API 所需能力，一应俱全。',
+                        isolation: {
+                            title: 'Sandlock 隔离',
+                            description: '在受控 Linux 会话中运行不可信智能体任务，并通过宿主机侧策略和审计记录进行保护。'
+                        },
+                        egress: {
+                            title: '出站网络配置',
+                            description: '可选择严格封锁、OpenAI、编程智能体、数据科学或自定义白名单网络配置。'
+                        },
+                        image: {
+                            title: '任意 OCI 镜像',
+                            description: '从固定版本的 Docker 镜像启动，并缓存常用基础镜像，实现低延迟启动。'
+                        },
+                        apiTokens: {
+                            title: '客户 API Token',
+                            description: '按用户、项目或客户签发可撤销 Token，并将每次请求绑定到计量记录。'
+                        },
+                        packs: {
+                            title: 'Stripe Token 套餐',
+                            description: '销售入门版、团队版和企业版套餐，同时由 Zettai 统一记录用量。'
+                        },
+                        opencode: {
+                            title: 'OpenCode 桥接',
+                            description: '将计量后的提示转发到本地 OpenCode 服务，同时由 Zettai 管理 Token 签发与计费。'
+                        }
+                    },
+                    docs: {
+                        title: '快速入门',
+                        buy: {
+                            step: '1. 购买 Token',
+                            title: 'Stripe 结账',
+                            description: '先购买预付额度。用量计量保留在 Zettai 中，便于快速调整套餐。'
+                        },
+                        key: {
+                            step: '2. 创建密钥',
+                            title: '项目 API Token',
+                            description: '为智能体运行生成受限 Token，服务端仅保存哈希值。'
+                        },
+                        run: {
+                            step: '3. 运行智能体',
+                            description: '提交镜像、命令、网络配置和超时时间。该端点后方可接入 Sandlock 执行器。'
+                        },
+                        opencode: {
+                            step: '4. 调用 OpenCode',
+                            description: '将计量后的提示发送到 localhost:4096 上的本地 OpenCode API，并通过已配置的服务商路由模型请求。'
+                        }
+                    },
+                    footer: {
+                        copyright: '© 2026 Zettai。智能体运行时基础设施。',
+                        tagline: 'API 预览 · RISC-V Sandlock · Stripe 计量'
+                    }
+                }
+            };
+
+            var activeLanguage = 'en';
+
+            function getValue(obj, path) {
+                return path.split('.').reduce(function(value, key) {
+                    return value && value[key];
+                }, obj);
+            }
+
+            function translate(path, variables) {
+                var dictionary = translations[activeLanguage] || translations.en;
+                var value = getValue(dictionary, path) || getValue(translations.en, path) || path;
+                return String(value).replace(/\{(\w+)\}/g, function(match, key) {
+                    return variables && variables[key] !== undefined ? variables[key] : match;
+                });
+            }
+
+            function applyLanguage(lang) {
+                var normalized = lang === 'zh' ? 'zh' : 'en';
+                activeLanguage = normalized;
+                document.documentElement.lang = normalized === 'zh' ? 'zh-CN' : 'en';
+                document.title = normalized === 'zh'
+                    ? 'Zettai 智能体 API - Sandlock RISC-V Runtime'
+                    : 'Zettai Agent API - Sandlock RISC-V Runtime';
+
+                document.querySelectorAll('[data-i18n]').forEach(function(element) {
+                    element.textContent = translate(element.getAttribute('data-i18n'));
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(function(element) {
+                    element.setAttribute('placeholder', translate(element.getAttribute('data-i18n-placeholder')));
+                });
+
+                document.querySelectorAll('.lang-toggle').forEach(function(button) {
+                    button.textContent = normalized === 'zh' ? 'EN' : '中文';
+                    button.setAttribute('aria-label', normalized === 'zh' ? 'Switch to English' : '切换到中文');
+                });
+
+                try { localStorage.setItem('zettai-language', normalized); } catch (_) {}
+                window.dispatchEvent(new CustomEvent('zettai-languagechange'));
+            }
+
+            window.zettaiI18n = {
+                applyLanguage: applyLanguage,
+                getLanguage: function() { return activeLanguage; },
+                t: translate
+            };
+
+            document.addEventListener('DOMContentLoaded', function() {
+                var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
+                var initial = stored || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+                applyLanguage(initial);
+
+                document.querySelectorAll('.lang-toggle').forEach(function(button) {
+                    button.addEventListener('click', function() {
+                        var next = document.documentElement.lang === 'zh-CN' ? 'en' : 'zh';
+                        applyLanguage(next);
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <script>lucide.createIcons();</script>
+    <script src="../assets/experience.js"></script>
+</body>
+</html>

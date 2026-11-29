@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Blog - Yiwei Yang</title>
+    <meta name="theme-color" content="rgb(138, 43, 226)">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=2.0, user-scalable=yes" />
+    <link rel="stylesheet" type="text/css" media="screen and (max-device-width: 500px)" href="/about/style_tiny.css">
+    <link rel="stylesheet" type="text/css" media="screen and (min-device-width: 500px)" href="/about/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Merriweather:300,400,700|Source+Sans+Pro:400,400i"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="/about/victoryang00.png">
+    <style>
+        .blog-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .blog-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+
+        .blog-item:last-child {
+            border-bottom: none;
+        }
+
+        .blog-item h3 {
+            float: none;
+            margin: 0 0 6px;
+            font-size: 20px;
+        }
+
+        .blog-item h3 a {
+            color: #8B2BE2;
+            text-decoration: none;
+        }
+
+        .blog-item h3 a:hover {
+            text-decoration: underline;
+        }
+
+        .blog-date {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+
+        .blog-summary {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .blog-tags span {
+            display: inline-block;
+            background: #f0e6ff;
+            color: #6A0DAD;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+            margin-top: 6px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #8B2BE2;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="section row">
+            <h1 class="col">
+                <a href="/" class="back-link"><i class="fa fa-arrow-left"></i> Back</a>
+            </h1>
+            <div class="col-right" style="padding-top: 15px;">
+                <h1 style="margin:0;">Blog</h1>
+            </div>
+        </div>
+
+        <div class="section row">
+            <div class="section-text" style="width:100%;">
+                <ul class="blog-list">
+                    <li class="blog-item">
+                        <h3><a href="/blog/slug-architecture-hardware-jit-cxl-fabric-replay.html">Slug Architecture: Breaking the Von Neumann Memory Wall with Hardware JIT and CXL Fabric Replay</a></h3>
+                        <div class="blog-date">2026-04-18</div>
+                        <div class="blog-summary">A replay-first architecture for heterogeneous CXL systems where endpoints expose programmable memory controllers, Hardware JIT specializes tracing policies, and the CXL fabric becomes the substrate for debugging, virtualization, and security audit.</div>
+                        <div class="blog-tags"><span>CXL</span><span>Hardware JIT</span><span>Record Replay</span><span>Memory Systems</span><span>Heterogeneous Computing</span></div>
+                    </li>
+                    <li class="blog-item">
+                        <h3><a href="/blog/beyond-dma-cxl-memory-security.html">Beyond DMA: CXL.Memory Architecture and Security Implications</a></h3>
+                        <div class="blog-date">2026-04-01</div>
+                        <div class="blog-summary">A technical analysis of how CXL.memory's cache-coherent architecture fundamentally changes the security landscape compared to traditional DMA, and the defensive strategies needed to address it.</div>
+                        <div class="blog-tags"><span>CXL</span><span>DMA</span><span>Memory Security</span><span>Cache Coherency</span><span>IOMMU</span></div>
+                    </li>
+                    <li class="blog-item">
+                        <h3><a href="/blog/capabilities-all-the-way-down.html">Capabilities All The Way Down: A Feasibility Analysis for WebAssembly Operating Systems on CXL Devices</a></h3>
+                        <div class="blog-date">2026-04-01</div>
+                        <div class="blog-summary">Exploring the intersection of capability-based Wasm runtimes and memory-semantic fabrics, analyzing how CHERI-enhanced WebAssembly and CXL memory pooling can combine for secure near-memory computation.</div>
+                        <div class="blog-tags"><span>WebAssembly</span><span>CXL</span><span>CHERI</span><span>Capability Security</span><span>Near-Memory Computing</span></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <footer class="site-footer"></footer>
+    </div>
+</body>
+
+</html>
+

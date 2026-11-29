@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Login - zett.ai Forum</title>
+    <meta name="description" content="Connect GitHub access for the zett.ai forum.">
+
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
+    <script src="../assets/vendor/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/experience.css">
+<link rel="stylesheet" href="../assets/utility.css">
+</head>
+<body class="page-login min-h-screen bg-slate-950 text-white font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+<div class="absolute inset-0 -z-10">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:28px_28px]"></div>
+        <div class="absolute left-1/2 top-0 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-brand-600/20 blur-[100px]"></div>
+    </div>
+
+    <nav class="border-b border-white/10 bg-slate-950/80 backdrop-blur-sm">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <a href="../" class="flex items-center gap-2" aria-label="Back to zett.ai home">
+                <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="35" fill="url(#logoGrad)"/>
+                    <circle cx="38" cy="45" r="3" fill="white"/>
+                    <circle cx="62" cy="45" r="3" fill="white"/>
+                    <path d="M 35 55 Q 50 65 65 55" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+                <span class="font-mono text-xl font-bold text-brand-300">zett.ai</span>
+            </a>
+            <div class="flex items-center gap-1 sm:gap-3">
+                <a href="../forum/" class="inline-flex items-center gap-2 rounded-md border border-white/10 px-2 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-brand-400/40 hover:text-brand-200 sm:px-3">
+                    <i data-lucide="messages-square" class="h-4 w-4"></i>
+                    <span class="hidden sm:inline" data-i18n="nav.forum">Forum</span>
+                </a>
+                <a href="../agent-api/" class="inline-flex items-center gap-2 rounded-md border border-white/10 px-2 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-brand-400/40 hover:text-brand-200 sm:px-3">
+                    <i data-lucide="terminal-square" class="h-4 w-4"></i>
+                    <span class="hidden sm:inline" data-i18n="nav.agentApi">Agent API</span>
+                </a>
+                <a href="https://shop.zettai.us/" class="inline-flex items-center gap-2 rounded-md border border-white/10 px-2 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-brand-400/40 hover:text-brand-200 sm:px-3">
+                    <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                    <span class="hidden sm:inline" data-i18n="nav.shop">Shop</span>
+                </a>
+                <a href="https://workspace.zettai.us/pricing/" class="utility-pricing" data-copy-en="Pricing ↗" data-copy-zh="定价 ↗">定价 / Pricing ↗</a>
+                <button type="button" class="lang-toggle rounded-md border border-white/10 px-2 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-brand-400/40 hover:text-brand-200 sm:px-3" aria-label="Switch language">中文</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_420px] lg:items-center lg:px-8">
+        <section class="max-w-2xl">
+            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-3 py-1 text-xs font-mono font-bold uppercase tracking-wide text-brand-200">
+                <i data-lucide="github" class="h-4 w-4"></i>
+                GitHub Issues Auth
+            </div>
+            <h1 class="text-4xl font-serif font-bold tracking-tight text-white sm:text-5xl">Login to the Zettai Forum</h1>
+            <p class="mt-4 text-base leading-7 text-slate-300">
+                The forum uses GitHub Issues for threads and replies. Connect a GitHub personal access token to create discussions, reply, close, and reopen threads from the site.
+            </p>
+            <div class="mt-8 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-lg border border-white/10 bg-white/5 p-4">
+                    <i data-lucide="shield-check" class="mb-3 h-5 w-5 text-emerald-300"></i>
+                    <p class="text-sm font-semibold text-white">Repository scoped</p>
+                    <p class="mt-1 text-xs leading-5 text-slate-400">Use a fine-grained token for this repo only.</p>
+                </div>
+                <div class="rounded-lg border border-white/10 bg-white/5 p-4">
+                    <i data-lucide="message-circle" class="mb-3 h-5 w-5 text-sky-300"></i>
+                    <p class="text-sm font-semibold text-white">Issues access</p>
+                    <p class="mt-1 text-xs leading-5 text-slate-400">Read/write Issues permission is enough.</p>
+                </div>
+                <div class="rounded-lg border border-white/10 bg-white/5 p-4">
+                    <i data-lucide="hard-drive" class="mb-3 h-5 w-5 text-brand-300"></i>
+                    <p class="text-sm font-semibold text-white">Local browser</p>
+                    <p class="mt-1 text-xs leading-5 text-slate-400">The token is stored in this browser only.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="rounded-lg border border-white/10 bg-white p-5 text-slate-900 shadow-2xl">
+            <div class="mb-5 flex items-start justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-950">GitHub Login</h2>
+                    <p id="login-status" class="mt-1 text-sm text-slate-500">Paste a fine-grained personal access token.</p>
+                </div>
+                <div class="flex h-11 w-11 items-center justify-center rounded-full bg-slate-950 text-white">
+                    <i data-lucide="github" class="h-6 w-6"></i>
+                </div>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="github-token" class="mb-1 block text-sm font-semibold text-slate-800">GitHub token</label>
+                    <input id="github-token" type="password" autocomplete="off" class="w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none transition-colors focus:border-brand-400 focus:ring-2 focus:ring-brand-100" placeholder="github_pat_..." required>
+                </div>
+
+                <div class="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-900">
+                    Create a fine-grained token for <span class="font-mono font-bold">Zettai-US/Zettai-US.github.io</span> with <span class="font-semibold">Issues: Read and write</span>.
+                </div>
+
+                <button id="login-submit" type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800">
+                    <i data-lucide="log-in" class="h-4 w-4"></i>
+                    Login with GitHub Token
+                </button>
+            </form>
+
+            <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <a id="create-token-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-200 hover:text-brand-700">
+                    <i data-lucide="external-link" class="h-4 w-4"></i>
+                    Create Token
+                </a>
+                <button id="logout-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-rose-200 hover:text-rose-700">
+                    <i data-lucide="log-out" class="h-4 w-4"></i>
+                    Logout
+                </button>
+            </div>
+
+            <div id="profile-card" class="mt-5 hidden rounded-lg border border-slate-200 bg-slate-50 p-4"></div>
+        </section>
+    </main>
+
+    <script>
+        (function() {
+            var translations = {
+                en: {
+                    nav: {
+                        forum: 'Forum',
+                        agentApi: 'Agent API',
+                        shop: 'Shop'
+                    }
+                },
+                zh: {
+                    nav: {
+                        forum: '论坛',
+                        agentApi: '智能体 API',
+                        shop: '商店'
+                    }
+                }
+            };
+
+            function getValue(obj, path) {
+                return path.split('.').reduce(function(value, key) {
+                    return value && value[key];
+                }, obj);
+            }
+
+            function applyLanguage(lang) {
+                var normalized = lang === 'zh' ? 'zh' : 'en';
+                var dictionary = translations[normalized] || translations.en;
+                document.documentElement.lang = normalized === 'zh' ? 'zh-CN' : 'en';
+
+                document.querySelectorAll('[data-i18n]').forEach(function(element) {
+                    var value = getValue(dictionary, element.getAttribute('data-i18n'));
+                    if (value) element.textContent = value;
+                });
+
+                document.querySelectorAll('.lang-toggle').forEach(function(button) {
+                    button.textContent = normalized === 'zh' ? 'EN' : '中文';
+                    button.setAttribute('aria-label', normalized === 'zh' ? 'Switch to English' : '切换到中文');
+                });
+
+                try { localStorage.setItem('zettai-language', normalized); } catch (_) {}
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
+                var initial = stored || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+                applyLanguage(initial);
+
+                document.querySelectorAll('.lang-toggle').forEach(function(button) {
+                    button.addEventListener('click', function() {
+                        var next = document.documentElement.lang === 'zh-CN' ? 'en' : 'zh';
+                        applyLanguage(next);
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        var REPO = {
+            owner: 'Zettai-US',
+            name: 'Zettai-US.github.io'
+        };
+
+        var TOKEN_KEY = 'zettai_forum_token';
+        var els = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            els.form = document.getElementById('login-form');
+            els.token = document.getElementById('github-token');
+            els.submit = document.getElementById('login-submit');
+            els.status = document.getElementById('login-status');
+            els.logout = document.getElementById('logout-button');
+            els.profile = document.getElementById('profile-card');
+
+            var savedToken = localStorage.getItem(TOKEN_KEY) || '';
+            if (savedToken) {
+                els.token.value = savedToken;
+                validateToken(savedToken, false);
+            }
+
+            els.form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                validateToken(els.token.value.trim(), true);
+            });
+
+            els.logout.addEventListener('click', function() {
+                localStorage.removeItem(TOKEN_KEY);
+                els.token.value = '';
+                els.profile.classList.add('hidden');
+                setStatus('Logged out. Forum write actions are disabled until you log in again.', 'neutral');
+            });
+
+            lucide.createIcons();
+        });
+
+        async function validateToken(token, shouldRedirect) {
+            if (!token) {
+                setStatus('Paste a GitHub token first.', 'error');
+                return;
+            }
+
+            setBusy(true);
+            setStatus('Checking GitHub access...', 'neutral');
+
+            try {
+                var headers = {
+                    'Accept': 'application/vnd.github+json',
+                    'Authorization': 'Bearer ' + token,
+                    'X-GitHub-Api-Version': '2022-11-28'
+                };
+
+                var repoResponse = await fetch('https://api.github.com/repos/' + REPO.owner + '/' + REPO.name + '/issues?per_page=1', { headers: headers });
+                if (!repoResponse.ok) {
+                    if (repoResponse.status === 401) throw new Error('GitHub rejected this token.');
+                    throw new Error('Token works, but cannot read repository Issues. Check repository access and Issues permission.');
+                }
+
+                var user = null;
+                var userResponse = await fetch('https://api.github.com/user', { headers: headers });
+                if (userResponse.ok) {
+                    user = await userResponse.json();
+                }
+
+                localStorage.setItem(TOKEN_KEY, token);
+                if (user) {
+                    renderProfile(user);
+                    setStatus('Connected as ' + user.login + '.', 'success');
+                } else {
+                    renderProfile(null);
+                    setStatus('GitHub token connected.', 'success');
+                }
+
+                if (shouldRedirect) {
+                    setTimeout(function() {
+                        window.location.href = safeReturnUrl();
+                    }, 650);
+                }
+            } catch (error) {
+                localStorage.removeItem(TOKEN_KEY);
+                els.profile.classList.add('hidden');
+                setStatus(error.message, 'error');
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        function safeReturnUrl() {
+            var params = new URLSearchParams(window.location.search);
+            var requested = params.get('return') || '../forum/';
+
+            try {
+                var target = new URL(requested, window.location.href);
+                if (target.origin !== window.location.origin || !['http:', 'https:'].includes(target.protocol)) return '../forum/';
+                return target.href;
+            } catch (_) { return '../forum/'; }
+        }
+
+        function renderProfile(user) {
+            if (!user) {
+                els.profile.innerHTML = '<div class="flex items-center gap-3">' +
+                    '<div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-white"><i data-lucide="check" class="h-5 w-5"></i></div>' +
+                    '<div class="min-w-0">' +
+                        '<p class="truncate text-sm font-bold text-slate-950">GitHub token connected</p>' +
+                        '<p class="text-xs text-slate-500">Repository Issues access verified.</p>' +
+                    '</div>' +
+                '</div>';
+                els.profile.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            els.profile.innerHTML = '<div class="flex items-center gap-3">' +
+                '<img src="' + escapeAttribute(user.avatar_url) + '" alt="" class="h-10 w-10 rounded-full">' +
+                '<div class="min-w-0">' +
+                    '<p class="truncate text-sm font-bold text-slate-950">' + escapeHtml(user.name || user.login) + '</p>' +
+                    '<a href="' + escapeAttribute(user.html_url) + '" target="_blank" rel="noopener" class="text-xs font-mono text-brand-700 hover:underline">@' + escapeHtml(user.login) + '</a>' +
+                '</div>' +
+            '</div>';
+            els.profile.classList.remove('hidden');
+        }
+
+        function setBusy(isBusy) {
+            els.submit.disabled = isBusy;
+            els.submit.classList.toggle('cursor-not-allowed', isBusy);
+            els.submit.classList.toggle('opacity-60', isBusy);
+        }
+
+        function setStatus(message, type) {
+            var classes = {
+                success: 'text-emerald-700',
+                error: 'text-rose-700',
+                neutral: 'text-slate-500'
+            };
+            els.status.textContent = message;
+            els.status.className = 'mt-1 text-sm ' + (classes[type] || classes.neutral);
+        }
+
+        function escapeHtml(value) {
+            return String(value || '').replace(/[&<>"']/g, function(char) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                }[char];
+            });
+        }
+
+        function escapeAttribute(value) {
+            return escapeHtml(value).replace(/`/g, '&#096;');
+        }
+    </script>
+    <script src="../assets/experience.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "runtime": "mvvm-unkernel",
+  "overlay": "/mvvm-unkernel/overlay-84588f8bcee8cfa0460a7156454aafd8f7078af4eb11f6b223fd103ac471fec0.cpio.gz",
+  "size": 63305386,
+  "sha256": "84588f8bcee8cfa0460a7156454aafd8f7078af4eb11f6b223fd103ac471fec0",
+  "unkernelVersion": "0.2.0-261128-df6d726",
+  "memoryMiB": 3072,
+  "mvvmCommit": "d8162753d840eeee6a9670b06dd933bd54dd5027",
+  "nodeVersion": "v25.0.0-pre",
+  "claudeVersion": "2.0.0"
+}

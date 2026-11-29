@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | zett.ai</title>
+    <meta name="description" content="How zett.ai collects, uses, and protects personal information, including data obtained through Sign in with Google.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/experience.css">
+<link rel="stylesheet" href="assets/utility.css">
+</head>
+<body class="page-legal font-sans bg-white text-slate-800 antialiased">
+<header class="border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
+        <a href="./" class="text-lg font-bold tracking-tight text-slate-900">zett.ai</a>
+        <nav class="text-sm text-slate-500 space-x-5">
+            <a href="./" class="hover:text-brand-700">Home</a>
+            <a href="terms.html" class="hover:text-brand-700">Terms</a>
+        <a href="https://workspace.zettai.us/pricing/" class="utility-pricing" data-copy-en="Pricing ↗" data-copy-zh="定价 ↗">定价 / Pricing ↗</a></nav>
+    </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 py-14">
+
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900">Privacy Policy</h1>
+    <p class="mt-3 text-sm text-slate-500">Last updated: 11 September 2026</p>
+
+    <p class="mt-8 leading-relaxed">
+        This policy explains what personal information Zettai LLC, a California limited liability
+        company ("Zettai", "we"), collects when you use
+        the Zettai Agent Platform and the zettai.us website, why we collect it, who it is shared with,
+        and how you can have it removed. It applies to every user of the platform, including users who
+        sign in with a Google Account.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">1. Information we collect</h2>
+
+    <h3 class="mt-6 font-semibold text-slate-900">1.1 Account identity</h3>
+    <p class="mt-2 leading-relaxed">
+        When you create an account with an email address and password, we store your email address and a
+        cryptographic hash of your password. We never store your password in readable form.
+    </p>
+
+    <h3 class="mt-6 font-semibold text-slate-900">1.2 Sign in with Google</h3>
+    <p class="mt-2 leading-relaxed">
+        If you choose to sign in with Google, we request only the OpenID Connect scopes
+        <code class="px-1 py-0.5 bg-slate-100 rounded text-sm">openid</code>,
+        <code class="px-1 py-0.5 bg-slate-100 rounded text-sm">email</code>, and
+        <code class="px-1 py-0.5 bg-slate-100 rounded text-sm">profile</code>. From those scopes we receive
+        and store:
+    </p>
+    <ul class="mt-3 space-y-2 list-disc list-inside leading-relaxed">
+        <li>your Google account identifier (the OpenID Connect <code class="px-1 py-0.5 bg-slate-100 rounded text-sm">sub</code> claim), which is the key we use to recognise your account on return visits;</li>
+        <li>your email address;</li>
+        <li>your display name and profile picture URL, used only to label your own account in the console.</li>
+    </ul>
+    <p class="mt-3 leading-relaxed">
+        We do <strong>not</strong> request access to Gmail, Google Drive, Google Calendar, Docs, Sheets,
+        Contacts, or any other Google Workspace service, and the platform contains no feature that reads
+        them. The access token issued during sign-in is used once to verify your identity and is never
+        passed to an agent, a sandbox, a runtime container, a model provider, or any log.
+    </p>
+
+    <h3 class="mt-6 font-semibold text-slate-900">1.3 Service data</h3>
+    <p class="mt-2 leading-relaxed">
+        Using the platform produces data we must store to run it: your prompts and agent sessions, the
+        files in your workspace, artifacts your runs produce, API tokens you issue, and metering records
+        (token counts, run durations, credit deductions) needed for billing and quota enforcement.
+    </p>
+
+    <h3 class="mt-6 font-semibold text-slate-900">1.4 Technical logs</h3>
+    <p class="mt-2 leading-relaxed">
+        Our servers record request metadata — timestamp, request identifier, endpoint, response status,
+        IP address, and user agent — for security, abuse prevention, and debugging.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">2. How we use it</h2>
+    <ul class="mt-3 space-y-2 list-disc list-inside leading-relaxed">
+        <li>to authenticate you and keep you signed in;</li>
+        <li>to provision and isolate your runtime, workspace, and sessions from those of other users;</li>
+        <li>to meter usage, apply quotas, and bill prepaid credits;</li>
+        <li>to investigate faults, abuse, and security incidents;</li>
+        <li>to contact you about service changes, incidents, and billing.</li>
+    </ul>
+    <p class="mt-4 leading-relaxed">
+        We do not use your data for advertising, we do not sell it, and we do not use your prompts,
+        workspace contents, or Google profile data to train machine-learning models.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">3. Limited Use of Google user data</h2>
+    <p class="mt-2 leading-relaxed">
+        Zettai's use and transfer of information received from Google APIs adheres to the
+        <a class="text-brand-700 underline" href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google API Services User Data Policy</a>,
+        including its Limited Use requirements. Specifically, data obtained through Google sign-in is used
+        solely to provide and improve your access to the Zettai Agent Platform; it is not transferred to
+        others except as required to operate the service, comply with law, or as part of a merger or
+        acquisition; it is not used for advertising; and no human reads it except with your explicit
+        consent, for security purposes, to comply with applicable law, or where the data is aggregated and
+        anonymised.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">4. Who we share it with</h2>
+    <p class="mt-2 leading-relaxed">
+        We share personal information only with processors that are necessary to operate the service:
+    </p>
+    <ul class="mt-3 space-y-2 list-disc list-inside leading-relaxed">
+        <li><strong>Google LLC</strong> — identity provider, when you choose Sign in with Google.</li>
+        <li><strong>Stripe, Inc.</strong> — payment processing. Card details are submitted directly to Stripe; Zettai never receives or stores card numbers.</li>
+        <li><strong>Cloudflare, Inc.</strong> — network delivery and protection for zettai.us and platform endpoints.</li>
+    </ul>
+    <p class="mt-4 leading-relaxed">
+        We otherwise disclose personal information only when compelled by valid legal process, or where
+        disclosure is necessary to protect the rights, safety, or property of Zettai or its users.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">5. Where it is processed</h2>
+    <p class="mt-2 leading-relaxed">
+        The platform runs on hardware operated by Zettai. Inference, agent execution, and workspace storage
+        happen on those machines; your workspace contents are not sent to third-party model providers
+        unless you configure a provider that requires it.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">6. Retention and deletion</h2>
+    <p class="mt-2 leading-relaxed">
+        Account identity, workspace contents, and session history are kept while your account is active.
+        Billing and metering records are retained for as long as required for accounting and tax purposes.
+        Technical logs are retained for a limited operational period and then discarded.
+    </p>
+    <p class="mt-3 leading-relaxed">
+        You may ask us to delete your account at any time by writing to the address in section 9. Deletion
+        removes your identity record, workspace, sessions, and API tokens. You may also revoke Zettai's
+        access to your Google Account at any time from
+        <a class="text-brand-700 underline" href="https://myaccount.google.com/connections" rel="noopener" target="_blank">your Google Account connections page</a>;
+        doing so prevents future sign-ins but does not by itself delete data already stored by us.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">7. Your rights</h2>
+    <p class="mt-2 leading-relaxed">
+        Depending on where you live, you may have the right to access, correct, export, or delete the
+        personal information we hold about you, and to object to or restrict certain processing. Write to
+        the address in section 9 and we will respond.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">8. Security</h2>
+    <p class="mt-2 leading-relaxed">
+        Sessions use cookies marked <code class="px-1 py-0.5 bg-slate-100 rounded text-sm">HttpOnly</code> and
+        <code class="px-1 py-0.5 bg-slate-100 rounded text-sm">Secure</code>. Each user's agent runtime,
+        workspace volume, and sessions are isolated from other users'. Credentials and OAuth tokens are
+        excluded from application logs. No system is perfectly secure, and we cannot guarantee absolute
+        security.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">9. Contact</h2>
+    <p class="mt-2 leading-relaxed">
+        Questions about this policy, or requests concerning your data, go to
+        <a class="text-brand-700 underline" href="mailto:yuxi@zettai.us">yuxi@zettai.us</a>, or write to
+        Zettai LLC, 820 Koshland Way, Santa Cruz, CA 95064, United States.
+    </p>
+
+    <h2 class="mt-12 text-xl font-semibold text-slate-900">10. Changes</h2>
+    <p class="mt-2 leading-relaxed">
+        If we change this policy we will update the date at the top of this page. Material changes will be
+        announced to account holders by email before they take effect.
+    </p>
+
+</main>
+
+<footer class="border-t border-slate-200">
+    <div class="max-w-3xl mx-auto px-6 py-8 text-sm text-slate-500 flex flex-wrap gap-x-6 gap-y-2">
+        <span>&copy; 2026 Zettai LLC</span>
+        <a href="./" class="hover:text-brand-700">Home</a>
+        <a href="privacy.html" class="hover:text-brand-700">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-brand-700">Terms of Service</a>
+        <a href="mailto:yuxi@zettai.us" class="hover:text-brand-700">yuxi@zettai.us</a>
+    </div>
+</footer>
+
+    <script src="assets/experience.js"></script>
+</body>
+</html>

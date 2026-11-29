@@ -1,0 +1,12 @@
+/* Pricing remains available on supporting pages as well as the main navigation. */
+.utility-pricing { display:inline-flex; align-items:center; padding:8px 12px; border:1px solid #cbd7c5; border-radius:5px; background:#f8f9f5; color:#1d644c; font:600 12px/1.5 system-ui,sans-serif; text-decoration:none; white-space:nowrap; }
+.utility-pricing:hover { background:#e5eddd; }
+.utility-pricing:focus-visible { outline:3px solid #25835b; outline-offset:3px; }
+.page-legal header>div { flex-wrap:wrap; gap:16px; }
+.page-legal header nav { display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+.page-legal header nav>a { margin-left:0; }
+@media(max-width:600px) {
+ .page-login nav>div { height:auto; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; gap:14px; }
+ .page-login nav>div>div { width:100%; justify-content:space-between; }
+ .page-legal header nav { gap:12px; }
+}

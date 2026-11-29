@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>zett.ai - RISCV + XPU Agentic Workload Infrastructure</title>
+    <title>zett.ai - Your agents. Ready for action.</title>
 
-    <meta name="description" content="zett.ai builds RISCV + XPU infrastructure for generic agentic workloads that need RISCV orchestration, accelerator runtime, CXL memory expansion, and high-speed data movement.">
-    <meta property="og:title" content="zett.ai | RISCV + XPU Agentic Workload Infrastructure">
-    <meta property="og:description" content="Server-class RISCV orchestration, programmable XPU acceleration, CXL memory expansion, and LPU data movement for agentic workload platforms.">
+    <meta name="description" content="Build coding, research, and automation workflows with the Zettai Agent API. Connect isolated execution, RISC-V orchestration, XPU acceleration, and CXL memory around your agents.">
+    <meta property="og:title" content="zett.ai | Your agents. Ready for action.">
+    <meta property="og:description" content="Build coding, research, and automation workflows with the Zettai Agent API. Connect isolated execution, RISC-V orchestration, XPU acceleration, and CXL memory around your agents.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/site.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,189 +22,249 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                        },
-                        accent: {
-                            blue: '#667eea',
-                            purple: '#764ba2',
-                            pink: '#ff6b9d',
-                            teal: '#4ecdc4',
-                            gold: '#ffd93d',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/vendor/lucide.min.js"></script>
+    <link rel="stylesheet" href="assets/experience.css">
+    <meta property="og:url" content="https://zettai-us.github.io/">
+    <link rel="stylesheet" href="assets/design-system.css">
 </head>
-<body class="bg-white text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
-
+<body class="site-refresh page-home site-home bg-white text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+<a class="skip-link" href="#main-content">Skip to content / 跳转到内容</a>
     <!-- Navigation -->
-    <nav class="fixed w-full bg-white/90 backdrop-blur-sm border-b border-slate-200 z-50 transition-all duration-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <div class="flex-shrink-0 flex items-center gap-2">
-                    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
-                            </linearGradient>
-                        </defs>
-                        <circle cx="50" cy="50" r="35" fill="url(#logoGrad)"/>
-                        <circle cx="38" cy="45" r="3" fill="white"/>
-                        <circle cx="62" cy="45" r="3" fill="white"/>
-                        <path d="M 35 55 Q 50 65 65 55" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
-                        <path d="M 20 20 L 25 25 M 22.5 17.5 L 22.5 27.5" stroke="#ffd93d" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M 75 70 L 80 75 M 77.5 67.5 L 77.5 77.5" stroke="#ffd93d" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                    <span class="font-mono font-bold text-xl tracking-tight text-slate-900">zett.ai</span>
-                </div>
-
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-7 text-sm font-medium">
-                    <a href="#products" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.products">Products</a>
-                    <a href="lease/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.lease">Leasing</a>
-                    <a href="forum/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.forum">Forum</a>
-                    <a href="portal/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.portal">Investor Portal</a>
-                    <button type="button" class="lang-toggle rounded-md border border-slate-200 px-3 py-1.5 text-slate-600 transition-colors hover:border-brand-200 hover:text-brand-700" aria-label="Switch language">中文</button>
-                    <a href="#contact" class="px-4 py-2 bg-slate-900 text-white rounded-md hover:bg-slate-800 transition-colors" data-i18n="nav.contact">Contact</a>
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <div class="flex items-center md:hidden">
-                    <button id="mobile-menu-btn" type="button" class="text-slate-500 hover:text-slate-800 focus:outline-none p-2" aria-controls="mobile-menu" aria-expanded="false">
-                        <span class="sr-only">Open main menu</span>
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Menu Panel -->
-        <div class="hidden md:hidden border-t border-slate-100 bg-white" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg">
-                <a href="#products" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.products">Products</a>
-                <a href="lease/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.lease">Leasing</a>
-                <a href="forum/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.forum">Forum</a>
-                <a href="portal/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.portal">Investor Portal</a>
-                <button type="button" class="lang-toggle block w-full rounded-md px-3 py-2 text-left text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-700" aria-label="Switch language">中文</button>
-                <a href="#contact" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-700 font-bold hover:bg-slate-50" data-i18n="nav.contact">Contact</a>
-            </div>
-        </div>
+    <nav class="site-nav" aria-label="Main navigation / 主导航">
+      <div class="site-nav-inner">
+        <a href="./" class="site-brand" aria-label="zett.ai home"><svg class="site-brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><path d="M10 11H25L11 25H26M11 18H25" stroke="#f8f9f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>zett<span class="brand-dot">.</span>ai</span></a>
+        <div class="site-nav-menu" id="site-menu"><a data-copy-en="Leasing" data-copy-zh="租赁" href="lease/">Leasing</a>
+<a data-copy-en="Forum" data-copy-zh="论坛" href="forum/">Forum</a>
+<a data-copy-en="Agent API" data-copy-zh="智能体 API" href="agent-api/">Agent API</a>
+<a data-copy-en="Investor Portal" data-copy-zh="投资人门户" href="portal/">Investor Portal</a>
+<a data-copy-en="Pricing" data-copy-zh="定价" href="https://workspace.zettai.us/pricing/">Pricing</a>
+<a data-copy-en="Shop" data-copy-zh="商店" href="https://shop.zettai.us/">Shop</a></div>
+        <div class="site-nav-actions"><button type="button" class="lang-toggle site-language" aria-label="切换到中文">中文</button><button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu / 打开菜单"><span></span><span></span></button></div>
+      </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <div class="absolute inset-0 -z-10">
-            <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-            <div class="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-brand-500 opacity-20 blur-[100px]"></div>
+    <header class="site-hero">
+      <div>
+        <p class="hero-kicker"><span data-i18n="hero.badge">INFRASTRUCTURE FOR AI AGENTS</span></p>
+        <h1><span data-i18n="hero.title">Your agents. Ready for action.</span></h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Connect models and tools. Give every agent room to work.</p>
+        <p class="hero-description" data-i18n="hero.description">Build coding, research, and automation workflows with the Zettai Agent API. Connect isolated execution, RISC-V orchestration, XPU acceleration, and CXL memory around your agents.</p>
+        <div class="hero-actions">
+          <a href="agent-api/" class="site-button primary"><span data-copy-en="Explore the Agent API" data-copy-zh="接入智能体 API" >Explore the Agent API</span><span aria-hidden="true">↗</span></a>
+          <a href="#agent-assistant" class="site-button"><span data-copy-en="Talk to an agent" data-copy-zh="与智能体对话" >Talk to an agent</span><span aria-hidden="true">→</span></a>
         </div>
-        <div class="absolute right-6 top-28 hidden xl:block">
-            <a href="mailto:vickie@zettai.us?subject=Agentic%20Workload%20Infrastructure%20Inquiry" class="group flex items-center gap-3 rounded-md border border-brand-200 bg-white/80 px-4 py-3 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
-                <svg width="52" height="42" viewBox="0 0 104 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="flex-shrink-0">
-                    <rect x="24" y="16" width="56" height="52" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="3"/>
-                    <rect x="35" y="27" width="34" height="10" rx="3" fill="#e0e7ff"/>
-                    <rect x="35" y="43" width="34" height="10" rx="3" fill="#a7f3d0"/>
-                    <path d="M18 30 H8 M18 42 H8 M18 54 H8 M86 30 H96 M86 42 H96 M86 54 H96" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-                    <circle cx="34" cy="68" r="5" fill="#14b8a6"/>
-                    <circle cx="70" cy="68" r="5" fill="#14b8a6"/>
-                    <path d="M52 68 H34 M52 68 H70 M52 68 V76" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="52" cy="76" r="4" fill="#8b5cf6"/>
-                </svg>
-                <span>
-                    <span class="block text-xs font-mono font-bold uppercase tracking-wide text-brand-700" data-i18n="hero.inquiryEyebrow">Workload Inquiry</span>
-                    <span class="block text-sm font-semibold text-slate-900" data-i18n="hero.inquiryTitle">RISCV + XPU + CXL</span>
-                    <span class="block text-xs text-slate-500" data-i18n="hero.inquiryDesc">Agentic systems and integration support</span>
-                </span>
-            </a>
-        </div>
-
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-mono font-medium mb-6">
-                <span class="font-bold text-brand-700">ZETTAI</span>
-                <span class="text-slate-300">|</span>
-                <span data-i18n="hero.badge">AGENTIC WORKLOAD INFRASTRUCTURE</span>
-            </div>
-
-            <!-- Mascot -->
-            <div class="mb-6">
-                <svg width="140" height="140" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="inline-block">
-                    <rect x="60" y="40" width="80" height="120" rx="15" fill="#b19cd9" stroke="#764ba2" stroke-width="3"/>
-                    <rect x="70" y="50" width="60" height="15" rx="5" fill="#ffd93d"/>
-                    <rect x="70" y="75" width="60" height="15" rx="5" fill="#6fd8ff"/>
-                    <rect x="70" y="100" width="60" height="15" rx="5" fill="#ff6b9d"/>
-                    <rect x="70" y="125" width="60" height="15" rx="5" fill="#95e1d3"/>
-                    <circle cx="85" cy="145" r="2" fill="#333"/>
-                    <circle cx="115" cy="145" r="2" fill="#333"/>
-                    <path d="M 90 150 Q 100 155 110 150" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="75" cy="148" rx="8" ry="5" fill="#ffb3ba" opacity="0.6"/>
-                    <ellipse cx="125" cy="148" rx="8" ry="5" fill="#ffb3ba" opacity="0.6"/>
-                    <rect x="45" y="80" width="15" height="40" rx="7" fill="#b19cd9" stroke="#764ba2" stroke-width="2"/>
-                    <rect x="140" y="80" width="15" height="40" rx="7" fill="#b19cd9" stroke="#764ba2" stroke-width="2"/>
-                    <path d="M 60 60 Q 30 60 30 90" stroke="#667eea" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <path d="M 140 85 Q 170 85 170 115" stroke="#764ba2" stroke-width="3" fill="none" stroke-linecap="round"/>
-                </svg>
-            </div>
-
-            <h1 class="text-4xl md:text-6xl font-serif font-bold text-slate-900 tracking-tight mb-4">
-                <span data-i18n="hero.title">RISCV + XPU Infrastructure for Agentic Workloads</span>
-            </h1>
-            <p class="text-xl md:text-2xl text-slate-600 font-light mb-4 max-w-3xl mx-auto" data-i18n-html="hero.subtitle">
-                Server-class RISCV orchestration, programmable XPU acceleration, and CXL/LPU expansion <br class="hidden md:block" />
-                for tool-using agents, automation, and long-running AI workflows
-            </p>
-            <p class="text-lg text-slate-500 mb-8" data-i18n="hero.description">
-                zett.ai brings RISCV scheduling, XPU acceleration, large-memory expansion, and high-speed data movement into one deployable platform for coding agents, research agents, browser/tool automation, RAG, and memory-heavy AI services.
-            </p>
-
-            <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-12 text-slate-700 font-mono text-sm border-t border-b border-slate-100 py-6 bg-white/50 backdrop-blur-sm">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="zap" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statCpu">RISCV orchestration</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <i data-lucide="cpu" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statXpu">XPU acceleration</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <i data-lucide="battery-charging" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statCxl">CXL memory fabric</span>
-                </div>
-            </div>
-            <a href="mailto:vickie@zettai.us?subject=Agentic%20Workload%20Infrastructure%20Inquiry" class="mt-6 inline-flex items-center gap-2 rounded-md border border-brand-200 bg-white/80 px-4 py-2 text-sm font-medium text-brand-700 shadow-sm backdrop-blur-sm transition-colors hover:border-brand-300 hover:bg-brand-50 xl:hidden">
-                <span class="font-bold" data-i18n="hero.inquiryEyebrow">Workload Inquiry</span>
-                <span class="text-slate-400">|</span>
-                <span data-i18n="hero.inquiryTitle">RISCV + XPU + CXL</span>
-                <span class="text-slate-400">|</span>
-                <span data-i18n="hero.inquiryShort">Agentic system integration</span>
-            </a>
-        </div>
+        <p class="hero-footnote"><span class="foundation-mark">Z</span> RISC-V · XPU · CXL · Agent runtime <a href="#pooling" data-i18n="nav.fabric">Pooling</a></p>
+      </div>
+      <div class="fabric-visual" aria-label="Resource fabric concept / 资源池化概念示意">
+        <div class="fabric-topline"><span>ZETTAI / SYSTEM ARCHITECTURE</span><span><span data-copy-en="CONCEPT" data-copy-zh="概念示意" >CONCEPT</span></span></div>
+        <div class="fabric-hosts"><div class="fabric-host"><i data-lucide="code-2"></i><span data-copy-en="Coding agents" data-copy-zh="编程智能体" >Coding agents</span></div><div class="fabric-host"><i data-lucide="brain-circuit"></i><span data-copy-en="Inference" data-copy-zh="模型推理" >Inference</span></div><div class="fabric-host"><i data-lucide="database"></i><span data-copy-en="Retrieval" data-copy-zh="检索" >Retrieval</span></div></div>
+        <div class="fabric-bus"></div>
+        <div class="fabric-controller"><strong><span data-copy-en="Zettai resource fabric" data-copy-zh="Zettai 资源互联" >Zettai resource fabric</span></strong><small>RISC-V CONTROL · RPU + DMA</small></div>
+        <div class="fabric-wire"></div>
+        <div class="fabric-pools"><div class="fabric-pool is-selected" data-pool="memory"><b>MEMORY</b>HBM / CXL</div><div class="fabric-pool" data-pool="compute"><b>COMPUTE</b>GPU / XPU</div><div class="fabric-pool" data-pool="storage"><b>STORAGE</b>NVMe</div><div class="fabric-pool" data-pool="data"><b>DATA</b>Network</div></div>
+        <div class="fabric-explorer"><div class="fabric-controls" role="group" aria-label="Explore resource pools / 探索资源池"><button data-copy-en="01 Memory" data-copy-zh="01 内存" type="button" data-fabric-select="memory" aria-pressed="true" aria-controls="fabric-detail-memory">01 Memory</button><button data-copy-en="02 Compute" data-copy-zh="02 计算" type="button" data-fabric-select="compute" aria-pressed="false" aria-controls="fabric-detail-compute">02 Compute</button><button data-copy-en="03 Data" data-copy-zh="03 数据" type="button" data-fabric-select="data" aria-pressed="false" aria-controls="fabric-detail-data">03 Data</button></div><p data-copy-en="Place hot KV blocks in HBM. Tier colder state into DRAM, CXL memory, and NVMe." data-copy-zh="将活跃 KV 块保留在 HBM，让冷状态分层进入 DRAM、CXL 内存和 NVMe。" id="fabric-detail-memory" data-fabric-detail="memory">Place hot KV blocks in HBM. Tier colder state into DRAM, CXL memory, and NVMe.</p><p data-copy-en="Assign GPU and XPU resources to workloads through scoped leases and quotas." data-copy-zh="通过有明确范围的租约与配额，按工作负载分配 GPU 和 XPU 资源。" id="fabric-detail-compute" data-fabric-detail="compute" hidden>Assign GPU and XPU resources to workloads through scoped leases and quotas.</p><p data-copy-en="Coordinate storage, network paths, and DMA with placement and isolation policies." data-copy-zh="通过放置与隔离策略，协调存储、网络路径和 DMA 数据传输。" id="fabric-detail-data" data-fabric-detail="data" hidden>Coordinate storage, network paths, and DMA with placement and isolation policies.</p></div><p data-copy-en="Architecture concept · select a resource to explore" data-copy-zh="架构概念示意 · 选择资源了解详情" class="fabric-caption">Architecture concept · select a resource to explore</p>
+      </div>
     </header>
+    <div class="hero-rail"><span><span data-copy-en="BUILT AROUND YOUR WORKLOAD" data-copy-zh="围绕工作负载构建" >BUILT AROUND YOUR WORKLOAD</span></span><b data-i18n="hero.statMemory">Pool memory</b><b data-i18n="hero.statAccelerators">Pool accelerators</b><b data-i18n="hero.statPolicy">Oversubscribe with policy</b></div>
 
     <!-- Main Content -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-0">
+    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-0">
+
+
+<section id="agent-assistant" class="agent-section" aria-labelledby="agent-heading">
+  <div class="agent-section-copy">
+    <p class="section-kicker">01 / MEET YOUR AGENT</p>
+<h2 data-copy-en="Bring a question.
+Start a conversation." data-copy-zh="从一个问题，
+开启智能体对话。" id="agent-heading">Bring a question.
+Start a conversation.</h2><p data-copy-en="Connect your own model to explore Zettai, plan an agent workflow, or work through a technical question. Your API. Your conversation." data-copy-zh="连接你自己的模型，了解 Zettai、规划智能体工作流，或探讨技术问题。使用你的 API，由你掌控对话。" class="agent-section-intro">Connect your own model to explore Zettai, plan an agent workflow, or work through a technical question. Your API. Your conversation.</p>
+    <div class="agent-capabilities">
+      <div><i data-lucide="terminal" aria-hidden="true"></i><div><h3 data-copy-en="Build with tools" data-copy-zh="连接工具与执行环境" >Build with tools</h3><p data-copy-en="Explore isolated command execution and the Agent API." data-copy-zh="了解隔离命令执行与智能体 API。" >Explore isolated command execution and the Agent API.</p></div></div>
+      <div><i data-lucide="layers-3" aria-hidden="true"></i><div><h3 data-copy-en="Give context room to grow" data-copy-zh="为上下文扩展空间" >Give context room to grow</h3><p data-copy-en="Understand KV cache, CXL memory, and workload placement." data-copy-zh="了解 KV Cache、CXL 内存与工作负载放置。" >Understand KV cache, CXL memory, and workload placement.</p></div></div>
+      <div><i data-lucide="workflow" aria-hidden="true"></i><div><h3 data-copy-en="Plan the next step" data-copy-zh="规划下一步" >Plan the next step</h3><p data-copy-en="Discuss a coding workflow, research task, or pilot deployment." data-copy-zh="讨论编程工作流、研究任务或试点部署。" >Discuss a coding workflow, research task, or pilot deployment.</p></div></div>
+    </div>
+    <a href="agent-api/" class="site-text-link"><span data-copy-en="Read the Agent API guide ↗" data-copy-zh="查看智能体 API 指南 ↗" >Read the Agent API guide ↗</span></a>
+  </div>
+  <div class="agent-chat" id="agent-chat">
+    <div class="agent-chat-header"><div class="agent-identity"><span class="agent-avatar" aria-hidden="true">Z</span><div><strong>Zettai Agent</strong><small data-copy-en="Your model, connected here" data-copy-zh="连接你的模型" >Your model, connected here</small></div></div><button type="button" id="agent-new" class="agent-quiet"><span data-copy-en="New chat" data-copy-zh="新对话" >New chat</span></button></div>
+    <details class="agent-settings" id="agent-settings" open>
+      <summary><span data-copy-en="Connect your API" data-copy-zh="连接你的 API" >Connect your API</span><span aria-hidden="true">＋</span></summary>
+      <div class="agent-settings-fields">
+        <label for="agent-base"><span data-copy-en="API base URL" data-copy-zh="API 地址" >API base URL</span><input id="agent-base" type="url" value="https://workspace.zettai.us/v1" autocomplete="off" spellcheck="false" required></label>
+        <label for="agent-key">API Key<input id="agent-key" type="password" autocomplete="off" spellcheck="false" placeholder="Your API key" required aria-describedby="agent-privacy"></label>
+        <label for="agent-model"><span data-copy-en="Model ID" data-copy-zh="模型 ID" >Model ID</span><input id="agent-model" type="text" list="agent-models" autocomplete="off" spellcheck="false" placeholder="Load models or enter an ID" required><datalist id="agent-models"></datalist></label>
+        <div class="agent-settings-actions"><button type="button" id="agent-load-models"><span data-copy-en="Load models" data-copy-zh="读取模型列表" >Load models</span></button><button type="button" id="agent-forget" class="agent-quiet"><span data-copy-en="Clear key" data-copy-zh="清除密钥" >Clear key</span></button></div>
+        <p data-copy-en="OpenAI-compatible API. Requests go directly to the address above. Your key stays in this page and is cleared on refresh." data-copy-zh="支持兼容 OpenAI 的接口，请求直接发往上述地址。密钥仅保留在当前页面，刷新后清除。" id="agent-privacy" class="agent-privacy">OpenAI-compatible API. Requests go directly to the address above. Your key stays in this page and is cleared on refresh.</p>
+      </div>
+    </details>
+    <div id="agent-messages" class="agent-messages" role="log" aria-label="Conversation / 对话" aria-live="polite" aria-relevant="additions text"></div>
+    <div class="agent-suggestions">
+      <button type="button" data-agent-prompt="api"><span data-copy-en="How do I use the API?" data-copy-zh="如何接入智能体 API？" >How do I use the API?</span></button>
+      <button type="button" data-agent-prompt="memory"><span data-copy-en="Explain CXL memory" data-copy-zh="CXL 内存有什么作用？" >Explain CXL memory</span></button>
+      <button type="button" data-agent-prompt="pilot"><span data-copy-en="Plan an agent pilot" data-copy-zh="帮我规划智能体试点" >Plan an agent pilot</span></button>
+    </div>
+    <form id="agent-form" class="agent-composer">
+      <label for="agent-input" class="sr-only"><span data-copy-en="Message the agent" data-copy-zh="向智能体提问" >Message the agent</span></label>
+      <textarea id="agent-input" rows="2" maxlength="4000" placeholder="Ask a question…" required></textarea>
+      <div class="agent-composer-actions"><small data-copy-en="Uses your API credits" data-copy-zh="使用你的 API 额度" >Uses your API credits</small><button type="button" id="agent-stop" hidden><span data-copy-en="Stop" data-copy-zh="停止" >Stop</span></button><button type="submit" id="agent-send" disabled><span data-copy-en="Send" data-copy-zh="发送" >Send</span><span aria-hidden="true">↗</span></button></div>
+    </form>
+    <div class="agent-status-row"><p id="agent-status" role="status"></p><button type="button" id="agent-retry" hidden><span data-copy-en="Retry" data-copy-zh="重试" >Retry</span></button></div>
+    <noscript><p>Enable JavaScript to chat. / 启用 JavaScript 后即可对话。</p></noscript>
+  </div>
+</section>
+
+<section id="get-started"><div class="section-heading"><div><p class="section-kicker" data-copy-en="02 / GET STARTED" data-copy-zh="02 / 从这里开始">02 / GET STARTED</p><h2 data-copy-en="One platform. Your starting point." data-copy-zh="一个平台，从你的需求开始。" >One platform. Your starting point.</h2></div><p data-copy-en="Explore the hardware, connect an agent workflow, or define a pilot with our team." data-copy-zh="了解硬件、接入智能体工作流，或与团队一起定义试点。" >Explore the hardware, connect an agent workflow, or define a pilot with our team.</p></div><div class="entry-grid"><article class="entry-card"><span class="entry-number">01</span><h3 data-copy-en="Build with ZettEngine" data-copy-zh="基于 ZettEngine 构建" >Build with ZettEngine</h3><p data-copy-en="Explore RISC-V orchestration, XPU acceleration, and CXL/LPU memory expansion." data-copy-zh="了解 RISC-V 编排、XPU 加速与 CXL/LPU 内存扩展。" >Explore RISC-V orchestration, XPU acceleration, and CXL/LPU memory expansion.</p><a data-copy-en="Explore products →" data-copy-zh="探索产品 →" href="#products">Explore products →</a></article><article class="entry-card"><span class="entry-number">02</span><h3 data-copy-en="Connect your agents" data-copy-zh="连接你的智能体" >Connect your agents</h3><p data-copy-en="Explore the Agent API, sandbox execution, and the OpenCode integration." data-copy-zh="了解智能体 API、沙箱执行与 OpenCode 集成。" >Explore the Agent API, sandbox execution, and the OpenCode integration.</p><a data-copy-en="View Agent API →" data-copy-zh="查看智能体 API →" href="agent-api/">View Agent API →</a></article><article class="entry-card"><span class="entry-number">03</span><h3 data-copy-en="Plan an evaluation" data-copy-zh="规划产品评估" >Plan an evaluation</h3><p data-copy-en="Discuss workload requirements, hardware configurations, and a scoped pilot lease." data-copy-zh="讨论负载需求、硬件配置和有明确范围的试点租赁。" >Discuss workload requirements, hardware configurations, and a scoped pilot lease.</p><a data-copy-en="Explore pilot options →" data-copy-zh="查看试点方案 →" href="lease/">Explore pilot options →</a></article></div></section>
+        <!-- Pooling & Oversubscription -->
+        <section id="pooling" class="mb-20 scroll-mt-24">
+            <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-xl">
+                <div class="px-6 py-10 text-white md:px-10 md:py-12">
+                    <div class="max-w-3xl">
+                        <p class="mb-3 text-xs font-mono font-bold uppercase tracking-[0.18em] text-brand-200" data-i18n="pooling.eyebrow">FROM FRAGMENTED HOSTS TO A SHARED RACK</p>
+                        <h2 class="text-3xl font-serif font-bold tracking-tight md:text-4xl" data-i18n="pooling.title">The rack, not the node, is the unit of allocation.</h2>
+                        <p class="mt-5 text-base leading-relaxed text-slate-300 md:text-lg" data-i18n="pooling.desc">
+                            Isolated servers strand memory and accelerators behind host boundaries. Zettai groups capacity into workload-scoped CXL regions, then lets the runtime place, migrate, reclaim, and reassign resources across the rack.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 grid gap-5 md:grid-cols-2">
+                        <article class="rounded-xl border border-brand-400/40 bg-brand-500/10 p-6">
+                            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/20 text-brand-200">
+                                <i data-lucide="combine" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold" data-i18n="pooling.poolTitle">Pool Everything.</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="pooling.poolDesc">
+                                Memory, accelerators, storage, and data paths become independently assignable pools instead of fixed host inventory.
+                            </p>
+                        </article>
+                        <article class="rounded-xl border border-teal-400/40 bg-teal-500/10 p-6">
+                            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-teal-500/20 text-teal-200">
+                                <i data-lucide="gauge" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold" data-i18n="pooling.oversubscribeTitle">Oversubscribe Everything.</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="pooling.oversubscribeDesc">
+                                Expose a larger logical resource envelope than the physical hot tier by sharing non-coincident peaks and backing colder work with lower-cost tiers.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="space-y-12 bg-white px-6 py-10 md:px-10 md:py-12">
+                    <div>
+                        <div class="max-w-3xl">
+                            <p class="mb-2 text-xs font-mono font-bold uppercase tracking-[0.18em] text-brand-700" data-i18n="pooling.resourcesEyebrow">INDEPENDENT RESOURCE POOLS</p>
+                            <h3 class="text-2xl font-serif font-bold text-slate-900" data-i18n="pooling.resourcesTitle">Break the host boundary without erasing the safety boundary.</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-600" data-i18n="pooling.resourcesDesc">
+                                Each resource class can be discovered, leased, reassigned, and reclaimed independently while tenants retain scoped ownership.
+                            </p>
+                        </div>
+
+                        <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                            <article data-resource-pool="memory" class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                                <i data-lucide="layers-3" class="h-6 w-6 text-brand-600"></i>
+                                <h4 class="mt-4 font-serif text-lg font-bold text-slate-900" data-i18n="pooling.memoryTitle">Memory</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.memoryDesc">Treat GPU HBM, host DRAM, CXL DDR, and NVMe as placement tiers for KV cache, embeddings, and agent state.</p>
+                            </article>
+                            <article data-resource-pool="accelerators" class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                                <i data-lucide="cpu" class="h-6 w-6 text-brand-600"></i>
+                                <h4 class="mt-4 font-serif text-lg font-bold text-slate-900" data-i18n="pooling.acceleratorsTitle">Accelerators</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.acceleratorsDesc">Assign GPU, LPU, XPU, and RPU capacity by workload instead of leaving idle devices pinned to one host.</p>
+                            </article>
+                            <article data-resource-pool="storage" class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                                <i data-lucide="database" class="h-6 w-6 text-brand-600"></i>
+                                <h4 class="mt-4 font-serif text-lg font-bold text-slate-900" data-i18n="pooling.storageTitle">Storage</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.storageDesc">Use pooled NVMe for checkpoints, artifacts, datasets, and SSD-backed cold pages rather than provisioning every node for its peak.</p>
+                            </article>
+                            <article data-resource-pool="data-path" class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                                <i data-lucide="network" class="h-6 w-6 text-brand-600"></i>
+                                <h4 class="mt-4 font-serif text-lg font-bold text-slate-900" data-i18n="pooling.dataPathTitle">Data Path</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.dataPathDesc">Program CXL switch routes, scoped memory windows, message queues, and DMA descriptors as a managed fabric service.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 md:p-7">
+                        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                            <div class="max-w-2xl">
+                                <p class="mb-2 text-xs font-mono font-bold uppercase tracking-[0.18em] text-brand-700" data-i18n="pooling.tiersEyebrow">TEMPERATURE-AWARE PLACEMENT</p>
+                                <h3 class="text-2xl font-serif font-bold text-slate-900" data-i18n="pooling.tiersTitle">Keep the working set hot. Pool the rest.</h3>
+                            </div>
+                            <p class="max-w-md text-sm leading-relaxed text-slate-600" data-i18n="pooling.tiersDesc">The runtime follows access heat and service objectives instead of pretending every tier has HBM latency.</p>
+                        </div>
+
+                        <div class="mt-7 grid gap-3 md:grid-cols-4">
+                            <article data-memory-tier="hot" class="rounded-lg border border-slate-900 bg-slate-900 p-4 text-white">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-rose-300" data-i18n="pooling.hotLabel">HOT</span>
+                                <h4 class="mt-2 font-bold" data-i18n="pooling.hotTitle">GPU HBM</h4>
+                                <p class="mt-2 text-xs leading-relaxed text-slate-300" data-i18n="pooling.hotDesc">Active KV blocks and latency-critical tensors.</p>
+                            </article>
+                            <article data-memory-tier="warm" class="rounded-lg border border-brand-200 bg-white p-4">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-700" data-i18n="pooling.warmLabel">WARM</span>
+                                <h4 class="mt-2 font-bold text-slate-900" data-i18n="pooling.warmTitle">Host DRAM</h4>
+                                <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="pooling.warmDesc">Recent context, runtime state, and metadata.</p>
+                            </article>
+                            <article data-memory-tier="cold" class="rounded-lg border border-teal-200 bg-teal-50 p-4">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700" data-i18n="pooling.coldLabel">COLD</span>
+                                <h4 class="mt-2 font-bold text-slate-900" data-i18n="pooling.coldTitle">CXL Memory</h4>
+                                <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="pooling.coldDesc">Pooled KV cache, embeddings, and agent memory.</p>
+                            </article>
+                            <article data-memory-tier="capacity" class="rounded-lg border border-amber-200 bg-amber-50 p-4">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-700" data-i18n="pooling.capacityLabel">CAPACITY</span>
+                                <h4 class="mt-2 font-bold text-slate-900" data-i18n="pooling.capacityTitle">NVMe</h4>
+                                <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="pooling.capacityDesc">Checkpoints, artifacts, datasets, and cold pages.</p>
+                            </article>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+                            <i data-lucide="arrow-left-right" class="h-4 w-4"></i>
+                            <span data-i18n="pooling.flowLabel">MIGRATE · PREFETCH · RECLAIM</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="max-w-3xl">
+                            <p class="mb-2 text-xs font-mono font-bold uppercase tracking-[0.18em] text-brand-700" data-i18n="pooling.controlEyebrow">POLICY-DRIVEN CONTROL PLANE</p>
+                            <h3 class="text-2xl font-serif font-bold text-slate-900" data-i18n="pooling.controlTitle">Oversubscription works only when contention is controlled.</h3>
+                        </div>
+                        <div class="mt-6 grid gap-4 md:grid-cols-3">
+                            <article data-fabric-control="fabric-manager" class="rounded-xl border border-slate-200 p-5">
+                                <h4 class="flex items-center gap-2 font-bold text-slate-900">
+                                    <i data-lucide="route" class="h-5 w-5 text-brand-600"></i>
+                                    <span data-i18n="pooling.fabricManagerTitle">Fabric Manager</span>
+                                </h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.fabricManagerDesc">Discovers capacity, allocates workload-scoped regions, programs routes, and manages leases.</p>
+                            </article>
+                            <article data-fabric-control="rpu-dma" class="rounded-xl border border-slate-200 p-5">
+                                <h4 class="flex items-center gap-2 font-bold text-slate-900">
+                                    <i data-lucide="shuffle" class="h-5 w-5 text-brand-600"></i>
+                                    <span data-i18n="pooling.rpuDmaTitle">RPU + DMA</span>
+                                </h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.rpuDmaDesc">Tracks heat, then evicts, prefetches, and migrates data between HBM, DRAM, CXL memory, and NVMe.</p>
+                            </article>
+                            <article data-fabric-control="qos-telemetry" class="rounded-xl border border-slate-200 p-5">
+                                <h4 class="flex items-center gap-2 font-bold text-slate-900">
+                                    <i data-lucide="shield-check" class="h-5 w-5 text-brand-600"></i>
+                                    <span data-i18n="pooling.qosTitle">QoS + Telemetry</span>
+                                </h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.qosDesc">Applies quota and admission control, observes contention, and preserves tenant and failure isolation.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <aside class="rounded-xl border border-amber-200 bg-amber-50 p-5 md:flex md:items-start md:gap-4">
+                        <i data-lucide="triangle-alert" class="h-6 w-6 flex-shrink-0 text-amber-700"></i>
+                        <div class="mt-3 md:mt-0">
+                            <h3 class="font-serif text-lg font-bold text-slate-900" data-i18n="pooling.guardrailTitle">Policy, not a promise of free capacity.</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-700" data-i18n="pooling.guardrailDesc">Fabric Manager admission control enforces tenant quotas, QoS, telemetry, ownership, and failure isolation before capacity is committed.</p>
+                        </div>
+                    </aside>
+
+                    <p class="border-l-2 border-brand-400 pl-4 text-sm leading-relaxed text-slate-600" data-i18n="pooling.boundary">
+                        NVLink/NVSwitch stays inside the GPU domain. CXL capacity is exposed through workload-scoped regions, not one globally coherent domain; FPGA/RPU DMA and staged transfers move data between tiers.
+                    </p>
+                </div>
+            </div>
+        </section>
 
         <!-- Products Section -->
         <section id="products" class="space-y-10 mb-20">
@@ -348,26 +408,50 @@
 
             <!-- Platform Building Blocks -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Compute Platform -->
+                <!-- KV-Cache CXL Offload -->
                 <div class="border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
                     <div class="mb-4">
-                        <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="50" cy="50" rx="35" ry="25" fill="#95e1d3" stroke="#4ecdc4" stroke-width="2"/>
-                            <ellipse cx="35" cy="48" rx="20" ry="15" fill="#95e1d3"/>
-                            <ellipse cx="65" cy="48" rx="20" ry="15" fill="#95e1d3"/>
-                            <circle cx="40" cy="45" r="2" fill="#333"/>
-                            <circle cx="60" cy="45" r="2" fill="#333"/>
-                            <path d="M 38 52 Q 50 58 62 52" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <defs>
+                                <marker id="kv-card-offload-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+                                    <polygon points="0 0, 7 3, 0 6" fill="#f59e0b"/>
+                                </marker>
+                                <marker id="kv-card-prefetch-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+                                    <polygon points="0 0, 7 3, 0 6" fill="#14b8a6"/>
+                                </marker>
+                            </defs>
+
+                            <g data-tier="gpu-hbm">
+                                <rect x="5" y="25" width="24" height="50" rx="5" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+                                <rect x="10" y="32" width="14" height="7" rx="2" fill="#ddd6fe"/>
+                                <rect x="10" y="46" width="14" height="7" rx="2" fill="#c4b5fd"/>
+                                <rect x="10" y="60" width="14" height="7" rx="2" fill="#a78bfa"/>
+                            </g>
+
+                            <g data-controller="rpu-dma">
+                                <circle cx="50" cy="50" r="12" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+                                <path d="M 44 50 H 56 M 50 44 V 56" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+
+                            <g data-tier="cxl-memory">
+                                <rect x="71" y="18" width="24" height="64" rx="5" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                                <rect x="76" y="27" width="14" height="9" rx="2" fill="#d1fae5"/>
+                                <rect x="76" y="45" width="14" height="9" rx="2" fill="#a7f3d0"/>
+                                <rect x="76" y="63" width="14" height="9" rx="2" fill="#6ee7b7"/>
+                            </g>
+
+                            <path data-flow="offload" d="M 29 37 C 40 25, 60 25, 71 37" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" marker-end="url(#kv-card-offload-arrow)"/>
+                            <path data-flow="prefetch" d="M 71 63 C 60 75, 40 75, 29 63" fill="none" stroke="#14b8a6" stroke-width="3" stroke-linecap="round" marker-end="url(#kv-card-prefetch-arrow)"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-serif font-bold text-slate-900 mb-2" data-i18n="products.computeTitle">RISCV + XPU Compute Platform</h3>
+                    <h3 class="text-xl font-serif font-bold text-slate-900 mb-2" data-i18n="products.computeTitle">KV-Cache Offload to CXL Memory</h3>
                     <p class="text-sm text-slate-600 mb-4 leading-relaxed" data-i18n="products.computeDesc">
-                        A server-class compute base for generic agentic workloads, cloud-native virtualization, secure sandboxes, model inference, vector processing, and local deployment. It provides the RISCV, memory, I/O, and XPU acceleration foundation of the zett.ai platform.
+                        Keep active KV blocks in GPU HBM and move colder blocks to scalable CXL memory. The RISC-V RPU directs placement, eviction, and prefetch while descriptor-driven DMA moves data between tiers.
                     </p>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">Server CPU</span>
-                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">XPU Runtime</span>
-                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">DDR5 + PCIe Gen5</span>
+                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">GPU HBM</span>
+                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">RPU + DMA</span>
+                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">CXL Memory</span>
                     </div>
                     <a href="#resources" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-800 transition-colors">
                         <i data-lucide="file-text" class="w-4 h-4"></i>
@@ -615,6 +699,7 @@
             </div>
         </section>
 
+<section id="open-source" class="evidence-band"><div><p class="section-kicker">OPEN ENGINEERING</p><h2 data-copy-en="Start with inspectable code." data-copy-zh="从可审阅的代码开始。" >Start with inspectable code.</h2><p data-copy-en="Zettbridge implements a Rust kernel provider and consumer with a two-QEMU functional model. The published validation covers 256 MiB and 8 GiB volatile pools on x86-64." data-copy-zh="Zettbridge 以 Rust 内核 provider / consumer 和双 QEMU 功能模型实现内存租约。公开验证覆盖 x86-64 上的 256 MiB 与 8 GiB 易失内存池。" >Zettbridge implements a Rust kernel provider and consumer with a two-QEMU functional model. The published validation covers 256 MiB and 8 GiB volatile pools on x86-64.</p><div class="evidence-steps"><span>APPLICATION</span><b aria-hidden="true">→</b><span>CXL REGION</span><b aria-hidden="true">→</b><span>LEASED MEMORY</span></div><p data-copy-en="These are functional-model results. Hardware performance, production availability, and deployment fit are evaluated separately." data-copy-zh="这些结果属于功能模型验证；硬件性能、生产可用性和部署适配需要分别评估。" >These are functional-model results. Hardware performance, production availability, and deployment fit are evaluated separately.</p></div><div><p class="evidence-label">SOURCE / VALIDATION / DOCUMENTATION</p><div class="evidence-links"><a href="https://github.com/Zettai-US/zettbridge"><span>Zettbridge · Rust kernel driver</span><span aria-hidden="true">↗</span></a><a href="https://github.com/Zettai-US/zettbridge/blob/HEAD/docs/validation.md"><span data-copy-en="Read the validation record" data-copy-zh="阅读验证记录" >Read the validation record</span><span aria-hidden="true">↗</span></a><a href="https://github.com/Zettai-US/Zettai-US.github.io/blob/main/docs/agent-api-mvp.md"><span data-copy-en="Agent API setup &amp; reference" data-copy-zh="Agent API 配置与参考" >Agent API setup &amp; reference</span><span aria-hidden="true">↗</span></a></div><div class="document-links"><a class="site-button" href="Zettai_White_Paper.pdf" target="_blank" rel="noopener"><span data-copy-en="White paper ↗" data-copy-zh="技术白皮书 ↗" >White paper ↗</span></a><a class="site-button" href="ZettEngine_CXL_PitchDeck_v1.pdf" target="_blank" rel="noopener"><span data-copy-en="ZettEngine deck ↗" data-copy-zh="ZettEngine 介绍 ↗" >ZettEngine deck ↗</span></a></div></div></section>
         <!-- Resources Section -->
         <section id="resources" class="mb-4">
             <h2 class="text-2xl font-serif font-bold text-slate-900 mb-8" data-i18n="resources.title">Resources & Documentation</h2>
@@ -691,7 +776,7 @@
                         <h3 class="font-bold text-slate-900" data-i18n="resources.portalTitle">Investor Portal</h3>
                     </div>
                     <p class="text-sm text-slate-600 mb-4 leading-relaxed" data-i18n="resources.portalDesc">
-                        Confidential white papers, pitch materials, lease-program diligence, and investor follow-up requests for authorized partners.
+                        Public white papers, pitch materials, and investor follow-up requests.
                     </p>
                     <a href="portal/" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-800 transition-colors">
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -700,10 +785,14 @@
                 </div>
             </div>
         </section>
-    </div>
+<section id="contact" class="contact-section"><div><p class="section-kicker">LET’S BUILD TOGETHER</p><h2 data-copy-en="Bring your workload.
+We’ll work through the system." data-copy-zh="带上你的工作负载，
+一起确定系统方案。" >Bring your workload.
+We’ll work through the system.</h2><p data-copy-en="Tell us what you are building and where your current infrastructure falls short. We can discuss product fit, integration, and a focused evaluation." data-copy-zh="告诉我们你正在构建什么，以及当前基础设施的瓶颈。我们可以一起讨论产品适配、集成方案与评估范围。" >Tell us what you are building and where your current infrastructure falls short. We can discuss product fit, integration, and a focused evaluation.</p><a class="contact-email" href="mailto:vickie@zettai.us">vickie@zettai.us ↗</a></div><form id="inquiry-form" class="contact-form"><label for="workload"><span data-copy-en="What are you working on?" data-copy-zh="你正在构建什么？" >What are you working on?</span><select id="workload" name="workload"><option data-copy-en="Agent infrastructure" data-copy-zh="Agent 基础设施" value="Agent infrastructure">Agent infrastructure</option><option data-copy-en="KV cache and CXL memory" data-copy-zh="KV Cache 与 CXL 内存" value="KV cache and CXL memory">KV cache and CXL memory</option><option data-copy-en="RISC-V and XPU systems" data-copy-zh="RISC-V 与 XPU 系统" value="RISC-V and XPU systems">RISC-V and XPU systems</option><option data-copy-en="Other integration" data-copy-zh="其他集成需求" value="Other integration">Other integration</option></select></label><label for="deployment"><span data-copy-en="Evaluation format" data-copy-zh="评估方式" >Evaluation format</span><select id="deployment" name="deployment"><option data-copy-en="Technical discussion" data-copy-zh="技术交流" value="Technical discussion">Technical discussion</option><option data-copy-en="Pilot lease" data-copy-zh="试点租赁" value="Pilot lease">Pilot lease</option><option data-copy-en="On-premises integration" data-copy-zh="本地部署与集成" value="On-premises integration">On-premises integration</option></select></label><label for="details"><span data-copy-en="Workload, capacity, and timeline" data-copy-zh="工作负载、容量与时间安排" >Workload, capacity, and timeline</span><textarea id="details" name="details" rows="3" maxlength="1600" required></textarea></label><button class="site-button" type="submit"><span data-copy-en="Prepare an inquiry →" data-copy-zh="生成咨询邮件 →" >Prepare an inquiry →</span></button><p data-copy-en="This prepares an email draft on your device. Nothing is submitted until you send it." data-copy-zh="将在你的设备上生成邮件草稿。只有你发送邮件后，咨询才会发出。" class="form-note">This prepares an email draft on your device. Nothing is submitted until you send it.</p><p id="inquiry-status" role="status" class="form-note"></p><a id="inquiry-draft" hidden class="site-button" href="mailto:vickie@zettai.us"><span data-copy-en="Open email draft ↗" data-copy-zh="打开邮件草稿 ↗" >Open email draft ↗</span></a></form></section>
+    </main>
 
     <!-- Footer -->
-    <footer id="contact" class="bg-slate-50 border-t border-slate-200 py-5">
+    <footer class="bg-slate-50 border-t border-slate-200 py-5">
         <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
             <h3 class="font-serif font-bold text-slate-900 text-lg" data-i18n="footer.title">Let's Build Agentic Infrastructure</h3>
             <p class="text-sm text-slate-500" data-i18n="footer.subtitle">RISCV + XPU systems for agentic workloads</p>
@@ -713,8 +802,13 @@
                     vickie@zettai.us
                 </a>
             </div>
+            <div class="flex justify-center items-center gap-3 text-sm">
+                <a href="privacy.html" class="text-slate-500 hover:text-brand-600 hover:underline">Privacy Policy</a>
+                <span class="text-slate-300">&middot;</span>
+                <a href="terms.html" class="text-slate-500 hover:text-brand-600 hover:underline">Terms of Service</a>
+            </div>
             <p class="text-xs text-slate-400 pt-2 border-t border-slate-200 font-mono">
-                &copy; 2026 zett.ai Absolute Technology
+                &copy; 2026 Zettai LLC &middot; zett.ai Absolute Technology
             </p>
         </div>
     </footer>
@@ -730,27 +824,77 @@
             var translations = {
                 en: {
                     nav: {
-                        products: 'Products',
+                        fabric: 'Pooling',
                         architecture: 'Architecture',
                         capabilities: 'Capabilities',
                         resources: 'Resources',
                         lease: 'Leasing',
                         forum: 'Forum',
+                        agentApi: 'Agent API',
                         portal: 'Investor Portal',
+                        pricing: 'Pricing',
+                        shop: 'Shop',
                         contact: 'Contact'
                     },
                     hero: {
-                        inquiryEyebrow: 'Workload Inquiry',
-                        inquiryTitle: 'RISCV + XPU + CXL',
-                        inquiryDesc: 'Agentic systems and integration support',
-                        inquiryShort: 'Agentic system integration',
-                        badge: 'AGENTIC WORKLOAD INFRASTRUCTURE',
-                        title: 'RISCV + XPU Infrastructure for Agentic Workloads',
-                        subtitle: 'Server-class RISCV orchestration, programmable XPU acceleration, and CXL/LPU expansion <br class="hidden md:block" /> for tool-using agents, automation, and long-running AI workflows',
-                        description: 'zett.ai brings RISCV scheduling, XPU acceleration, large-memory expansion, and high-speed data movement into one deployable platform for coding agents, research agents, browser/tool automation, RAG, and memory-heavy AI services.',
-                        statCpu: 'RISCV orchestration',
-                        statXpu: 'XPU acceleration',
-                        statCxl: 'CXL memory fabric'
+                        inquiryEyebrow: 'Fabric Inquiry',
+                        inquiryTitle: 'Rack-scale CXL fabric',
+                        inquiryDesc: 'Pooling, tiering, and integration support',
+                        inquiryShort: 'Pooling and tiering',
+                        badge: 'INFRASTRUCTURE FOR AI AGENTS',
+                        title: 'Your agents. Ready for action.',
+                        subtitle: 'Connect models and tools. Give every agent room to work.',
+                        description: 'Build coding, research, and automation workflows with the Zettai Agent API. Connect isolated execution, RISC-V orchestration, XPU acceleration, and CXL memory around your agents.',
+                        statMemory: 'Pool memory',
+                        statAccelerators: 'Pool accelerators',
+                        statPolicy: 'Oversubscribe with policy'
+                    },
+                    pooling: {
+                        eyebrow: 'FROM FRAGMENTED HOSTS TO A SHARED RACK',
+                        title: 'The rack, not the node, is the unit of allocation.',
+                        desc: 'Isolated servers strand memory and accelerators behind host boundaries. Zettai groups capacity into workload-scoped CXL regions, then lets the runtime place, migrate, reclaim, and reassign resources across the rack.',
+                        poolTitle: 'Pool Everything.',
+                        poolDesc: 'Memory, accelerators, storage, and data paths become independently assignable pools instead of fixed host inventory.',
+                        oversubscribeTitle: 'Oversubscribe Everything.',
+                        oversubscribeDesc: 'Expose a larger logical resource envelope than the physical hot tier by sharing non-coincident peaks and backing colder work with lower-cost tiers.',
+                        resourcesEyebrow: 'INDEPENDENT RESOURCE POOLS',
+                        resourcesTitle: 'Break the host boundary without erasing the safety boundary.',
+                        resourcesDesc: 'Each resource class can be discovered, leased, reassigned, and reclaimed independently while tenants retain scoped ownership.',
+                        memoryTitle: 'Memory',
+                        memoryDesc: 'Treat GPU HBM, host DRAM, CXL DDR, and NVMe as placement tiers for KV cache, embeddings, and agent state.',
+                        acceleratorsTitle: 'Accelerators',
+                        acceleratorsDesc: 'Assign GPU, LPU, XPU, and RPU capacity by workload instead of leaving idle devices pinned to one host.',
+                        storageTitle: 'Storage',
+                        storageDesc: 'Use pooled NVMe for checkpoints, artifacts, datasets, and SSD-backed cold pages rather than provisioning every node for its peak.',
+                        dataPathTitle: 'Data Path',
+                        dataPathDesc: 'Program CXL switch routes, scoped memory windows, message queues, and DMA descriptors as a managed fabric service.',
+                        tiersEyebrow: 'TEMPERATURE-AWARE PLACEMENT',
+                        tiersTitle: 'Keep the working set hot. Pool the rest.',
+                        tiersDesc: 'The runtime follows access heat and service objectives instead of pretending every tier has HBM latency.',
+                        hotLabel: 'HOT',
+                        hotTitle: 'GPU HBM',
+                        hotDesc: 'Active KV blocks and latency-critical tensors.',
+                        warmLabel: 'WARM',
+                        warmTitle: 'Host DRAM',
+                        warmDesc: 'Recent context, runtime state, and metadata.',
+                        coldLabel: 'COLD',
+                        coldTitle: 'CXL Memory',
+                        coldDesc: 'Pooled KV cache, embeddings, and agent memory.',
+                        capacityLabel: 'CAPACITY',
+                        capacityTitle: 'NVMe',
+                        capacityDesc: 'Checkpoints, artifacts, datasets, and cold pages.',
+                        flowLabel: 'MIGRATE · PREFETCH · RECLAIM',
+                        controlEyebrow: 'POLICY-DRIVEN CONTROL PLANE',
+                        controlTitle: 'Oversubscription works only when contention is controlled.',
+                        fabricManagerTitle: 'Fabric Manager',
+                        fabricManagerDesc: 'Discovers capacity, allocates workload-scoped regions, programs routes, and manages leases.',
+                        rpuDmaTitle: 'RPU + DMA',
+                        rpuDmaDesc: 'Tracks heat, then evicts, prefetches, and migrates data between HBM, DRAM, CXL memory, and NVMe.',
+                        qosTitle: 'QoS + Telemetry',
+                        qosDesc: 'Applies quota and admission control, observes contention, and preserves tenant and failure isolation.',
+                        guardrailTitle: 'Policy, not a promise of free capacity.',
+                        guardrailDesc: 'Fabric Manager admission control enforces tenant quotas, QoS, telemetry, ownership, and failure isolation before capacity is committed.',
+                        boundary: 'NVLink/NVSwitch stays inside the GPU domain. CXL capacity is exposed through workload-scoped regions, not one globally coherent domain; FPGA/RPU DMA and staged transfers move data between tiers.'
                     },
                     products: {
                         eyebrow: 'Agentic Platform System',
@@ -783,8 +927,8 @@
                         cxlLi5: 'Two QSFP-DD network ports with 10/25/50/100/200Gbps profiles and a 150W board TDP.',
                         accelLabel: 'Accelerator',
                         cxlCta: 'Request CXL/LPU Datasheet',
-                        computeTitle: 'RISCV + XPU Compute Platform',
-                        computeDesc: 'A server-class compute base for generic agentic workloads, cloud-native virtualization, secure sandboxes, model inference, vector processing, and local deployment. It provides the RISCV, memory, I/O, and XPU acceleration foundation of the zett.ai platform.',
+                        computeTitle: 'KV-Cache Offload to CXL Memory',
+                        computeDesc: 'Keep active KV blocks in GPU HBM and move colder blocks to scalable CXL memory. The RISC-V RPU directs placement, eviction, and prefetch while descriptor-driven DMA moves data between tiers.',
                         docsCta: 'View product documents',
                         expansionTitle: 'CXL + LPU Memory and Data-Path Expansion',
                         expansionDesc: 'A programmable CXL/LPU card extends the platform with external memory, local SSD capacity, QSFP-DD networking, and BMC monitoring. It is aimed at long-horizon agent state, retrieval indexes, artifact stores, memory-resident services, networking, and storage offload.',
@@ -862,7 +1006,7 @@
                         agentBillingTitle: 'Agent Sandbox Billing',
                         agentBillingDesc: 'Metered isolated sandboxes for generic coding, research, browser, and automation agents that require RISCV isolation and XPU acceleration.',
                         portalTitle: 'Investor Portal',
-                        portalDesc: 'Confidential white papers, pitch materials, lease-program diligence, and investor follow-up requests for authorized partners.',
+                        portalDesc: 'Public white papers, pitch materials, and investor follow-up requests.',
                         openForum: 'Open Forum',
                         openLease: 'Open Lease Program',
                         openAiBilling: 'Ask about workload billing',
@@ -877,27 +1021,77 @@
                 },
                 zh: {
                     nav: {
-                        products: '产品',
+                        fabric: '资源池化',
                         architecture: '架构',
                         capabilities: '能力',
                         resources: '资源',
                         lease: '租赁',
                         forum: '论坛',
+                        agentApi: '智能体 API',
                         portal: '投资人门户',
+                        pricing: '定价',
+                        shop: '商店',
                         contact: '联系'
                     },
                     hero: {
-                        inquiryEyebrow: '负载咨询',
-                        inquiryTitle: 'RISCV + XPU + CXL',
-                        inquiryDesc: 'Agentic 系统与集成支持',
-                        inquiryShort: 'Agentic 系统集成',
-                        badge: 'AGENTIC WORKLOAD 基础设施',
-                        title: '面向 Agentic Workloads 的 RISCV + XPU 基础设施',
-                        subtitle: '服务器级 RISCV 编排、可编程 XPU 加速与 CXL/LPU 扩展 <br class="hidden md:block" /> 面向工具调用 Agent、自动化和长时间运行的 AI 工作流',
-                        description: 'zett.ai 将 RISCV 调度、XPU 加速、大内存扩展和高速数据移动整合到一个可部署平台，服务 Coding Agent、研究 Agent、浏览器/工具自动化、RAG 和内存密集型 AI 服务。',
-                        statCpu: 'RISCV 编排',
-                        statXpu: 'XPU 加速',
-                        statCxl: 'CXL 内存结构'
+                        inquiryEyebrow: 'Fabric 咨询',
+                        inquiryTitle: '机架级 CXL Fabric',
+                        inquiryDesc: '资源池化、分层与集成支持',
+                        inquiryShort: '资源池化与分层',
+                        badge: '面向智能体的基础设施',
+                        title: '让智能体，开始行动。',
+                        subtitle: '连接模型与工具，为每个智能体提供执行与记忆空间。',
+                        description: '通过 Zettai 智能体 API，构建编程、研究与自动化工作流。围绕智能体连接隔离执行环境、RISC-V 编排、XPU 加速与 CXL 内存。',
+                        statMemory: '内存池化',
+                        statAccelerators: '加速器池化',
+                        statPolicy: '策略化超配'
+                    },
+                    pooling: {
+                        eyebrow: '从资源孤岛到共享机架',
+                        title: '让机架而不是节点，成为资源分配单元。',
+                        desc: '孤立服务器把内存与加速器锁在主机边界内，造成容量闲置。Zettai 将资源组织为面向工作负载的 CXL region，再由 runtime 在机架范围内放置、迁移、回收和重新分配。',
+                        poolTitle: '池化一切。',
+                        poolDesc: '将内存、加速器、存储与数据路径拆分为可独立分配的资源池，而不是固定绑定到某台主机。',
+                        oversubscribeTitle: '超配一切。',
+                        oversubscribeDesc: '通过共享非同时峰值，并用更低成本的层级承接冷负载，让逻辑资源配额可以大于物理热层容量。',
+                        resourcesEyebrow: '独立资源池',
+                        resourcesTitle: '打破主机边界，但不抹去安全边界。',
+                        resourcesDesc: '每类资源都可以独立发现、租用、重新分配和回收，同时保留租户范围内的所有权。',
+                        memoryTitle: '内存',
+                        memoryDesc: '将 GPU HBM、主机 DRAM、CXL DDR 与 NVMe 作为 KV cache、embedding 和 Agent 状态的放置层级。',
+                        acceleratorsTitle: '加速器',
+                        acceleratorsDesc: '按工作负载分配 GPU、LPU、XPU 与 RPU 容量，避免空闲设备被固定在单台主机上。',
+                        storageTitle: '存储',
+                        storageDesc: '用共享 NVMe 承载 checkpoint、artifact、dataset 与 SSD-backed 冷页，而不是让每个节点都按峰值配置。',
+                        dataPathTitle: '数据路径',
+                        dataPathDesc: '将 CXL switch 路由、受限内存窗口、消息队列和 DMA descriptor 编排为托管 Fabric 服务。',
+                        tiersEyebrow: '温度感知放置',
+                        tiersTitle: '让工作集保持热，让其余容量进入共享池。',
+                        tiersDesc: 'Runtime 根据访问热度和服务目标迁移数据，而不会把所有层级假装成 HBM 延迟。',
+                        hotLabel: '热层',
+                        hotTitle: 'GPU HBM',
+                        hotDesc: '活跃 KV block 与延迟敏感 tensor。',
+                        warmLabel: '温层',
+                        warmTitle: '主机 DRAM',
+                        warmDesc: '近期上下文、runtime 状态与 metadata。',
+                        coldLabel: '冷层',
+                        coldTitle: 'CXL 内存',
+                        coldDesc: '共享 KV cache、embedding 与 Agent memory。',
+                        capacityLabel: '容量层',
+                        capacityTitle: 'NVMe',
+                        capacityDesc: 'Checkpoint、artifact、dataset 与冷页。',
+                        flowLabel: '迁移 · 预取 · 回收',
+                        controlEyebrow: '策略驱动控制面',
+                        controlTitle: '只有控制住争用，超配才成立。',
+                        fabricManagerTitle: 'Fabric Manager',
+                        fabricManagerDesc: '发现容量、分配工作负载范围的 region、编程路由并管理 lease。',
+                        rpuDmaTitle: 'RPU + DMA',
+                        rpuDmaDesc: '跟踪热度，并在 HBM、DRAM、CXL 内存与 NVMe 之间执行淘汰、预取和迁移。',
+                        qosTitle: 'QoS + 遥测',
+                        qosDesc: '执行配额与准入控制、观测争用，并维持租户隔离和故障隔离。',
+                        guardrailTitle: '这是策略，不是免费的容量。',
+                        guardrailDesc: 'Fabric Manager 的准入控制会在容量提交前执行租户配额、QoS、遥测、所有权与故障隔离。',
+                        boundary: 'NVLink/NVSwitch 保留在 GPU 域内。CXL 容量通过工作负载范围的 region 暴露，而不是形成一个全局一致性域；FPGA/RPU DMA 与 staged transfer 在层级间移动数据。'
                     },
                     products: {
                         eyebrow: 'Agentic 平台系统',
@@ -930,8 +1124,8 @@
                         cxlLi5: '两个 QSFP-DD 网络端口，支持 10/25/50/100/200Gbps 配置，板卡 TDP 150W。',
                         accelLabel: '加速器',
                         cxlCta: '索取 CXL/LPU 数据表',
-                        computeTitle: 'RISCV + XPU 计算平台',
-                        computeDesc: '服务器级计算底座，面向通用 Agentic workloads、云原生虚拟化、安全沙箱、模型推理、向量处理和本地部署，为 zett.ai 平台提供 RISCV、内存、I/O 与 XPU 加速基础。',
+                        computeTitle: 'KV Cache 卸载至 CXL 内存',
+                        computeDesc: '将活跃 KV block 保留在 GPU HBM 中，把较冷的 block 移入可扩展的 CXL memory。RISC-V RPU 负责放置、淘汰和预取决策，描述符驱动 DMA 在内存层级间移动数据。',
                         docsCta: '查看产品资料',
                         expansionTitle: 'CXL + LPU 内存与数据路径扩展',
                         expansionDesc: '可编程 CXL/LPU 卡通过外部内存、本地 SSD、QSFP-DD 网络和 BMC 监控扩展平台能力，面向长周期 Agent 状态、检索索引、artifact store、内存驻留服务、网络和存储卸载。',
@@ -1009,7 +1203,7 @@
                         agentBillingTitle: 'Agent Sandbox 计费',
                         agentBillingDesc: '面向需要 RISCV 隔离和 XPU 加速的通用 Coding、研究、浏览器和自动化 Agent 的隔离沙箱计费。',
                         portalTitle: '投资人门户',
-                        portalDesc: '面向授权伙伴的保密白皮书、融资材料、租赁方案尽调资料和投资人跟进请求入口。',
+                        portalDesc: '公开白皮书、产品介绍和投资人跟进请求入口。',
                         openForum: '打开论坛',
                         openLease: '打开租赁方案',
                         openAiBilling: '咨询负载计费',
@@ -1034,8 +1228,8 @@
                 var dictionary = translations[lang] || translations.en;
                 document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
                 document.title = lang === 'zh'
-                    ? 'zett.ai - RISCV + XPU Agentic Workload 基础设施'
-                    : 'zett.ai - RISCV + XPU Agentic Workload Infrastructure';
+                    ? 'zett.ai - 让智能体，开始行动。'
+                    : 'zett.ai - Your agents. Ready for action.';
 
                 document.querySelectorAll('[data-i18n]').forEach(function(element) {
                     var value = getValue(dictionary, element.getAttribute('data-i18n'));
@@ -1052,11 +1246,11 @@
                     button.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
                 });
 
-                localStorage.setItem('zettai-language', lang);
+                try { localStorage.setItem('zettai-language', lang); } catch (_) {}
             }
 
             document.addEventListener('DOMContentLoaded', function() {
-                var stored = localStorage.getItem('zettai-language');
+                var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
                 var initial = stored || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
                 applyLanguage(initial);
 
@@ -1068,30 +1262,6 @@
                 });
             });
         })();
-    </script>
-
-    <!-- Mobile Menu Logic -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var btn = document.getElementById('mobile-menu-btn');
-            var menu = document.getElementById('mobile-menu');
-            var links = document.querySelectorAll('.mobile-link');
-
-            if (btn && menu) {
-                btn.addEventListener('click', function() {
-                    var expanded = btn.getAttribute('aria-expanded') === 'true';
-                    btn.setAttribute('aria-expanded', !expanded);
-                    menu.classList.toggle('hidden');
-                });
-
-                links.forEach(function(link) {
-                    link.addEventListener('click', function() {
-                        menu.classList.add('hidden');
-                        btn.setAttribute('aria-expanded', 'false');
-                    });
-                });
-            }
-        });
     </script>
 
     <!-- Config Selector Logic -->
@@ -1132,5 +1302,7 @@
             });
         });
     </script>
+    <script src="assets/experience.js"></script>
+    <script src="assets/assistant.js"></script>
 </body>
 </html>
