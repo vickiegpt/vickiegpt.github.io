@@ -4,6 +4,7 @@ import "@xterm/xterm/css/xterm.css";
 import "./styles.css";
 
 import { BrowserNodeRuntime } from "./src/runtime.js";
+import { UnkernelMvvmRuntime } from "./src/mvvm-runtime.js";
 import {
   RuntimeController,
   describeRuntimeError,
@@ -15,6 +16,23 @@ import {
 
 const FIXED_WISP_URL = "wss://wisp.mercurywork.shop/";
 const MANIFEST_URL = "https://asplos.dev/about/runtime-manifest.json";
+const MVVM_MANIFEST_URL = "https://asplos.dev/mvvm-unkernel/manifest.json";
+const RUNTIME_KINDS = {
+  wasmer: {
+    detail: "Node WASIX32 on the Wasmer browser runtime",
+    artifact: "121.7 MB verified WEBC",
+    command: "node /app/claude-debug.mjs",
+    compiling: "Compiling Node WASM locally",
+  },
+  mvvm: {
+    detail: "Linux (unkernel) boots /sbin/mvvm as PID 1; MVVM runs Node WASIX32 AOT on an emulated aarch64 CPU, so Claude Code takes several minutes to start",
+    artifact: "63.3 MB verified MVVM initramfs overlay + 11.9 MB kernel",
+    command: "/sbin/mvvm /opt/mvvm/node.aot /app/claude-debug.mjs",
+    compiling: "Compiling the Linux kernel",
+    booting: "Booting Linux with MVVM as init",
+    running: "Linux is up; Claude Code needs several minutes to start on the emulated CPU",
+  },
+};
 
 const $ = (selector) => document.querySelector(selector);
 const statusText = $("#status-text");
@@ -23,6 +41,7 @@ const startButton = $("#start-runtime");
 const stopButton = $("#stop-runtime");
 const progress = $("#runtime-progress");
 const progressFill = $("#progress-fill");
+const runtimeSelect = $("#runtime-kind");
 
 function setProgress(percent, label) {
   const value = Math.max(0, Math.min(100, Math.round(percent || 0)));
@@ -37,10 +56,11 @@ function setState(state) {
   const active = ["challenge", "starting", "running", "stopping"].includes(state);
   startButton.disabled = active;
   stopButton.disabled = !active;
+  runtimeSelect.disabled = active;
   const labels = {
     idle: "runtime offline",
     challenge: "waiting for verification",
-    starting: "starting browser Node",
+    starting: "starting browser runtime",
     running: "Claude Code running",
     stopping: "stopping runtime",
     exited: "process exited",
@@ -162,18 +182,16 @@ async function boot() {
       challengeInstance?.reset();
     },
   };
-  const runtime = new BrowserNodeRuntime({
-    manifestUrl: MANIFEST_URL,
-    wispUrl: FIXED_WISP_URL,
+  let runtimeKind = "wasmer";
+  const runtimeCallbacks = {
     onProgress(loaded, total) {
       const detail = typeof loaded === "object" ? loaded : { loaded, total };
       const percent = detail.total ? (detail.loaded / detail.total) * 100 : 0;
       setProgress(percent, `Downloading runtime · ${Math.round(percent)}%`);
     },
     onPhase(phase) {
-      if (phase === "compiling") {
-        setProgress(100, "Compiling Node WASM locally");
-      }
+      const label = RUNTIME_KINDS[runtimeKind][phase];
+      if (label) setProgress(100, label);
     },
     onExit(output) {
       terminal.writeln(`\r\n\x1b[38;2;137;146;129mProcess exited (${output?.exitCode ?? "unknown"}).\x1b[0m`);
@@ -184,20 +202,51 @@ async function boot() {
       terminal.writeln(`\r\n\x1b[38;2;255;118;87mRuntime stream failed: ${safeMessage(error)}\x1b[0m`);
       setState("failed");
     },
-  });
+  };
+  const runtimes = {
+    wasmer: new BrowserNodeRuntime({
+      manifestUrl: MANIFEST_URL,
+      wispUrl: FIXED_WISP_URL,
+      ...runtimeCallbacks,
+    }),
+    mvvm: new UnkernelMvvmRuntime({
+      manifestUrl: MVVM_MANIFEST_URL,
+      wispUrl: FIXED_WISP_URL,
+      ...runtimeCallbacks,
+    }),
+  };
   const controller = new RuntimeController({
-    runtime,
+    runtime: runtimes.wasmer,
     terminal,
     challenge,
     requestSession: (token) => requestCapability(token),
     onState: setState,
   });
 
+  function selectRuntime(kind) {
+    if (!Object.hasOwn(RUNTIME_KINDS, kind)) kind = "wasmer";
+    const previous = controller.runtime;
+    runtimeKind = kind;
+    runtimeSelect.value = kind;
+    controller.runtime = runtimes[kind];
+    if (previous !== controller.runtime) void previous.stop().catch(() => {});
+    $("#runtime-detail").textContent = RUNTIME_KINDS[kind].detail;
+    $("#artifact-detail").textContent = RUNTIME_KINDS[kind].artifact;
+    $("#terminal-command").textContent = RUNTIME_KINDS[kind].command;
+    const url = new URL(location.href);
+    if (kind === "wasmer") url.searchParams.delete("runtime");
+    else url.searchParams.set("runtime", kind);
+    history.replaceState(null, "", url);
+  }
+  selectRuntime(new URL(location.href).searchParams.get("runtime") ?? "wasmer");
+  runtimeSelect.addEventListener("change", () => selectRuntime(runtimeSelect.value));
+
   startButton.addEventListener("click", async () => {
     setProgress(0, "Authorizing session");
     try {
+      if (["exited", "failed"].includes(controller.runtime.state)) await controller.runtime.stop();
       await controller.start();
-      setProgress(100, "Runtime verified and running");
+      setProgress(100, RUNTIME_KINDS[runtimeKind].running ?? "Runtime verified and running");
       terminal.focus();
     } catch (error) {
       console.error("Browser runtime startup failed", error);

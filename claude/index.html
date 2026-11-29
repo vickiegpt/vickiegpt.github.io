@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0e0a">
   <meta name="description" content="Claude Code running inside Node WASIX in your browser.">
   <title>Claude Code / Browser WASIX</title>
-  <link rel="stylesheet" href="./assets/styles.css?v=20260908-7">
+  <link rel="stylesheet" href="./assets/styles.css?v=20260908-8">
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -27,10 +27,21 @@
       <div>
         <p class="kicker">NODE v25 / WASIX32 / LOCAL EXECUTION</p>
         <h1>Claude Code,<br><em>inside the tab.</em></h1>
-        <p class="lede">A full Node runtime runs locally through Wasmer. The workspace is ephemeral. API credentials never enter this browser.</p>
+        <p class="lede">A full Node runtime runs locally, either through Wasmer or on MVVM inside a Linux kernel compiled to WebAssembly. The workspace is ephemeral. API credentials never enter this browser.</p>
       </div>
 
       <div class="launch-card">
+        <div class="launch-row">
+          <span class="step-index">00</span>
+          <div>
+            <label for="runtime-kind"><strong>Runtime</strong></label>
+            <select id="runtime-kind" class="runtime-select">
+              <option value="wasmer">Wasmer WASIX (default)</option>
+              <option value="mvvm">unkernel Linux + MVVM init</option>
+            </select>
+            <small id="runtime-detail">Node WASIX32 on the Wasmer browser runtime</small>
+          </div>
+        </div>
         <div class="launch-row">
           <span class="step-index">01</span>
           <div><strong>Human check</strong><small>Required once per five-minute session</small></div>
@@ -53,7 +64,7 @@
 
     <section class="terminal-panel" aria-label="Claude Code runtime">
       <div class="terminal-toolbar">
-        <div class="terminal-title"><span class="prompt-mark">$</span><span>node /app/claude-debug.mjs</span></div>
+        <div class="terminal-title"><span class="prompt-mark">$</span><span id="terminal-command">node /app/claude-debug.mjs</span></div>
         <div class="terminal-actions">
           <button id="clear-terminal" class="control control-quiet" type="button">Clear</button>
           <button id="stop-runtime" class="control control-stop" type="button" disabled>Stop</button>
@@ -70,6 +81,6 @@
   </main>
 
   <noscript>This runtime requires JavaScript.</noscript>
-  <script type="module" src="./assets/app.js?v=20260908-12"></script>
+  <script type="module" src="./assets/app.js?v=20260908-13"></script>
 </body>
 </html>
