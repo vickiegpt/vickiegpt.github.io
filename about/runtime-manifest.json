@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "url": "/about/node-claude.webc?sha256=f51cc4ab892767965634b9fa914fecf112ffd97ef68a858267e3652d5e32454d",
-  "size": 93125632,
-  "sha256": "f51cc4ab892767965634b9fa914fecf112ffd97ef68a858267e3652d5e32454d",
-  "nodeSha256": "585d6bc520a60b33ea06bc708babde1bede0dc4f516f6b629c0542954c2a5d43",
+  "url": "/about/node-claude.webc?sha256=a5674ee6d3bcb142807088db270a07b4ae8e1890f661a272c615029894e6bedb",
+  "size": 93126145,
+  "sha256": "a5674ee6d3bcb142807088db270a07b4ae8e1890f661a272c615029894e6bedb",
+  "nodeSha256": "a3a40c14b06c98de0216dcd5a6d49b47f166c64aabf2646e761385ea4e2e94c7",
   "sdkVersion": "0.11.0",
   "nodeVersion": "25.0.0-pre",
   "claudeVersion": "2.0.0",

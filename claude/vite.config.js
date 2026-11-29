@@ -14,6 +14,40 @@ import { defineConfig } from "vite";
 const root = import.meta.dirname;
 const sdkRoot = resolve(root, "node_modules/@wasmer/sdk");
 const sdkOutput = resolve(root, "assets/wasmer-sdk");
+const unkernelRoot = resolve(root, "node_modules/unkernel");
+const unkernelOutput = resolve(root, "assets/unkernel");
+
+// The static edge serves only known extensions as JavaScript, so the
+// browser build of unkernel is published with .js module names. Its Web
+// Workers are inline blobs; the GL/Vulkan renderers are not published.
+function copyUnkernelSdkAssets() {
+  const modules = [
+    ["dist/web.mjs", "web.js"],
+    ["dist/_chunks/core.mjs", "_chunks/core.js"],
+    ["dist/_chunks/vk-host.mjs", "_chunks/vk-host.js"],
+    ["dist/_chunks/vk-shader.mjs", "_chunks/vk-shader.js"],
+  ];
+  return {
+    name: "copy-unkernel-sdk-assets",
+    closeBundle() {
+      mkdirSync(resolve(unkernelOutput, "_chunks"), { recursive: true });
+      for (const [source, target] of modules) {
+        const code = readFileSync(resolve(unkernelRoot, source), "utf8");
+        const rewritten = code.replace(
+          /(["'])(\.\.?\/(?:_chunks\/)?(?:core|web|vk-host|vk-shader))\.mjs\1/g,
+          "$1$2.js$1",
+        );
+        if (/(["'])\.\.?\/[^"']+\.mjs\1/.test(rewritten.replace(/["']\.\/virgl\.mjs["']/g, ""))) {
+          throw new Error(`Unsupported unkernel module layout in ${source}`);
+        }
+        writeFileSync(resolve(unkernelOutput, target), rewritten);
+      }
+      for (const file of ["dist/unkernel.wasm", "LICENSE", "LICENSE-MIT", "THIRD-PARTY.md"]) {
+        copyFileSync(resolve(unkernelRoot, file), resolve(unkernelOutput, file.replace("dist/", "")));
+      }
+    },
+  };
+}
 
 function copyWasmerSdkAssets() {
   return {
@@ -82,7 +116,7 @@ async function drainMessages() {
 }
 
 export default defineConfig({
-  plugins: [copyWasmerSdkAssets()],
+  plugins: [copyWasmerSdkAssets(), copyUnkernelSdkAssets()],
   build: {
     target: "es2022",
     outDir: "assets",

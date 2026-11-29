@@ -61,6 +61,10 @@ h1 em { color: var(--muted); font-weight: 500; }
 .launch-row strong, .launch-row small { display: block; }
 .launch-row strong { font-size: 11px; }
 .launch-row small { margin-top: 3px; color: var(--muted); font-size: 9px; }
+.launch-row:first-child { margin-bottom: 14px; }
+.runtime-select { display: block; width: 100%; margin: 7px 0 0; border: 1px solid var(--line); padding: 6px 8px; color: var(--ink); background: #0b0e0a; font: inherit; font-size: 11px; }
+.runtime-select:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.runtime-select:disabled { opacity: .5; cursor: not-allowed; }
 .turnstile-slot { max-width: 100%; min-height: 2px; margin: 12px 0 18px 36px; overflow: hidden; }
 .progress-track { height: 2px; margin: 15px 0 8px 36px; background: #252b21; }
 #progress-fill { display: block; width: 0; height: 100%; background: var(--acid); box-shadow: 0 0 9px rgba(199, 255, 74, .5); transition: width .2s ease; }

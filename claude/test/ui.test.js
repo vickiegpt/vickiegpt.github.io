@@ -288,8 +288,8 @@ import assertVersionedEntry from 'node:assert/strict';
 versionedEntryTest('loads the browser runtime through a versioned entry URL', async () => {
   const html = await readVersionedEntry(new URL('../index.html', import.meta.url), 'utf8');
 
-  assertVersionedEntry.match(html, /\.\/assets\/app\.js\?v=20260908-12/);
-  assertVersionedEntry.match(html, /\.\/assets\/styles\.css\?v=20260908-7/);
+  assertVersionedEntry.match(html, /\.\/assets\/app\.js\?v=20260908-13/);
+  assertVersionedEntry.match(html, /\.\/assets\/styles\.css\?v=20260908-8/);
 });
 
 versionedEntryTest('keeps terminal actions inside the toolbar on narrow screens', async () => {

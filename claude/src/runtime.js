@@ -62,6 +62,52 @@ export function validateRuntimeManifest(manifest) {
   return manifest;
 }
 
+export function claudeEnvironment(capability) {
+  return {
+    COLORTERM: 'truecolor',
+    ANTHROPIC_BASE_URL: 'https://asplos.dev/api/anthropic',
+    ANTHROPIC_AUTH_TOKEN: capability,
+    ANTHROPIC_DEFAULT_OPUS_MODEL: 'glm-4.7',
+    ANTHROPIC_DEFAULT_SONNET_MODEL: 'glm-4.7',
+    ANTHROPIC_DEFAULT_HAIKU_MODEL: 'glm-4.7',
+    API_TIMEOUT_MS: '90000',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+  };
+}
+
+export async function fetchVerifiedBytes(url, { size, sha256 }, options = {}) {
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const response = await fetchImpl(url, {
+    cache: 'force-cache',
+    credentials: 'omit',
+  });
+  if (!response.ok || !response.body) throw new Error('Runtime artifact unavailable');
+  const declaredLength = response.headers.get('Content-Length');
+  if (declaredLength !== null && Number(declaredLength) !== size) {
+    throw new Error('Runtime artifact size mismatch');
+  }
+
+  const bytes = new Uint8Array(size);
+  const reader = response.body.getReader();
+  let offset = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (offset + value.byteLength > size) {
+      await reader.cancel();
+      throw new Error('Runtime artifact size mismatch');
+    }
+    bytes.set(value, offset);
+    offset += value.byteLength;
+    options.onProgress?.(offset, size);
+  }
+  if (offset !== size) throw new Error('Runtime artifact size mismatch');
+  if (await sha256Hex(bytes) !== sha256) {
+    throw new Error('Runtime artifact integrity check failed');
+  }
+  return bytes;
+}
+
 export async function fetchVerifiedWebc(manifest, options = {}) {
   validateRuntimeManifest(manifest);
   const baseUrl = new URL(options.baseUrl ?? globalThis.location.href);
@@ -74,37 +120,7 @@ export async function fetchVerifiedWebc(manifest, options = {}) {
   ) {
     throw runtimeError('artifact must be same-origin');
   }
-
-  const fetchImpl = options.fetchImpl ?? fetch;
-  const response = await fetchImpl(artifactUrl.href, {
-    cache: 'force-cache',
-    credentials: 'omit',
-  });
-  if (!response.ok || !response.body) throw new Error('Runtime artifact unavailable');
-  const declaredLength = response.headers.get('Content-Length');
-  if (declaredLength !== null && Number(declaredLength) !== manifest.size) {
-    throw new Error('Runtime artifact size mismatch');
-  }
-
-  const bytes = new Uint8Array(manifest.size);
-  const reader = response.body.getReader();
-  let offset = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (offset + value.byteLength > manifest.size) {
-      await reader.cancel();
-      throw new Error('Runtime artifact size mismatch');
-    }
-    bytes.set(value, offset);
-    offset += value.byteLength;
-    options.onProgress?.(offset, manifest.size);
-  }
-  if (offset !== manifest.size) throw new Error('Runtime artifact size mismatch');
-  if (await sha256Hex(bytes) !== manifest.sha256) {
-    throw new Error('Runtime artifact integrity check failed');
-  }
-  return bytes;
+  return fetchVerifiedBytes(artifactUrl.href, manifest, options);
 }
 
 export async function launchClaude(options) {
@@ -154,14 +170,7 @@ export async function launchClaude(options) {
         HOME: '/workspace',
         PATH: '/bin:/usr/bin',
         TERM: 'xterm-256color',
-        COLORTERM: 'truecolor',
-        ANTHROPIC_BASE_URL: 'https://asplos.dev/api/anthropic',
-        ANTHROPIC_AUTH_TOKEN: capability,
-        ANTHROPIC_DEFAULT_OPUS_MODEL: 'glm-4.7',
-        ANTHROPIC_DEFAULT_SONNET_MODEL: 'glm-4.7',
-        ANTHROPIC_DEFAULT_HAIKU_MODEL: 'glm-4.7',
-        API_TIMEOUT_MS: '90000',
-        CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+        ...claudeEnvironment(capability),
       },
       network: { mode: 'wisp', url: wispUrl },
     });
