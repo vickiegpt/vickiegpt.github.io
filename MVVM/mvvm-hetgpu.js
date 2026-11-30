@@ -484,7 +484,8 @@ export class MvvmHetGpuHost {
       },
       mvvm: {
         log: (p, n) => this.log(text(p, n)),
-        now_ns: () => BigInt(Math.round(performance.timeOrigin * 1e3)) * 1000000n + BigInt(Math.round(performance.now() * 1e6)),
+        // epoch nanoseconds, like CLOCK_REALTIME in the native runner
+        now_ns: () => BigInt(Math.round(performance.timeOrigin * 1e3)) * 1000n + BigInt(Math.round(performance.now() * 1e6)),
         frame: s('mvvm.frame', (p, w, h, gen) => {
           this.frames++;
           if (!this.frame) return 0;

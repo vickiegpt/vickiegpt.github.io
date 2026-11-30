@@ -34,7 +34,8 @@
   table { border-collapse: collapse; width: 100%; margin-top: 8px; }
   th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
-  th { color: var(--dim); font-weight: 600; }
+  th { color: var(--dim); font-weight: 600; white-space: normal; vertical-align: bottom; }
+  .scroll { overflow-x: auto; }
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0; }
   dt { color: var(--dim); }
   dd { margin: 0; word-break: break-all; }
@@ -97,7 +98,7 @@
       <label>reps<input id="reps" type="number" value="20"></label>
       <button class="primary" id="bench">Run benchmark</button>
     </div>
-    <table id="bench-table" class="mono"><thead></thead><tbody></tbody></table>
+    <div class="scroll"><table id="bench-table" class="mono"><thead></thead><tbody></tbody></table></div>
     <p class="dim" id="bench-note"></p>
     <pre class="log" id="bench-log" style="height:120px"></pre>
   </section>
