@@ -1,9 +1,12 @@
-import { HetGpu, PtxTranslator } from './hetgpu.js';
-import { MvvmHetGpuHost, decodeSnapshot, hexBytes } from './mvvm-hetgpu.js';
-import { lifeReference } from './life-ref.js';
+import { HetGpu, PtxTranslator } from './hetgpu.js?v=76dc84878aa8';
+import { MvvmHetGpuHost, decodeSnapshot, hexBytes } from './mvvm-hetgpu.js?v=76dc84878aa8';
+import { lifeReference } from './life-ref.js?v=76dc84878aa8';
 
 const $ = (id) => document.getElementById(id);
 const num = (id) => Number($(id).value) | 0;
+// build.sh loads this module as app.js?v=<build>; pass that on to every asset
+// so a deploy is never mixed with copies the browser cached (max-age 12 h).
+const V = new URL(import.meta.url).search;
 
 async function fetchBytes(url) {
   const r = await fetch(url);
@@ -12,9 +15,9 @@ async function fetchBytes(url) {
 }
 
 let translatorP;
-const translator = () => (translatorP ??= PtxTranslator.load('./ptx_wgsl_web.wasm'));
+const translator = () => (translatorP ??= PtxTranslator.load(`./ptx_wgsl_web.wasm${V}`));
 const guests = {};
-const guest = (name) => (guests[name] ??= fetchBytes(`./${name}.wasm`));
+const guest = (name) => (guests[name] ??= fetchBytes(`./${name}.wasm${V}`));
 
 function logger(el) {
   return (line, cls) => {
@@ -176,7 +179,7 @@ $('file').onchange = async () => {
 };
 $('sample').onclick = () =>
   quiet(
-    fetchBytes('./samples/life-native.mvvmhg').then(
+    fetchBytes(`./samples/life-native.mvvmhg${V}`).then(
       (b) => restore(b, 'a snapshot taken by native MVVM'),
       (e) => lifeLog(`error: ${e.message}`, 'bad'),
     ),
@@ -219,7 +222,7 @@ function benchTable(rows) {
   );
 }
 
-fetch('./results/native.json')
+fetch(`./results/native.json${V}`)
   .then((r) => (r.ok ? r.json() : null))
   .then((j) => {
     native = j;
