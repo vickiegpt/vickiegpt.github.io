@@ -114,7 +114,9 @@ export class HetGpu {
 
   constructor(adapter, device, translator, heapBytes) {
     const lim = device.limits;
-    const cap = Math.min(lim.maxStorageBufferBindingSize, lim.maxBufferSize) & ~(ALLOC_ALIGN - 1);
+    // Adapters may report limits up to 2^32 - 1, which JS bitwise ops would
+    // wrap negative; heap offsets also go through `& ~3`, so stay below 2^31.
+    const cap = Math.floor(Math.min(lim.maxStorageBufferBindingSize, lim.maxBufferSize, 2 ** 31) / ALLOC_ALIGN) * ALLOC_ALIGN;
     if (heapBytes > cap) fail(Status.OUT_OF_MEMORY, `heap of ${heapBytes} bytes exceeds the adapter's storage binding limit ${cap}`);
     const info = adapter.info || {};
     this.deviceName = [info.vendor, info.architecture, info.description].filter(Boolean).join(' ') + ' (WebGPU)';
