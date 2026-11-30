@@ -1,0 +1,127 @@
+{
+ "note": "mvvm_hetgpu_runner (WAMR AOT, wgpu/Vulkan) running the same ptxbench.wasm, recorded 2026-11-30",
+ "runs": [
+  {
+   "label": "native NVIDIA GeForce RTX 5090 (Vulkan)",
+   "device": "NVIDIA GeForce RTX 5090 (Vulkan)",
+   "mode": "aot",
+   "rows": [
+    {
+     "bench": "vecadd",
+     "n": 2097152,
+     "reps": 20,
+     "ms": 0.103,
+     "GBps": 243.741,
+     "maxerr_e6": 0,
+     "ok": true
+    },
+    {
+     "bench": "saxpy",
+     "n": 2097152,
+     "reps": 20,
+     "ms": 0.033,
+     "GBps": 759.337,
+     "maxerr_e6": 0.03,
+     "ok": true
+    },
+    {
+     "bench": "reduce_sum",
+     "n": 2097152,
+     "reps": 20,
+     "ms": 0.034,
+     "GBps": 246.577,
+     "maxerr_e6": 0,
+     "ok": true
+    },
+    {
+     "bench": "matmul_naive",
+     "n": 1024,
+     "reps": 20,
+     "ms": 0.324,
+     "GFLOPs": 6619.87,
+     "maxerr_e6": 0.109,
+     "ok": true
+    },
+    {
+     "bench": "matmul_tiled",
+     "n": 1024,
+     "reps": 20,
+     "ms": 0.486,
+     "GFLOPs": 4422.075,
+     "maxerr_e6": 0.109,
+     "ok": true
+    },
+    {
+     "bench": "nbody",
+     "n": 16384,
+     "reps": 20,
+     "ms": 0.856,
+     "GFLOPs": 6270.782,
+     "maxerr_e6": 2.075,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "label": "native llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan)",
+   "device": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan)",
+   "mode": "aot",
+   "rows": [
+    {
+     "bench": "vecadd",
+     "n": 262144,
+     "reps": 3,
+     "ms": 0.364,
+     "GBps": 8.652,
+     "maxerr_e6": 0,
+     "ok": true
+    },
+    {
+     "bench": "saxpy",
+     "n": 262144,
+     "reps": 3,
+     "ms": 0.174,
+     "GBps": 18.091,
+     "maxerr_e6": 0.06,
+     "ok": true
+    },
+    {
+     "bench": "reduce_sum",
+     "n": 262144,
+     "reps": 3,
+     "ms": 0.375,
+     "GBps": 2.794,
+     "maxerr_e6": 0.001,
+     "ok": true
+    },
+    {
+     "bench": "matmul_naive",
+     "n": 256,
+     "reps": 3,
+     "ms": 0.841,
+     "GFLOPs": 39.886,
+     "maxerr_e6": 0.131,
+     "ok": true
+    },
+    {
+     "bench": "matmul_tiled",
+     "n": 256,
+     "reps": 3,
+     "ms": 1.048,
+     "GFLOPs": 32.007,
+     "maxerr_e6": 0.131,
+     "ok": true
+    },
+    {
+     "bench": "nbody",
+     "n": 2048,
+     "reps": 3,
+     "ms": 0.548,
+     "GFLOPs": 152.975,
+     "maxerr_e6": 0.525,
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

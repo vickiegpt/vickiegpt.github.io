@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVVM × hetGPU — wasm32 calling PTX on WebGPU</title>
+<style>
+  :root { color-scheme: dark; --bg: #0d1117; --panel: #161b22; --line: #30363d; --fg: #e6edf3; --dim: #8b949e; --ok: #3fb950; --bad: #f85149; --acc: #58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  p { margin: 6px 0; }
+  a { color: var(--acc); }
+  code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .dim { color: var(--dim); }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-top: 16px; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; }
+  .pipeline span { border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; background: #0b0f14; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
+  label { display: flex; flex-direction: column; font-size: 12px; color: var(--dim); }
+  input[type=number] { width: 96px; background: #0b0f14; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+  button { background: #21262d; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--acc); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: #1f6feb; border-color: #1f6feb; }
+  .grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  canvas { width: 100%; image-rendering: pixelated; background: #000; border: 1px solid var(--line); border-radius: 4px; }
+  pre.log { height: 220px; overflow: auto; background: #0b0f14; border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin: 8px 0 0; white-space: pre-wrap; word-break: break-all; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--dim); font-weight: 600; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0; }
+  dt { color: var(--dim); }
+  dd { margin: 0; word-break: break-all; }
+  #banner { display: none; border-color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>MVVM × hetGPU</h1>
+  <p class="dim">A wasm32 guest calls CUDA PTX kernels through <code>hetgpu.*</code> imports. MVVM runs it natively (WAMR + wgpu/Vulkan) or in this
+    page (WebAssembly + WebGPU); both translate the same PTX to WGSL, and a checkpoint taken on one host resumes on the other.</p>
+  <div class="pipeline mono"><span>life.c / ptxbench.c</span>→<span>wasm32 + Asyncify</span>→<span>hetgpu.module_load(PTX)</span>→<span>ptx_wgsl (wasm)</span>→<span>WGSL</span>→<span>WebGPU</span></div>
+  <p class="mono dim" id="device">WebGPU: probing…</p>
+
+  <section id="banner"><b class="bad">WebGPU is not available.</b> <span id="banner-msg"></span>
+    Use a recent Chrome or Edge (WebGPU on by default), or Firefox Nightly / Safari Technology Preview with WebGPU enabled.</section>
+
+  <section>
+    <h2>Game of Life on PTX kernels — with live migration</h2>
+    <div class="grid">
+      <div>
+        <canvas id="board" width="256" height="192"></canvas>
+        <div class="row mono dim"><span id="gen">generation –</span><span id="verdict"></span></div>
+      </div>
+      <div>
+        <div class="row">
+          <label>width<input id="w" type="number" value="256" min="16" max="1024"></label>
+          <label>height<input id="h" type="number" value="192" min="16" max="1024"></label>
+          <label>generations<input id="gens" type="number" value="2000" min="1"></label>
+          <label>frame every<input id="every" type="number" value="4" min="1"></label>
+          <label>seed<input id="seed" type="number" value="11"></label>
+        </div>
+        <div class="row">
+          <button class="primary" id="run">Run</button>
+          <button id="checkpoint" disabled>Checkpoint</button>
+          <button id="stop" disabled>Stop</button>
+        </div>
+        <div class="row">
+          <button id="resume" disabled>Resume last snapshot</button>
+          <button id="download" disabled>Download snapshot</button>
+          <button id="upload">Restore from file…</button>
+          <button id="sample">Restore native snapshot</button>
+          <input id="file" type="file" accept=".mvvmhg,.bin" hidden>
+        </div>
+        <dl id="snapinfo" class="mono"></dl>
+        <p class="dim">Resume a downloaded snapshot on native MVVM with<br>
+          <code>mvvm_hetgpu_runner --restore life.mvvmhg life.wasm</code></p>
+      </div>
+    </div>
+    <pre class="log" id="life-log"></pre>
+  </section>
+
+  <section>
+    <h2>PTX kernel benchmark</h2>
+    <p class="dim">The same <code>ptxbench.wasm</code> guest; each kernel is checked against a CPU reference inside the guest, then timed.</p>
+    <div class="row">
+      <label>vector n<input id="vec" type="number" value="2097152"></label>
+      <label>matrix n<input id="mat" type="number" value="1024"></label>
+      <label>bodies<input id="bodies" type="number" value="16384"></label>
+      <label>reps<input id="reps" type="number" value="20"></label>
+      <button class="primary" id="bench">Run benchmark</button>
+    </div>
+    <table id="bench-table" class="mono"><thead></thead><tbody></tbody></table>
+    <p class="dim" id="bench-note"></p>
+    <pre class="log" id="bench-log" style="height:120px"></pre>
+  </section>
+
+  <p class="dim">Source: <a href="https://github.com/Multi-V-VM/MVVM">Multi-V-VM/MVVM</a> (<code>web/</code>, <code>src/hetgpu_runner.cpp</code>,
+    <code>test/hetgpu/</code>) and <a href="https://github.com/vickiegpt/hetGPU">vickiegpt/hetGPU</a> (<code>ptx_wgsl</code>, <code>hetgpu_wgpu</code>, <code>hetgpu_web</code>).</p>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
