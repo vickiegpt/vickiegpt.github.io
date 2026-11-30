@@ -8,6 +8,12 @@
 // unwinds the guest before a suspension point and writes an MVVMHG snapshot
 // (include/mvvm/hetgpu_snapshot.hpp) that native MVVM can resume; native
 // snapshots resume here the same way.
+//
+// With `reactor: true` the guest is a WASI reactor instead (no Asyncify;
+// e.g. test/hetgpu/hgcdemo.c, or a Chromium paint guest using hgc): the page
+// calls init() once and renderFrame() per animation frame, every import is
+// synchronous, mvvm.present copies the guest's framebuffer from device memory
+// to a WebGPU canvas, and snapshots are taken between frames.
 
 const MAGIC = [0x4d, 0x56, 0x56, 0x4d, 0x48, 0x47, 0x00, 0x01]; // "MVVMHG\0\1"
 const VERSION = 1;
@@ -15,9 +21,20 @@ const PAGE = 4096;
 const UNWINDING = 1;
 const INVALID_VALUE = 1;
 const LAUNCH_FAILED = 719;
+const NOT_SUPPORTED = 801;
+const ENOSYS = 52;
+const EBADF = 8;
+const ESPIPE = 70;
 
 async function sha256(bytes) {
   return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+}
+
+/** Snapshots compress well (mostly cleared pixels); decodeSnapshot accepts
+ * gzip, e.g. the .mvvmhg.gz samples the site ships. */
+async function gunzip(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
 const sameBytes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -171,6 +188,7 @@ export async function encodeSnapshot(s) {
 
 export async function decodeSnapshot(bytes) {
   bytes = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = await gunzip(bytes);
   if (bytes.length < MAGIC.length + 4 + 64 || !sameBytes(bytes.subarray(0, 8), MAGIC)) {
     throw new Error('not an MVVM hetGPU snapshot');
   }
@@ -321,6 +339,87 @@ function globalValue(kind, bits) {
   return dv.getFloat64(0, true);
 }
 
+// ------------------------------------------------------------ WASI
+
+class WasiExit extends Error {
+  constructor(code) {
+    super(`guest called proc_exit(${code})`);
+    this.code = code;
+  }
+}
+
+/** The part of wasi_snapshot_preview1 a single-threaded reactor needs: no
+ * files (stdout/stderr go to `log`), no sockets, a clock and randomness. */
+function wasiImports(memory, log) {
+  const dv = () => new DataView(memory().buffer);
+  const u8 = () => new Uint8Array(memory().buffer);
+  const lines = { 1: '', 2: '' };
+  const argv = ['guest'];
+  const strings = (list, ptrs, buf) => {
+    let at = buf >>> 0;
+    list.forEach((a, i) => {
+      const b = new TextEncoder().encode(a + '\0');
+      dv().setUint32((ptrs >>> 0) + 4 * i, at, true);
+      u8().set(b, at);
+      at += b.length;
+    });
+    return 0;
+  };
+  const sizes = (list, countP, sizeP) => {
+    dv().setUint32(countP >>> 0, list.length, true);
+    dv().setUint32(sizeP >>> 0, list.reduce((n, a) => n + new TextEncoder().encode(a).length + 1, 0), true);
+    return 0;
+  };
+  const nowNs = () => BigInt(Math.round(performance.timeOrigin * 1e3)) * 1000n + BigInt(Math.round(performance.now() * 1e6));
+  return {
+    args_get: (ptrs, buf) => strings(argv, ptrs, buf),
+    args_sizes_get: (c, s) => sizes(argv, c, s),
+    environ_get: (ptrs, buf) => strings([], ptrs, buf),
+    environ_sizes_get: (c, s) => sizes([], c, s),
+    clock_res_get: (id, out) => (dv().setBigUint64(out >>> 0, 1000n, true), 0),
+    clock_time_get: (id, precision, out) => {
+      dv().setBigUint64(out >>> 0, id === 0 ? nowNs() : BigInt(Math.round(performance.now() * 1e6)), true);
+      return 0;
+    },
+    random_get: (buf, len) => {
+      for (let at = 0; at < len >>> 0; at += 65536) {
+        crypto.getRandomValues(new Uint8Array(memory().buffer, (buf >>> 0) + at, Math.min(65536, (len >>> 0) - at)));
+      }
+      return 0;
+    },
+    fd_write: (fd, iovs, n, written) => {
+      if (fd !== 1 && fd !== 2) return EBADF;
+      let total = 0;
+      for (let i = 0; i < n >>> 0; i++) {
+        const p = dv().getUint32((iovs >>> 0) + 8 * i, true);
+        const len = dv().getUint32((iovs >>> 0) + 8 * i + 4, true);
+        lines[fd] += new TextDecoder().decode(u8().subarray(p, p + len));
+        total += len;
+      }
+      const parts = lines[fd].split('\n');
+      lines[fd] = parts.pop();
+      for (const l of parts) log(l);
+      dv().setUint32(written >>> 0, total, true);
+      return 0;
+    },
+    fd_fdstat_get: (fd, out) => {
+      if (fd > 2) return EBADF;
+      new Uint8Array(memory().buffer, out >>> 0, 24).fill(0);
+      dv().setUint8(out >>> 0, 2); // character device
+      dv().setBigUint64((out >>> 0) + 8, 0xffffn, true);
+      return 0;
+    },
+    fd_close: (fd) => (fd > 2 ? EBADF : 0),
+    fd_seek: (fd) => (fd > 2 ? EBADF : ESPIPE),
+    fd_prestat_get: () => EBADF,
+    fd_prestat_dir_name: () => EBADF,
+    proc_exit: (code) => {
+      throw new WasiExit(code);
+    },
+    sched_yield: () => 0,
+  };
+}
+
 // ------------------------------------------------------------ the host
 
 export class MvvmHetGpuHost {
@@ -330,14 +429,47 @@ export class MvvmHetGpuHost {
    * @param {import('./hetgpu.js').HetGpu} o.gpu
    * @param {(line: string) => void} [o.log]
    * @param {(cells: Uint32Array, w: number, h: number, gen: number) => (number|Promise<number>|void)} [o.frame]
+   * @param {boolean} [o.reactor]  a WASI reactor guest (see the top of this file)
+   * @param {(dptr: bigint, w: number, h: number, stride: number, frame: number) => void} [o.present]
+   *   shows a frame the guest presented (e.g. gpu.present(context, ...))
    */
-  static async create({ wasm, gpu, log = console.log, frame }) {
+  static async create({ wasm, gpu, log = console.log, frame, reactor = false, present }) {
     const bytes = wasm instanceof Uint8Array ? wasm : new Uint8Array(wasm);
     const host = new MvvmHetGpuHost(gpu, log, frame);
+    host.reactor = reactor;
+    host.present = present;
     host.wasmSha256 = await sha256(bytes);
     host.globalsMeta = mutableGlobalExports(bytes);
-    const { instance } = await WebAssembly.instantiate(bytes, host.#imports());
+    const module = await WebAssembly.compile(bytes);
+    const imports = host.#imports();
+    if (reactor) {
+      gpu.syncPipelines = true;
+      imports.wasi_snapshot_preview1 = wasiImports(() => host.x.memory, log);
+      // Anything else a libc-built guest imports (wasix_32v1.*, ...) fails
+      // with ENOSYS, once logged.
+      const warned = new Set();
+      for (const { module: m, name, kind } of WebAssembly.Module.imports(module)) {
+        if (imports[m]?.[name]) continue;
+        if (kind !== 'function') throw new Error(`guest imports ${kind} ${m}.${name}, which this host does not provide`);
+        imports[m] ??= {};
+        imports[m][name] = () => {
+          if (!warned.has(`${m}.${name}`)) {
+            warned.add(`${m}.${name}`);
+            log(`mvvm: ${m}.${name} is not supported here (ENOSYS)`);
+          }
+          return ENOSYS;
+        };
+      }
+    }
+    const instance = await WebAssembly.instantiate(module, imports);
     host.x = instance.exports;
+    if (reactor) {
+      for (const f of ['init', 'render_frame']) {
+        if (typeof host.x[f] !== 'function') throw new Error(`reactor guest does not export ${f}`);
+      }
+      host.entry = 'render_frame';
+      return host;
+    }
     for (const f of ['asyncify_start_unwind', 'asyncify_stop_unwind', 'asyncify_start_rewind', 'asyncify_stop_rewind', 'asyncify_get_state', 'mvvm_async_data']) {
       if (typeof host.x[f] !== 'function') throw new Error(`guest does not export ${f} (build it with wasm-opt --asyncify)`);
     }
@@ -348,6 +480,10 @@ export class MvvmHetGpuHost {
     this.gpu = gpu;
     this.log = log;
     this.frame = frame;
+    this.reactor = false;
+    this.present = null;
+    this.presents = 0;
+    this.lastPresent = null;
     this.modules = new Map(); // guest handle -> { ptx, rt }
     this.functions = new Map(); // guest handle -> { module, name, rt }
     this.nextHandle = 1;
@@ -387,6 +523,24 @@ export class MvvmHetGpuHost {
   }
 
   #suspending(name, fn) {
+    if (this.reactor) {
+      // Nothing can wait inside a reactor call: hgc's imports never need to
+      // (aligned uploads, pipelines compiled synchronously).
+      return (...a) => {
+        try {
+          const r = fn(...a);
+          if (r && typeof r.then === 'function') {
+            r.catch((e) => this.#status(e));
+            if (!this.warnedAsync) console.warn(`mvvm: ${name} finished asynchronously in a reactor call`);
+            this.warnedAsync = true;
+            return 0;
+          }
+          return r ?? 0;
+        } catch (e) {
+          return this.#status(e);
+        }
+      };
+    }
     return (...a) => {
       if (this.rewinding) {
         // Back in the import that unwound: hand back the awaited result, or
@@ -461,6 +615,7 @@ export class MvvmHetGpuHost {
           return gpu.upload(dptr(dst), bytes(src, n));
         }),
         memcpy_dtoh: s('hetgpu.memcpy_dtoh', (dst, src, n) => {
+          if (this.reactor) return NOT_SUPPORTED; // WebGPU reads back asynchronously only
           check(dst, n);
           return gpu.download(dptr(src), n >>> 0).then((b) => {
             u8().set(b, dst >>> 0);
@@ -496,6 +651,20 @@ export class MvvmHetGpuHost {
           const b = new TextEncoder().encode(gpu.deviceName).subarray(0, cap >>> 0);
           u8().set(b, p >>> 0);
           return b.length;
+        },
+        present: (fb, w, h, stride, frame) => {
+          w >>>= 0;
+          h >>>= 0;
+          stride >>>= 0;
+          if (!w || !h || stride < w || stride % 64) return INVALID_VALUE;
+          this.presents++;
+          this.lastPresent = { fb: dptr(fb), w, h, stride, frame: frame >>> 0 };
+          try {
+            this.present?.(this.lastPresent.fb, w, h, stride, frame >>> 0);
+          } catch (e) {
+            return this.#status(e);
+          }
+          return 0;
         },
       },
     };
@@ -536,8 +705,37 @@ export class MvvmHetGpuHost {
     }
   }
 
-  /** Encodes the unwound guest and its device state as an MVVMHG snapshot. */
-  async snapshot(pendingImport) {
+  // ---------------------------------------------------------- reactor guests
+
+  /** _initialize, then init(...args). Returns init's status. */
+  init(...args) {
+    this.args = args.map((a) => a | 0);
+    this.x._initialize?.();
+    return this.x.init(...this.args) | 0;
+  }
+
+  /** Renders frame `n` (default: the next one). Returns render_frame's status. */
+  renderFrame(n = this.calls, timeMs = (n * 1000) / 60) {
+    const rc = this.x.render_frame(n | 0, timeMs) | 0;
+    this.frames++;
+    this.calls = n + 1;
+    return rc;
+  }
+
+  /** SHA-256 (hex) of the last presented frame's w*h RGBA8 pixels, the same
+   * value mvvm_hetgpu_runner --reactor prints as frame_sha256. */
+  async frameHash() {
+    const p = this.lastPresent;
+    if (!p) return null;
+    const padded = await this.gpu.download(p.fb, (p.stride * (p.h - 1) + p.w) * 4);
+    const out = new Uint8Array(p.w * p.h * 4);
+    for (let y = 0; y < p.h; y++) out.set(padded.subarray(y * p.stride * 4, y * p.stride * 4 + p.w * 4), y * p.w * 4);
+    return hexBytes(await sha256(out));
+  }
+
+  /** Encodes the unwound guest (or a reactor between frames: pendingImport
+   * '') and its device state as an MVVMHG snapshot. */
+  async snapshot(pendingImport = '') {
     await this.gpu.synchronize();
     const allocations = [];
     for (const [dptr, size] of this.gpu.allocations()) {
@@ -564,9 +762,13 @@ export class MvvmHetGpuHost {
   }
 
   /** Loads a snapshot from either host into this fresh instance and runs the
-   * guest to completion or to its next checkpoint. */
+   * guest to completion or to its next checkpoint. A reactor snapshot is
+   * only loaded: render from frame `{ frame }` on. */
   async restore(bytes, { onCheckpoint } = {}) {
     const s = await decodeSnapshot(bytes);
+    if (this.reactor !== (s.pendingImport === '')) {
+      throw new Error(this.reactor ? 'not a reactor snapshot' : 'a reactor snapshot needs a reactor host');
+    }
     if (!sameBytes(s.wasmSha256, this.wasmSha256)) {
       throw new Error(`snapshot was taken from a different guest .wasm (sha256 ${hexBytes(s.wasmSha256).slice(0, 16)}…)`);
     }
@@ -602,6 +804,7 @@ export class MvvmHetGpuHost {
     this.entry = s.entry;
     this.args = s.args;
     this.restoredFrom = s.producer;
+    if (this.reactor) return { status: 'restored', frame: this.calls };
     this.rewinding = true;
     this.x.asyncify_start_rewind(this.asyncData);
     return this.#drive(onCheckpoint);

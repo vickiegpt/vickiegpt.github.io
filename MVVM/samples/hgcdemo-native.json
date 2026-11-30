@@ -1,0 +1,18 @@
+{
+ "device": "NVIDIA GeForce RTX 5090 (Vulkan)",
+ "frame_sha256": "0802707e5877845a5a27af93f174044ce6f446c737ba2a4c33831f3b0fda2405",
+ "fps": 60.8,
+ "launches": 720,
+ "frame": 119,
+ "also": [
+  {
+   "device": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan)",
+   "frame_sha256": "0802707e5877845a5a27af93f174044ce6f446c737ba2a4c33831f3b0fda2405",
+   "fps": 51.6,
+   "launches": 720
+  }
+ ],
+ "snapshot": "hgcdemo-native.mvvmhg.gz",
+ "png": "hgcdemo-f119.png",
+ "note": "mvvm_hetgpu_runner --reactor (WAMR interp), recorded 2026-11-30"
+}

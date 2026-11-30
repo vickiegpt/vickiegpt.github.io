@@ -144,6 +144,10 @@ export class HetGpu {
     this.functions = new Map(); // handle -> { kernel, pipes: Map }
     this.nextHandle = 1;
     this.launches = 0;
+    // When set, a launch with a new block shape compiles its pipeline
+    // synchronously instead of returning a Promise (for guests that cannot
+    // wait, e.g. a reactor called once per animation frame).
+    this.syncPipelines = false;
     this.staging = null;
     this.lost = null;
     device.lost.then((i) => {
@@ -325,24 +329,35 @@ export class HetGpu {
     return f.kernel;
   }
 
-  async #makePipe(f, block, dynamicShared) {
+  #shader(f, block, dynamicShared) {
     const k = f.kernel;
     if (k.shared_bytes + dynamicShared > this.maxSharedBytes) {
       fail(Status.INVALID_VALUE, `${k.name}: ${k.shared_bytes + dynamicShared} bytes of shared memory exceed ${this.maxSharedBytes}`);
     }
     const module = this.device.createShaderModule({ label: k.name, code: kernelWgsl(k, block, dynamicShared) });
+    return { label: k.name, layout: this.pipelineLayout, compute: { module, entryPoint: 'main' } };
+  }
+
+  async #makePipe(f, block, dynamicShared) {
+    const desc = this.#shader(f, block, dynamicShared);
     let pipeline;
     try {
-      pipeline = await this.device.createComputePipelineAsync({
-        label: k.name,
-        layout: this.pipelineLayout,
-        compute: { module, entryPoint: 'main' },
-      });
+      pipeline = await this.device.createComputePipelineAsync(desc);
     } catch (e) {
-      const info = await module.getCompilationInfo?.();
+      const info = await desc.compute.module.getCompilationInfo?.();
       const msgs = (info?.messages || []).filter((m) => m.type === 'error').map((m) => `${m.lineNum}:${m.linePos} ${m.message}`);
-      fail(Status.INVALID_PTX, `${k.name}: pipeline creation failed: ${e.message}${msgs.length ? ' — ' + msgs.join('; ') : ''}`);
+      fail(Status.INVALID_PTX, `${f.kernel.name}: pipeline creation failed: ${e.message}${msgs.length ? ' — ' + msgs.join('; ') : ''}`);
     }
+    return this.#bindPipe(f.kernel, pipeline);
+  }
+
+  /** Validation errors of a synchronously created pipeline surface later, as
+   * an uncaptured error. */
+  #makePipeSync(f, block, dynamicShared) {
+    return this.#bindPipe(f.kernel, this.device.createComputePipeline(this.#shader(f, block, dynamicShared)));
+  }
+
+  #bindPipe(k, pipeline) {
     const uniform = this.device.createBuffer({
       label: 'hetgpu params',
       size: k.uniform_bytes,
@@ -402,11 +417,43 @@ export class HetGpu {
       this.queue.submit([enc.finish()]);
       this.launches++;
     };
-    const pipe = f.pipes.get(key);
+    let pipe = f.pipes.get(key);
+    if (!pipe && this.syncPipelines) {
+      pipe = this.#makePipeSync(f, block, dynamicShared);
+      f.pipes.set(key, pipe);
+    }
     if (pipe) return go(pipe);
     return this.#makePipe(f, block, dynamicShared).then((p) => {
       f.pipes.set(key, p);
       go(p);
     });
+  }
+
+  // ------------------------------------------------------------ display
+
+  /** A WebGPU canvas context that present() can copy into. */
+  configureCanvas(canvas) {
+    const context = canvas.getContext('webgpu');
+    if (!context) fail(Status.NO_DEVICE, 'cannot get a WebGPU canvas context');
+    context.configure({
+      device: this.device,
+      format: 'rgba8unorm',
+      usage: GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT,
+      alphaMode: 'premultiplied',
+    });
+    return context;
+  }
+
+  /** Copies w x h RGBA8 pixels at dptr (`stride` pixels per row, a multiple
+   * of 64) into the canvas's current texture: no readback, no CPU copy. */
+  present(context, dptr, w, h, stride) {
+    this.#checkLost();
+    if (!(w > 0 && h > 0) || stride < w || stride % 64) fail(Status.INVALID_VALUE, `bad frame ${w}x${h} (stride ${stride})`);
+    const at = this.#range(dptr, (stride * (h - 1) + w) * 4);
+    const texture = context.getCurrentTexture();
+    if (texture.width < w || texture.height < h) fail(Status.INVALID_VALUE, `frame ${w}x${h} exceeds the canvas`);
+    const enc = this.device.createCommandEncoder();
+    enc.copyBufferToTexture({ buffer: this.heap, offset: at, bytesPerRow: stride * 4, rowsPerImage: h }, { texture }, { width: w, height: h });
+    this.queue.submit([enc.finish()]);
   }
 }

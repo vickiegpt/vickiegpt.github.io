@@ -1,0 +1,46 @@
+{
+  "guests": [
+    {
+      "name": "hgcdemo",
+      "file": "../hgcdemo.wasm",
+      "title": "hgcdemo — browser-like scene painted in C (test/hetgpu/hgcdemo.c)",
+      "size": [
+        1024,
+        640
+      ],
+      "verifyFrame": 119
+    }
+  ],
+  "milestones": [
+    {
+      "name": "Compositor: hgc layers → PTX kernels → hetGPU → canvas",
+      "state": "done",
+      "note": "test/hetgpu/hgc: affine + opacity + clip, bilinear, premultiplied src-over; bit-identical on WebGPU, Vulkan (RTX 5090) and lavapipe"
+    },
+    {
+      "name": "MVVM reactor host: WASI subset, mvvm.present, snapshots between frames",
+      "state": "done",
+      "note": "web/mvvm-hetgpu.js (reactor: true) and mvvm_hetgpu_runner --reactor; snapshots move between browser and native"
+    },
+    {
+      "name": "Chromium toolchain: target_os = \"wasix\" (wasm32-wasix, wasix-libc)",
+      "state": "in progress",
+      "note": ""
+    },
+    {
+      "name": "//base for wasm32-wasix, smoke test on MVVM",
+      "state": "in progress",
+      "note": ""
+    },
+    {
+      "name": "//skia CPU raster for wasm32-wasix → paint guest on hgc",
+      "state": "next",
+      "note": ""
+    },
+    {
+      "name": "Blink + V8 (jitless) + //cc in one WASIX32 process",
+      "state": "planned",
+      "note": ""
+    }
+  ]
+}

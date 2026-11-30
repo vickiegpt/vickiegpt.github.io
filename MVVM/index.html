@@ -4,49 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MVVM × hetGPU — wasm32 calling PTX on WebGPU</title>
-<style>
-  :root { color-scheme: dark; --bg: #0d1117; --panel: #161b22; --line: #30363d; --fg: #e6edf3; --dim: #8b949e; --ok: #3fb950; --bad: #f85149; --acc: #58a6ff; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  h2 { font-size: 17px; margin: 0 0 12px; }
-  p { margin: 6px 0; }
-  a { color: var(--acc); }
-  code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
-  .dim { color: var(--dim); }
-  .ok { color: var(--ok); }
-  .bad { color: var(--bad); }
-  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-top: 16px; }
-  .pipeline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; }
-  .pipeline span { border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; background: #0b0f14; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
-  label { display: flex; flex-direction: column; font-size: 12px; color: var(--dim); }
-  input[type=number] { width: 96px; background: #0b0f14; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
-  button { background: #21262d; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
-  button:hover:not(:disabled) { border-color: var(--acc); }
-  button:disabled { opacity: .45; cursor: default; }
-  button.primary { background: #1f6feb; border-color: #1f6feb; }
-  .grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
-  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
-  canvas { width: 100%; image-rendering: pixelated; background: #000; border: 1px solid var(--line); border-radius: 4px; }
-  pre.log { height: 220px; overflow: auto; background: #0b0f14; border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin: 8px 0 0; white-space: pre-wrap; word-break: break-all; }
-  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
-  th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  th:first-child, td:first-child { text-align: left; }
-  th { color: var(--dim); font-weight: 600; white-space: normal; vertical-align: bottom; }
-  .scroll { overflow-x: auto; }
-  dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0; }
-  dt { color: var(--dim); }
-  dd { margin: 0; word-break: break-all; }
-  #banner { display: none; border-color: var(--bad); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-  .card { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #0b0f14; color: var(--fg); text-decoration: none; }
-  a.card:hover { border-color: var(--acc); }
-  .card b { display: block; margin-bottom: 4px; }
-  .card .tag { float: right; font-size: 11px; border: 1px solid var(--line); border-radius: 10px; padding: 0 6px; color: var(--dim); }
-  .card .tag.live { color: var(--ok); border-color: var(--ok); }
-</style>
+<link rel="stylesheet" href="./style.css?v=45b2a78c765b">
 </head>
 <body>
 <main>
@@ -65,9 +23,9 @@
         <span class="dim">Claude Code's CLI on that WASIX32 Node.js, in a terminal in the page. Pick "unkernel Linux + MVVM init" (preselected by this link).</span></a>
       <a class="card" href="#life"><span class="tag live">live</span><b>wasm32 → PTX on WebGPU</b>
         <span class="dim">This page: hetGPU kernels called from a wasm guest, with checkpoint/restore between the browser and native MVVM.</span></a>
-      <div class="card" id="chromium-card"><span class="tag">in progress</span><b>Chromium on WASIX32 (Chromium in Chromium)</b>
-        <span class="dim">Porting Chromium to <code>wasm32-wasix</code> so MVVM can run it inside this browser. Not runnable yet; status below.</span>
-        <span class="mono dim" id="chromium-status"></span></div>
+      <a class="card" href="./chromium/" id="chromium-card"><span class="tag">in progress</span><b>Chromium on WASIX32 (Chromium in Chromium)</b>
+        <span class="dim">The rendering path runs now: a wasm32 guest paints layers, PTX kernels composite them on hetGPU, MVVM presents them to a
+          WebGPU canvas. Chromium's own port (<code>//base</code>, then Skia) to <code>wasm32-wasix</code> is in progress.</span></a>
     </div>
   </section>
 
@@ -127,6 +85,6 @@
   <p class="dim">Source: <a href="https://github.com/Multi-V-VM/MVVM">Multi-V-VM/MVVM</a> (<code>web/</code>, <code>src/hetgpu_runner.cpp</code>,
     <code>test/hetgpu/</code>) and <a href="https://github.com/vickiegpt/hetGPU">vickiegpt/hetGPU</a> (<code>ptx_wgsl</code>, <code>hetgpu_wgpu</code>, <code>hetgpu_web</code>).</p>
 </main>
-<script type="module" src="./app.js?v=76dc84878aa8"></script>
+<script type="module" src="./app.js?v=45b2a78c765b"></script>
 </body>
 </html>
