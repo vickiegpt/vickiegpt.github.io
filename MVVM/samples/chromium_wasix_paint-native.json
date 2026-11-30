@@ -1,0 +1,18 @@
+{
+ "device": "NVIDIA GeForce RTX 5090 (Vulkan)",
+ "frame_sha256": "70542687ba490df57d333242a0911fb96802dff9ff5d046230e81982da3cf074",
+ "fps": 10.1,
+ "launches": 840,
+ "frame": 119,
+ "also": [
+  {
+   "device": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan)",
+   "frame_sha256": "70542687ba490df57d333242a0911fb96802dff9ff5d046230e81982da3cf074",
+   "fps": 9.8,
+   "launches": 840
+  }
+ ],
+ "snapshot": "chromium_wasix_paint-native.mvvmhg.gz",
+ "png": "chromium_wasix_paint-f119.png",
+ "note": "mvvm_hetgpu_runner --reactor (WAMR interp), recorded 2026-11-30"
+}

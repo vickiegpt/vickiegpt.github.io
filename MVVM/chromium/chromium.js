@@ -1,5 +1,5 @@
-import { HetGpu, PtxTranslator } from '../hetgpu.js?v=45b2a78c765b';
-import { MvvmHetGpuHost, decodeSnapshot, hexBytes } from '../mvvm-hetgpu.js?v=45b2a78c765b';
+import { HetGpu, PtxTranslator } from '../hetgpu.js?v=22efb786485f';
+import { MvvmHetGpuHost, decodeSnapshot, hexBytes } from '../mvvm-hetgpu.js?v=22efb786485f';
 
 const $ = (id) => document.getElementById(id);
 // Loaded as chromium.js?v=<build>; every asset gets the same version (see ../app.js).
@@ -222,6 +222,8 @@ function download() {
 
 async function selectGuest(name) {
   s.guest = s.status.guests.find((g) => g.name === name);
+  if (!s.guest) throw new Error(`no guest ${name}`);
+  $('guest').value = name;
   s.snapshot = null;
   s.nativeSnap = null;
   const ref = await native(s.guest);
@@ -294,6 +296,7 @@ window.mvvmChromium = {
   verify: () => busy(verify, false),
   checkpoint: () => busy(checkpoint),
   resume: (bytes, fallback = false) => busy(() => resumeFrom(bytes, 'snapshot', fallback)),
+  select: (name) => busy(() => selectGuest(name), false),
   pause,
   play,
   render,

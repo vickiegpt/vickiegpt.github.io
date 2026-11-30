@@ -1,2 +1,2 @@
 life: 256x192 gens=2000 on NVIDIA GeForce RTX 5090 (Vulkan)
-{"runner":"mvvm_hetgpu_runner","device":"NVIDIA GeForce RTX 5090 (Vulkan)","mode":"interp","status":"checkpointed","result":0,"result_hex":"0x00000000","calls":1200,"launches":797,"frames":198,"gpu_init_ms":390.522,"run_ms":62.737,"checkpoint_ms":5.753,"snapshot_bytes":611680,"restore_ms":0.000,"pending_import":"mvvm.frame"}
+{"runner":"mvvm_hetgpu_runner","device":"NVIDIA GeForce RTX 5090 (Vulkan)","mode":"interp","status":"checkpointed","result":0,"result_hex":"0x00000000","calls":1200,"launches":797,"frames":198,"gpu_init_ms":276.339,"run_ms":33.457,"checkpoint_ms":3.499,"snapshot_bytes":611680,"restore_ms":0.000,"pending_import":"mvvm.frame"}

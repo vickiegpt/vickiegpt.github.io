@@ -10,8 +10,8 @@
      "bench": "vecadd",
      "n": 2097152,
      "reps": 20,
-     "ms": 0.038,
-     "GBps": 668.252,
+     "ms": 0.142,
+     "GBps": 176.674,
      "maxerr_e6": 0,
      "ok": true
     },
@@ -19,8 +19,8 @@
      "bench": "saxpy",
      "n": 2097152,
      "reps": 20,
-     "ms": 0.198,
-     "GBps": 126.863,
+     "ms": 0.035,
+     "GBps": 720.619,
      "maxerr_e6": 0.03,
      "ok": true
     },
@@ -28,8 +28,8 @@
      "bench": "reduce_sum",
      "n": 2097152,
      "reps": 20,
-     "ms": 0.097,
-     "GBps": 86.399,
+     "ms": 0.034,
+     "GBps": 246.411,
      "maxerr_e6": 0,
      "ok": true
     },
@@ -37,8 +37,8 @@
      "bench": "matmul_naive",
      "n": 1024,
      "reps": 20,
-     "ms": 0.331,
-     "GFLOPs": 6493.11,
+     "ms": 0.324,
+     "GFLOPs": 6628.086,
      "maxerr_e6": 0.109,
      "ok": true
     },
@@ -46,8 +46,8 @@
      "bench": "matmul_tiled",
      "n": 1024,
      "reps": 20,
-     "ms": 0.498,
-     "GFLOPs": 4310.944,
+     "ms": 0.486,
+     "GFLOPs": 4422.421,
      "maxerr_e6": 0.109,
      "ok": true
     },
@@ -55,8 +55,8 @@
      "bench": "nbody",
      "n": 16384,
      "reps": 20,
-     "ms": 0.875,
-     "GFLOPs": 6133.718,
+     "ms": 0.857,
+     "GFLOPs": 6266.98,
      "maxerr_e6": 2.075,
      "ok": true
     }
@@ -71,8 +71,8 @@
      "bench": "vecadd",
      "n": 262144,
      "reps": 3,
-     "ms": 0.527,
-     "GBps": 5.97,
+     "ms": 0.352,
+     "GBps": 8.938,
      "maxerr_e6": 0,
      "ok": true
     },
@@ -80,8 +80,8 @@
      "bench": "saxpy",
      "n": 262144,
      "reps": 3,
-     "ms": 0.401,
-     "GBps": 7.845,
+     "ms": 0.164,
+     "GBps": 19.175,
      "maxerr_e6": 0.06,
      "ok": true
     },
@@ -89,8 +89,8 @@
      "bench": "reduce_sum",
      "n": 262144,
      "reps": 3,
-     "ms": 2.079,
-     "GBps": 0.504,
+     "ms": 0.593,
+     "GBps": 1.768,
      "maxerr_e6": 0.001,
      "ok": true
     },
@@ -98,8 +98,8 @@
      "bench": "matmul_naive",
      "n": 256,
      "reps": 3,
-     "ms": 3.147,
-     "GFLOPs": 10.662,
+     "ms": 0.93,
+     "GFLOPs": 36.098,
      "maxerr_e6": 0.131,
      "ok": true
     },
@@ -107,8 +107,8 @@
      "bench": "matmul_tiled",
      "n": 256,
      "reps": 3,
-     "ms": 5.002,
-     "GFLOPs": 6.708,
+     "ms": 1.042,
+     "GFLOPs": 32.192,
      "maxerr_e6": 0.131,
      "ok": true
     },
@@ -116,8 +116,8 @@
      "bench": "nbody",
      "n": 2048,
      "reps": 3,
-     "ms": 1.051,
-     "GFLOPs": 79.779,
+     "ms": 0.528,
+     "GFLOPs": 158.725,
      "maxerr_e6": 0.525,
      "ok": true
     }

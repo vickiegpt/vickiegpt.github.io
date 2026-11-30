@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MVVM × hetGPU — wasm32 calling PTX on WebGPU</title>
-<link rel="stylesheet" href="./style.css?v=45b2a78c765b">
+<link rel="stylesheet" href="./style.css?v=22efb786485f">
 </head>
 <body>
 <main>
@@ -24,8 +24,8 @@
       <a class="card" href="#life"><span class="tag live">live</span><b>wasm32 → PTX on WebGPU</b>
         <span class="dim">This page: hetGPU kernels called from a wasm guest, with checkpoint/restore between the browser and native MVVM.</span></a>
       <a class="card" href="./chromium/" id="chromium-card"><span class="tag">in progress</span><b>Chromium on WASIX32 (Chromium in Chromium)</b>
-        <span class="dim">The rendering path runs now: a wasm32 guest paints layers, PTX kernels composite them on hetGPU, MVVM presents them to a
-          WebGPU canvas. Chromium's own port (<code>//base</code>, then Skia) to <code>wasm32-wasix</code> is in progress.</span></a>
+        <span class="dim">Chromium's <code>//base</code>, ICU and Skia built for <code>wasm32-wasix</code>: Skia paints in MVVM, PTX kernels composite
+          the layers on hetGPU, MVVM presents them to a WebGPU canvas, bit-identical to native. No Blink/V8 yet.</span></a>
     </div>
   </section>
 
@@ -85,6 +85,6 @@
   <p class="dim">Source: <a href="https://github.com/Multi-V-VM/MVVM">Multi-V-VM/MVVM</a> (<code>web/</code>, <code>src/hetgpu_runner.cpp</code>,
     <code>test/hetgpu/</code>) and <a href="https://github.com/vickiegpt/hetGPU">vickiegpt/hetGPU</a> (<code>ptx_wgsl</code>, <code>hetgpu_wgpu</code>, <code>hetgpu_web</code>).</p>
 </main>
-<script type="module" src="./app.js?v=45b2a78c765b"></script>
+<script type="module" src="./app.js?v=22efb786485f"></script>
 </body>
 </html>

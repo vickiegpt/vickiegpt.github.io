@@ -1,6 +1,6 @@
-import { HetGpu, PtxTranslator } from './hetgpu.js?v=45b2a78c765b';
-import { MvvmHetGpuHost, decodeSnapshot, hexBytes } from './mvvm-hetgpu.js?v=45b2a78c765b';
-import { lifeReference } from './life-ref.js?v=45b2a78c765b';
+import { HetGpu, PtxTranslator } from './hetgpu.js?v=22efb786485f';
+import { MvvmHetGpuHost, decodeSnapshot, hexBytes } from './mvvm-hetgpu.js?v=22efb786485f';
+import { lifeReference } from './life-ref.js?v=22efb786485f';
 
 const $ = (id) => document.getElementById(id);
 const num = (id) => Number($(id).value) | 0;

@@ -1,14 +1,14 @@
 {
  "device": "NVIDIA GeForce RTX 5090 (Vulkan)",
  "frame_sha256": "0802707e5877845a5a27af93f174044ce6f446c737ba2a4c33831f3b0fda2405",
- "fps": 60.8,
+ "fps": 84.4,
  "launches": 720,
  "frame": 119,
  "also": [
   {
    "device": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan)",
    "frame_sha256": "0802707e5877845a5a27af93f174044ce6f446c737ba2a4c33831f3b0fda2405",
-   "fps": 51.6,
+   "fps": 69.5,
    "launches": 720
   }
  ],
